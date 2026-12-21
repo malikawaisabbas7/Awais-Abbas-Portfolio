@@ -1,62 +1,97 @@
-# Malik Awais Abbas — Portfolio
+# Awais Abbas — Android Developer Portfolio
 
-A premium, production-ready personal portfolio built with Next.js 16 (App Router), TypeScript, Tailwind CSS v4, and Framer Motion.
+Personal portfolio website for **Awais Abbas**, showcasing native Android applications built with **Kotlin**, **Jetpack Compose**, **XML Views**, and modern Android architecture (**MVVM**, **Hilt/Koin**, **Room**, **BLE**, **Media3**).
+
+**Live Site:** https://awaisabbas.vercel.app/
+
+---
+
+## Key Features
+
+- **Project Showcase & Interactive Modal:** 9+ native Android projects with architecture breakdowns, tech stacks, screenshots, GIF demos, image magnification, and GitHub links.
+- **Dedicated Skill Pages (`/skills/[slug]`):** 24 statically generated pages detailing core Android skills, tools, and related projects.
+- **Live GitHub Integration:** Fetches repository metadata from GitHub with curated fallback data.
+- **Experience, Education & Certifications:** Timeline covering MindByte Studios, CodeAlpha, independent Android engineering, and downloadable certificates/resume.
+- **Contact Form:** EmailJS-powered contact form with direct email, phone, GitHub, and LinkedIn links.
+- **SEO & Performance:** Static Site Generation (SSG), Open Graph / Twitter metadata, JSON-LD `Person` schema, `robots.txt`, and `sitemap.xml`.
+
+---
 
 ## Tech Stack
-- Next.js 16 (App Router, TypeScript)
-- Tailwind CSS v4
-- Framer Motion (animations)
-- lucide-react + react-icons (icons)
-- EmailJS-ready contact form
 
-## Getting Started
+- **Framework:** Next.js 16 (App Router, Turbopack, TypeScript)
+- **Styling:** Tailwind CSS v4
+- **Animations:** Framer Motion
+- **Icons:** `lucide-react`, `react-icons`
+- **Contact:** `@emailjs/browser`
+- **Deployment:** Vercel
 
-    npm install
-    npm run dev
-
-Open http://localhost:3000.
+---
 
 ## Project Structure
 
-    src/
-      app/
-        layout.tsx        # Root layout, fonts, metadata
-        page.tsx           # Assembles all sections
-        globals.css        # Design tokens, theme, animations
-      components/
-        Navbar.tsx, Hero.tsx, About.tsx, Stats.tsx, Skills.tsx,
-        Projects.tsx, Experience.tsx, Certifications.tsx,
-        GithubStats.tsx, Testimonials.tsx, Contact.tsx, Footer.tsx,
-        CustomCursor.tsx, ScrollProgress.tsx, BackToTop.tsx, Loader.tsx,
-        ThemeProvider.tsx, MagneticButton.tsx, SectionHeading.tsx
-      data/
-        content.ts          # Skills, stats, timeline, certifications, testimonials
-        projects.ts          # Project showcase data
+```text
+src/
+  app/
+    layout.tsx                  # Root layout, fonts, SEO metadata, JSON-LD
+    page.tsx                    # Main landing page
+    globals.css                 # Tailwind v4 theme tokens and utilities
+    robots.ts                   # Robots metadata route
+    sitemap.ts                  # Sitemap metadata route
+    skills/[slug]/page.tsx      # Dynamic SSG skill detail pages
+  components/
+    Navbar.tsx, Hero.tsx, TechMarquee.tsx, About.tsx, WhatICanDo.tsx,
+    Skills.tsx, SkillIcon.tsx, Projects.tsx, ProjectModal.tsx,
+    ImageMagnifier.tsx, Experience.tsx, Certifications.tsx,
+    GithubStats.tsx, Contact.tsx, Footer.tsx, SectionHeading.tsx,
+    MotionPrimitives.tsx, CustomCursor.tsx, ScrollProgress.tsx, BackToTop.tsx
+  data/
+    content.ts                  # Profile, skills, experience, education, certifications
+    projects.ts                 # Android project details, highlights, screenshots
+    skillsDetail.ts             # Detailed skill page content
+  lib/
+    motion.ts                   # Shared Framer Motion variants and transitions
+public/
+  profile.png                   # Profile photo
+  resume.pdf                    # Downloadable CV
+  certificates/                 # Certificate PDFs
+  projects/                     # Project screenshots and demo GIFs
+```
 
-## Customize
+---
 
-- Profile photo: replace the placeholder in src/components/Hero.tsx (the "MA" block) with an <Image> pointing at /public/profile.jpg.
-- Resume: drop your PDF at public/resume.pdf — the Navbar and Hero buttons already link to it.
-- Project images: add real screenshots to public/projects/ and swap the gradient placeholders in src/components/Projects.tsx.
-- Contact form: wire up EmailJS (already installed) or your own API route inside src/components/Contact.tsx — the handleSubmit function has a commented-out EmailJS call ready to uncomment.
-- Colors: all palette tokens live at the top of src/app/globals.css (--color-primary, --color-secondary, etc.).
-- Copy: update src/data/content.ts and src/data/projects.ts with your real details.
+## Local Development
 
-## Deploy to Vercel
+```bash
+npm install
+npm run dev
+```
 
-1. Push this project to a GitHub repository.
-2. Go to https://vercel.com/new and import the repo.
-3. Framework preset: Next.js (auto-detected). No extra config needed.
-4. Click Deploy.
+Open http://localhost:3000 in your browser.
 
-Or via CLI:
+### Environment Variables (Optional — for Contact Form)
 
-    npm i -g vercel
-    vercel
+Create a `.env.local` file in the root directory if you want EmailJS enabled locally (set these same variables in Vercel **Project Settings → Environment Variables**):
+
+```env
+NEXT_PUBLIC_EMAILJS_SERVICE_ID=your_service_id
+NEXT_PUBLIC_EMAILJS_TEMPLATE_ID=your_template_id
+NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=your_public_key
+```
+
+---
 
 ## Scripts
 
-- npm run dev — start dev server
-- npm run build — production build
-- npm run start — run the production build
-- npm run lint — lint the project
+- `npm run dev` — Start the development server
+- `npm run build` — Build the production bundle
+- `npm run start` — Serve the production build
+- `npm run lint` — Run ESLint
+
+---
+
+## Connect
+
+- **Portfolio:** https://awaisabbas.vercel.app/
+- **GitHub:** https://github.com/malikawaisabbas7
+- **LinkedIn:** https://www.linkedin.com/in/awaisabbas7/
