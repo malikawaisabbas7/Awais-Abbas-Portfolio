@@ -1,104 +1,319 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { ExternalLink, ArrowUpRight } from "lucide-react";
-import { projects } from "@/data/projects";
-import SectionHeading from "./SectionHeading";
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpRight, FolderGit2, Layers } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import Image from "next/image";
+import { projects, type Project } from "@/data/projects";
+import SectionHeading from "./SectionHeading";
+import ProjectModal from "./ProjectModal";
+import ImageMagnifier from "./ImageMagnifier";
+import { TiltCard } from "./MotionPrimitives";
+import { easeOutExpo, springSnappy, viewportOnce } from "@/lib/motion";
 
-export default function Projects() {
+const FEATURED_GRID_IDS = new Set([
+  "spin-decision-wheel",
+  "bluetooth-tracker",
+  "local-music-player",
+  "grocery-budget-manager",
+  "weather-news-app",
+  "contacts-call-log",
+]);
+
+function ProjectGridCard({
+  project,
+  index,
+  onSelect,
+}: {
+  project: Project;
+  index: number;
+  onSelect: (project: Project) => void;
+}) {
+  const [activeShot, setActiveShot] = useState(0);
+  const currentShot = project.screenshots[activeShot] ?? project.screenshots[0];
+
   return (
-    <section id="projects" className="section-pad relative">
-      <div className="mx-auto max-w-6xl px-6">
-        <SectionHeading
-          eyebrow="Featured Work"
-          title="Projects that show how I think"
-          subtitle="A selection of Android applications spanning budgeting, fitness, and language learning — each built with clean architecture and a focus on real user needs."
-        />
+    <motion.article
+      layout
+      initial={{ opacity: 0, y: 20, scale: 0.98 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      exit={{ opacity: 0, scale: 0.96 }}
+      viewport={viewportOnce}
+      transition={{
+        duration: 0.4,
+        delay: (index % 3) * 0.05,
+        ease: easeOutExpo,
+      }}
+    >
+      <TiltCard maxTilt={3.5} className="rounded-2xl">
+        <div className="surface-card surface-card-hover group flex h-full flex-col overflow-hidden rounded-2xl">
+          {/* Top Visual Preview: Masked Grid + Glow + Optical Magnifier */}
+          {currentShot ? (
+            <div className="relative flex flex-col items-center justify-center overflow-hidden border-b border-white/10 bg-[#0B1020]/90 px-4 pt-5 pb-4">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-8 inset-y-6 rounded-full bg-primary/20 opacity-40 blur-[55px]"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 subtle-grid [mask-image:radial-gradient(75%_65%_at_50%_50%,black,transparent)]"
+              />
 
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
-          {projects.map((project, i) => (
-            <motion.div
-              key={project.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.55, delay: (i % 2) * 0.1 }}
-              whileHover={{ y: -8 }}
-              className="group glass flex flex-col overflow-hidden rounded-2xl"
-            >
-             <div className="relative h-56 overflow-hidden">
-
-  <Image
-    src={project.image}
-    alt={project.title}
-    fill
-    className="object-cover transition-transform duration-700 group-hover:scale-110"
-  />
-
-  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-
-  {project.featured && (
-    <span className="absolute left-4 top-4 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-white shadow-lg">
-      Featured
-    </span>
-  )}
-<div className="absolute bottom-5 left-5">
-    <h3 className="text-2xl font-bold text-white">
-        {project.title}
-    </h3>
-</div>
-</div>
-
-              <div className="flex flex-1 flex-col p-6">
-             
-                <p className="mb-4 flex-1 text-sm text-muted">{project.description}</p>
-
-                <div className="mb-5 flex flex-wrap gap-2">
-                  {project.tech.map((t) => (
-                    <span
-                      key={t}
-                      className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-muted"
+              <div className="relative z-10 aspect-[9/19.5] w-[132px] overflow-hidden rounded-[1.35rem] border-[4px] border-[#1F293D] bg-black shadow-xl transition-transform duration-300 group-hover:scale-[1.03]">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={currentShot.src}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.18 }}
+                    className="relative h-full w-full"
+                  >
+                    <ImageMagnifier
+                      src={currentShot.src}
+                      alt={currentShot.alt}
+                      zoom={2.2}
+                      lensSize={110}
                     >
-                      {t}
-                    </span>
+                      <Image
+                        src={currentShot.src}
+                        alt={currentShot.alt}
+                        fill
+                        sizes="140px"
+                        className="object-contain"
+                      />
+                    </ImageMagnifier>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+
+              {project.screenshots.length > 1 && (
+                <div className="relative z-10 mt-3 flex flex-wrap justify-center gap-1.5">
+                  {project.screenshots.slice(0, 4).map((shot, idx) => (
+                    <button
+                      key={shot.src}
+                      type="button"
+                      onClick={() => setActiveShot(idx)}
+                      aria-label={`Preview ${project.title} screen ${idx + 1}`}
+                      className={`h-1.5 rounded-full transition-all ${
+                        activeShot === idx
+                          ? "w-5 bg-secondary"
+                          : "w-1.5 bg-white/25 hover:bg-white/50"
+                      }`}
+                    />
                   ))}
                 </div>
-
-                <div className="flex items-center gap-3">
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-cursor-hover
-                    className="flex items-center gap-1.5 rounded-full border border-white/15 px-4 py-2 text-xs font-medium transition-colors hover:border-primary/50 hover:text-primary"
-                  >
-                    <FaGithub size={14} /> Code
-                  </a>
-                  {project.demo && (
-                    <a
-                      href={project.demo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      data-cursor-hover
-                      className="flex items-center gap-1.5 rounded-full border border-white/15 px-4 py-2 text-xs font-medium transition-colors hover:border-primary/50 hover:text-primary"
-                    >
-                      <ExternalLink size={14} /> Live
-                    </a>
-                  )}
-                  <button
-                    data-cursor-hover
-                    className="ml-auto flex items-center gap-1 text-xs font-semibold text-primary opacity-0 transition-opacity group-hover:opacity-100"
-                  >
-                    Details <ArrowUpRight size={14} />
-                  </button>
-                </div>
+              )}
+            </div>
+          ) : (
+            <div className="relative flex h-[220px] flex-col justify-between overflow-hidden border-b border-white/10 bg-[#0B1020]/90 p-5">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 subtle-grid opacity-70"
+              />
+              <div className="relative z-10 flex items-center justify-between">
+                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-secondary">
+                  <FolderGit2 size={14} />
+                  Verified Code Module
+                </span>
+                <span className="rounded border border-white/10 bg-[#151E32] px-2 py-0.5 font-mono text-[10px] text-muted">
+                  Kotlin
+                </span>
               </div>
-            </motion.div>
-          ))}
+              {project.moduleSummary && (
+                <div className="relative z-10 space-y-2">
+                  <p className="truncate font-mono text-[11px] text-foreground/90">
+                    {project.moduleSummary.packagePath}
+                  </p>
+                  <p className="line-clamp-3 text-xs leading-relaxed text-muted">
+                    {project.moduleSummary.components[0]}
+                  </p>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Compact Card Body */}
+          <div className="flex flex-1 flex-col p-5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="rounded-full border border-primary/30 bg-primary/10 px-2.5 py-0.5 font-mono text-[10px] font-medium text-secondary">
+                {project.badge}
+              </span>
+              <span className="font-mono text-[10px] text-muted">
+                {project.sdkRange.split(" ")[0]} {project.sdkRange.split(" ")[1]}
+              </span>
+            </div>
+
+            <h3 className="mt-2.5 text-lg font-bold text-foreground">
+              {project.title}
+            </h3>
+
+            <p className="mt-1.5 line-clamp-3 flex-1 text-xs leading-relaxed text-muted sm:text-sm">
+              {project.description}
+            </p>
+
+            <div className="mt-3 flex items-center gap-1.5 text-[11px] text-muted/90">
+              <Layers size={12} className="shrink-0 text-secondary" />
+              <span className="truncate">{project.architecture}</span>
+            </div>
+
+            <div className="mt-3.5 flex flex-wrap gap-1.5">
+              {project.tech.slice(0, 4).map((tech) => (
+                <span
+                  key={tech}
+                  className="rounded border border-white/10 bg-[#0B1020] px-2 py-0.5 font-mono text-[11px] text-muted"
+                >
+                  {tech}
+                </span>
+              ))}
+              {project.tech.length > 4 && (
+                <span className="rounded border border-white/10 bg-[#0B1020] px-2 py-0.5 font-mono text-[11px] text-secondary">
+                  +{project.tech.length - 4}
+                </span>
+              )}
+            </div>
+
+            <div className="relative z-20 mt-4 flex items-center justify-between gap-2 border-t border-white/10 pt-4">
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-muted transition-colors hover:text-foreground"
+              >
+                <FaGithub size={14} />
+                GitHub
+              </a>
+
+              <button
+                type="button"
+                onClick={() => onSelect(project)}
+                className="inline-flex items-center gap-1 rounded-lg bg-primary/15 px-3 py-1.5 text-xs font-semibold text-secondary transition-colors hover:bg-primary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                View Details
+                <ArrowUpRight size={13} />
+              </button>
+            </div>
+          </div>
         </div>
+      </TiltCard>
+    </motion.article>
+  );
+}
+
+export default function Projects() {
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [filter, setFilter] = useState<"featured" | "all" | "compose" | "xml">(
+    "featured"
+  );
+
+  const visibleProjects = projects.filter((p) => {
+    if (filter === "featured") return FEATURED_GRID_IDS.has(p.id);
+    if (filter === "compose") {
+      return p.tech.some((t) => t.toLowerCase().includes("compose"));
+    }
+    if (filter === "xml") {
+      return !p.tech.some((t) => t.toLowerCase().includes("compose"));
+    }
+    return true;
+  });
+
+  return (
+    <section
+      id="projects"
+      className="section-pad border-t border-white/5 bg-[#121A2B]/30"
+    >
+      <div className="mx-auto max-w-6xl px-5 sm:px-6">
+        {/* Waviy "PREVIOUS WORKS" Wave Heading */}
+        <div className="mb-6 flex flex-col items-center text-center">
+          <div
+            aria-label="Previous Works"
+            className="waviy-title mb-4 font-display text-3xl font-extrabold tracking-wide text-secondary sm:text-4xl md:text-5xl"
+          >
+            {"PREVIOUS WORKS".split("").map((char, idx) => (
+              <span
+                key={idx}
+                style={{ "--i": idx + 1 } as React.CSSProperties}
+                className={char === " " ? "w-3 sm:w-4" : "gradient-text"}
+              >
+                {char === " " ? "\u00A0" : char}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <SectionHeading
+          eyebrow="Featured Projects"
+          title="Native Android Applications"
+          subtitle="Explore real Kotlin Android apps built with Jetpack Compose, XML Views, MVVM, Room, Hilt/Koin, BLE, and Media3. Hover screenshots to magnify or click View Details for full case studies."
+          align="center"
+        />
+
+        {/* Filter Bar */}
+        <div className="mb-10 flex justify-center">
+          <div
+            role="group"
+            aria-label="Filter Android projects"
+            className="inline-flex flex-wrap items-center justify-center gap-1 rounded-xl border border-white/10 bg-[#121A2B] p-1"
+          >
+            {[
+              { id: "featured", label: "Featured (6)" },
+              { id: "all", label: `All Apps (${projects.length})` },
+              { id: "compose", label: "Jetpack Compose" },
+              { id: "xml", label: "XML & Platform" },
+            ].map((tab) => {
+              const active = filter === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() =>
+                    setFilter(
+                      tab.id as "featured" | "all" | "compose" | "xml"
+                    )
+                  }
+                  className={`relative rounded-lg px-3.5 py-1.5 text-xs font-medium transition-colors sm:text-sm ${
+                    active
+                      ? "text-white"
+                      : "text-muted hover:text-foreground"
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="projects-filter-pill"
+                      transition={springSnappy}
+                      className="absolute inset-0 rounded-lg bg-primary"
+                    />
+                  )}
+                  <span className="relative z-10">{tab.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* 3-Col Desktop / 2-Col Tablet / 1-Col Mobile Grid */}
+        <motion.div
+          layout
+          className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+        >
+          <AnimatePresence mode="popLayout">
+            {visibleProjects.map((project, index) => (
+              <ProjectGridCard
+                key={project.id}
+                project={project}
+                index={index}
+                onSelect={setSelectedProject}
+              />
+            ))}
+          </AnimatePresence>
+        </motion.div>
       </div>
+
+      <ProjectModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
     </section>
   );
 }

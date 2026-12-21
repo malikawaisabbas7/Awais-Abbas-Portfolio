@@ -1,274 +1,472 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import { Download, Mail, ArrowDown } from "lucide-react";
-import MagneticButton from "./MagneticButton";
+import { useEffect, useRef, useState } from "react";
+import {
+  AnimatePresence,
+  motion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
+import {
+  Download,
+  Mail,
+  ArrowRight,
+  MapPin,
+  Terminal,
+  GraduationCap,
+  Maximize2,
+  X,
+} from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import Image from "next/image";
+import { siteConfig } from "@/data/content";
+import { easeOutExpo, springSnappy } from "@/lib/motion";
+import { PortraitTileReveal, TiltCard } from "./MotionPrimitives";
 
-const roles = ["Kotlin Developer", "Android Developer", "Software Engineer", "Clean Architecture Enthusiast"];
+const previewApps = [
+  {
+    id: "spin",
+    name: "SpinDecisionWheel",
+    stack: "Compose · Canvas · Koin",
+    screenshot: "/projects/spin-wheel/wheel-v2.png",
+    alt: "SpinDecisionWheel Android app screen with orbital decision wheel",
+  },
+  {
+    id: "ble",
+    name: "Bluetooth Tracker",
+    stack: "XML · BLE · Hilt · Room",
+    screenshot: "/projects/bluetooth-tracker/home.png",
+    alt: "Bluetooth Tracker Android app nearby device scanning screen",
+  },
+  {
+    id: "music",
+    name: "Local Music Player",
+    stack: "Media3 · ExoPlayer · MediaStore",
+    screenshot: "/projects/music-player/music-playing.jpeg",
+    alt: "Local Music Player Android app now playing screen",
+  },
+];
 
-function useTypewriter(words: string[]) {
-  const [index, setIndex] = useState(0);
-  const [subIndex, setSubIndex] = useState(0);
-  const [deleting, setDeleting] = useState(false);
+const engineeringPillars = [
+  { label: "UI Toolkit", value: "Compose & XML" },
+  { label: "Architecture", value: "MVVM · Hilt · Koin" },
+  { label: "Platform APIs", value: "BLE · Media3 · Room" },
+];
 
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (index === words.length) setIndex(0);
-
-    if (subIndex === words[index].length + 1 && !deleting) {
-      const timeout = setTimeout(() => setDeleting(true), 1400);
-      return () => clearTimeout(timeout);
-    }
-
-    if (subIndex === 0 && deleting) {
-      setDeleting(false);
-      setIndex((prev) => (prev + 1) % words.length);
-      return;
-    }
-
-    const timeout = setTimeout(
-      () => setSubIndex((prev) => prev + (deleting ? -1 : 1)),
-      deleting ? 40 : 90
-    );
-    return () => clearTimeout(timeout);
-  }, [subIndex, index, deleting, words]);
-
-  return words[index].substring(0, subIndex);
-}
+const rippleCells = [
+  { x: 144, y: 96, delay: "0s" },
+  { x: 288, y: 144, delay: "1.2s" },
+  { x: 96, y: 240, delay: "2.4s" },
+  { x: 432, y: 96, delay: "0.8s" },
+  { x: 768, y: 192, delay: "1.8s" },
+  { x: 912, y: 96, delay: "3.1s" },
+];
 
 export default function Hero() {
-  const text = useTypewriter(roles);
+  const sectionRef = useRef<HTMLElement>(null);
+  const [selectedApp, setSelectedApp] = useState(0);
+  const [portraitOpen, setPortraitOpen] = useState(false);
+  const currentApp = previewApps[selectedApp];
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+
+  const phoneParallaxY = useTransform(scrollYProgress, [0, 1], [0, 36]);
+  const textFadeOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.35]);
+
+  useEffect(() => {
+    if (!portraitOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setPortraitOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [portraitOpen]);
 
   return (
     <section
+      ref={sectionRef}
       id="home"
-      className="relative flex min-h-screen items-center overflow-hidden pt-28 pb-20"
+      className="relative overflow-hidden pt-20 pb-12 sm:pt-[5.25rem] sm:pb-16"
     >
-      {/* animated gradient background */}
-      <div className="absolute inset-0 -z-20 bg-gradient-to-br from-background via-background to-card" />
-      <div className="absolute inset-0 -z-10 animate-gradient bg-[radial-gradient(circle_at_20%_20%,rgba(37,99,235,0.25),transparent_40%),radial-gradient(circle_at_80%_30%,rgba(124,58,237,0.22),transparent_40%),radial-gradient(circle_at_50%_80%,rgba(34,197,94,0.15),transparent_45%)]" />
-
-      {/* floating shapes */}
-      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <div className="animate-float absolute left-[8%] top-[22%] h-24 w-24 rounded-2xl border border-primary/30 bg-primary/5 backdrop-blur-sm sm:h-32 sm:w-32" />
-        <div className="animate-float-slow absolute right-[10%] top-[15%] h-16 w-16 rounded-full border border-secondary/40 bg-secondary/10 sm:h-20 sm:w-20" />
-        <div className="animate-float absolute bottom-[15%] left-[15%] h-20 w-20 rotate-45 border border-accent/30 bg-accent/5 sm:h-24 sm:w-24" style={{ animationDelay: "1.5s" }} />
-        <div className="animate-float-slow absolute bottom-[25%] right-[15%] h-28 w-28 rounded-full border border-highlight/30 bg-highlight/5" style={{ animationDelay: "2.2s" }} />
-        {Array.from({ length: 24 }).map((_, i) => (
-          <span
+      {/* Controlled dark-tech backdrop with cell-ripple ambient grid */}
+      <div className="pointer-events-none absolute inset-0 -z-10 subtle-grid" />
+      <svg
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 h-full w-full opacity-60"
+      >
+        {rippleCells.map((cell, i) => (
+          <rect
             key={i}
-            className="absolute h-1 w-1 rounded-full bg-primary/60 animate-float-slow"
-            style={{
-              left: `${(i * 37) % 100}%`,
-              top: `${(i * 53) % 100}%`,
-              animationDelay: `${(i % 6) * 0.7}s`,
-              animationDuration: `${6 + (i % 5)}s`,
-            }}
+            x={cell.x}
+            y={cell.y}
+            width="48"
+            height="48"
+            className="animate-cell-ripple fill-primary/30"
+            style={{ animationDelay: cell.delay }}
           />
         ))}
-      </div>
+      </svg>
 
-        
+      <motion.div
+        initial={{ opacity: 0, scale: 0.92 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.9, ease: easeOutExpo }}
+        className="pointer-events-none absolute -top-24 -left-24 -z-10 h-[420px] w-[520px] rounded-full bg-[radial-gradient(circle_at_center,rgba(139,92,246,0.18),rgba(34,211,238,0.06)_52%,transparent_75%)] blur-2xl"
+      />
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1.1, delay: 0.2 }}
+        className="pointer-events-none absolute top-16 right-0 -z-10 h-[360px] w-[420px] rounded-full bg-[radial-gradient(circle_at_center,rgba(34,211,238,0.11),transparent_70%)] blur-2xl"
+      />
 
-      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-14 px-6 lg:grid-cols-[1.15fr_0.85fr]">
-        <div>
-          <div className="inline-flex items-center rounded-full bg-green-500/10 px-4 py-2 text-green-400 border border-green-500/30">
-            🟢 Available for Android Opportunities
-          </div>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="mb-6 inline-flex items-center rounded-full bg-green-500/10 px-4 py-2 text-green-400 border border-green-500/30"
-          >
-          </motion.p>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="text-4xl font-extrabold leading-[1.05] sm:text-5xl md:text-6xl lg:text-7xl"
-          >
-            <span className="gradient-text"> Malik Awais Abbas</span>
-          </motion.h1>
-
-
+      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-5 sm:px-6 lg:grid-cols-[1.18fr_0.82fr] lg:gap-12">
+        {/* Left Column: Conic-Border Profile Card, Blur-to-Sharp Headline, Pillars & CTAs */}
+        <motion.div style={{ opacity: textFadeOpacity }}>
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.35 }}
-            className="mt-6 h-9 font-mono text-lg text-primary sm:text-xl"
+            transition={{ duration: 0.5, ease: easeOutExpo }}
+            className="animate-conic-border mb-4 flex w-full max-w-xl flex-col gap-4 rounded-2xl p-4 shadow-xl shadow-black/30 backdrop-blur-sm sm:flex-row sm:items-center sm:p-4"
           >
-            <span>&gt; {text}</span>
-            <span className="animate-pulse">|</span>
-          </motion.div>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.45 }}
-            className="mt-6 max-w-lg text-muted"
-          >
-          Android Developer passionate about building modern, scalable mobile applications using Kotlin, Jetpack Compose, MVVM, Room, Firebase, and REST APIs.
-
-I focus on clean architecture, intuitive user experiences, and writing production-ready code.
-                    </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.55 }}
-            className="mt-10 flex flex-wrap items-center gap-4"
-            
-          >
-            <MagneticButton
-              as="a"
-              href="/resume.pdf"
-              className="flex items-center gap-2 rounded-full bg-gradient-to-r from-primary to-secondary px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-primary/25"
-           
-           >
-            
-              <Download size={17} /> Download  Resume
-            </MagneticButton>
-            <MagneticButton
-              as="a"
-              href="#contact"
-              className="flex items-center gap-2 rounded-full border border-white/15 bg-card/50 px-7 py-3.5 text-sm font-semibold backdrop-blur-sm transition-colors hover:border-primary/50"
+            {/* Framed portrait with staggered tile reveal */}
+            <motion.button
+              type="button"
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.98 }}
+              onClick={() => setPortraitOpen(true)}
+              aria-label="Enlarge profile portrait of Awais Abbas"
+              className="group relative h-28 w-24 shrink-0 overflow-hidden rounded-2xl border border-primary/40 bg-[#151E32] shadow-md ring-2 ring-primary/15 transition-colors hover:border-secondary/60 hover:ring-secondary/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary sm:h-32 sm:w-28"
             >
-              <Mail size={17} /> Let&apos;s Talk
-            </MagneticButton>
-            <div className="flex items-center gap-3">
-              <MagneticButton
-                as="a"
-                href="https://github.com/malikawaisabbas7"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-card/50 backdrop-blur-sm transition-colors hover:border-primary/50"
-              >
-                <FaGithub size={18} />
-              </MagneticButton>
-              <MagneticButton
-                as="a"
-                href="https://linkedin.com/in/malikawaisabbas7"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-card/50 backdrop-blur-sm transition-colors hover:border-primary/50"
-              >
-                <FaLinkedin size={18} />
-              </MagneticButton>
+              <Image
+                src="/profile.png"
+                alt="Awais Abbas portrait"
+                fill
+                sizes="(max-width: 640px) 96px, 112px"
+                priority
+                className="object-cover object-top transition-transform duration-300 group-hover:scale-105"
+              />
+              <PortraitTileReveal rows={4} cols={4} />
+              <span className="absolute right-1.5 bottom-1.5 z-20 flex h-6 w-6 items-center justify-center rounded-md bg-black/65 text-white/90 opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
+                <Maximize2 size={11} />
+              </span>
+            </motion.button>
+
+            <div className="min-w-0 flex-1 space-y-2">
+              {siteConfig.showAvailability && (
+                <div className="animate-shiny-badge inline-flex items-center gap-2 rounded-full border border-secondary/30 bg-secondary/10 px-3 py-1 text-[11px] font-medium text-secondary">
+                  <span className="relative flex h-2 w-2">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-secondary opacity-70" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-secondary" />
+                  </span>
+                  <span>{siteConfig.availabilityText}</span>
+                </div>
+              )}
+
+              <div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <p className="font-display text-xl font-bold text-foreground sm:text-2xl">
+                    {siteConfig.name}
+                  </p>
+                  <span className="inline-flex items-center gap-1 rounded-md border border-primary/35 bg-primary/15 px-2 py-0.5 font-mono text-[11px] font-medium text-secondary">
+                    <Terminal size={11} /> Kotlin
+                  </span>
+                </div>
+                <p className="mt-0.5 font-mono text-xs text-muted sm:text-[13px]">
+                  Android Developer | Kotlin | Modern Android Development
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted/90">
+                <span className="inline-flex items-center gap-1.5">
+                  <MapPin size={13} className="text-secondary" />
+                  {siteConfig.location} · Open to Relocation
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <GraduationCap size={13} className="text-primary" />
+                  BS Software Engineering
+                </span>
+              </div>
             </div>
           </motion.div>
-        </div>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.85 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-          className="relative mx-auto aspect-square w-full max-w-lg"
-        >
-          <div className="absolute inset-0 animate-gradient rounded-[2.5rem] bg-gradient-to-br from-primary via-secondary to-accent opacity-70 blur-2xl" />
+          <motion.h1
+            initial={{ opacity: 0, y: 18, filter: "blur(6px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            transition={{ duration: 0.6, delay: 0.08, ease: easeOutExpo }}
+            className="text-3xl font-bold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-[3.25rem]"
+          >
+            Building Android Apps That Solve{" "}
+            <span className="gradient-text">Real Problems.</span>
+          </motion.h1>
 
-<div className="gradient-border relative h-full w-full overflow-hidden rounded-[2.5rem] shadow-2xl shadow-primary/30">
-  <Image
-    src="/profile.png"
-    alt="Malik Awais Abbas"
-    fill
-    priority
-    className="object-cover border-4 border-white/10"
-    
-  />
-</div>
-          
+          <motion.p
+            initial={{ opacity: 0, y: 14, filter: "blur(3px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            transition={{ duration: 0.52, delay: 0.14, ease: easeOutExpo }}
+            className="mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-[1.0625rem]"
+          >
+            I build practical, user-focused Android applications using Kotlin
+            and modern Android technologies, with a focus on clean architecture,
+            reliable integrations, and intuitive user experiences.
+          </motion.p>
+
+          {/* Structured Android Engineering Pillars */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.2, ease: easeOutExpo }}
+            className="mt-5 grid max-w-xl grid-cols-1 gap-2.5 sm:grid-cols-3"
+          >
+            {engineeringPillars.map((item, i) => (
+              <motion.div
+                key={item.label}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.4,
+                  delay: 0.22 + i * 0.06,
+                  ease: easeOutExpo,
+                }}
+                whileHover={{ y: -3 }}
+                className="rounded-xl border border-white/10 bg-[#121A2B]/85 px-3.5 py-2.5 transition-colors hover:border-primary/40"
+              >
+                <p className="font-mono text-[10px] uppercase tracking-wider text-secondary">
+                  {item.label}
+                </p>
+                <p className="mt-0.5 text-xs font-semibold text-foreground sm:text-sm">
+                  {item.value}
+                </p>
+              </motion.div>
+            ))}
           </motion.div>
 
-       <div className="mt-8 space-y-4">
+          {/* Primary & Social Actions */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.28, ease: easeOutExpo }}
+            className="mt-5 flex flex-wrap items-center gap-3"
+          >
+            <motion.a
+              whileHover={{ y: -2, scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              href="#projects"
+              className="animate-shiny-badge inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-primary/25 transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+            >
+              View My Projects
+              <ArrowRight size={16} />
+            </motion.a>
 
-    <div className="grid grid-cols-2 gap-4">
+            <motion.a
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.98 }}
+              href="#contact"
+              className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-[#151E32] px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:border-primary/50 hover:bg-[#19233A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              <Mail size={16} />
+              Let&apos;s Work Together
+            </motion.a>
 
-        <div className="glass rounded-2xl p-5 text-center">
+            <motion.a
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.98 }}
+              href={siteConfig.cvPath}
+              download={siteConfig.cvDownloadName}
+              className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-[#121A2B] px-4 py-3 text-sm font-medium text-muted transition-colors hover:border-white/25 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              <Download size={16} />
+              <span>CV</span>
+            </motion.a>
 
-            <h3 className="text-4xl font-bold text-primary">
-                5+
-            </h3>
+            <motion.a
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.98 }}
+              href={siteConfig.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Awais Abbas on GitHub"
+              className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-[#121A2B] px-4 py-3 text-sm font-medium text-muted transition-colors hover:border-white/25 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              <FaGithub size={16} />
+              <span>GitHub</span>
+            </motion.a>
 
-            <p className="text-sm text-muted">
-                Android Projects
-            </p>
+            <motion.a
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.98 }}
+              href={siteConfig.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Awais Abbas on LinkedIn"
+              className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-[#121A2B] px-4 py-3 text-sm font-medium text-muted transition-colors hover:border-white/25 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              <FaLinkedin size={16} />
+              <span>LinkedIn</span>
+            </motion.a>
+          </motion.div>
 
-        </div>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.45, delay: 0.34 }}
+            className="mt-4"
+          >
+            <a
+              href="#projects"
+              className="group inline-flex items-center gap-1.5 text-sm font-medium text-secondary transition-colors hover:text-foreground"
+            >
+              Explore Android apps & source code
+              <ArrowRight
+                size={15}
+                className="transition-transform duration-200 group-hover:translate-x-1"
+              />
+            </a>
+          </motion.div>
+        </motion.div>
 
-        <div className="glass rounded-2xl p-5 text-center">
+        {/* Right Column: 3D Pointer-Tilted + Scroll-Parallax Android Smartphone Mockup */}
+        <motion.div
+          style={{ y: phoneParallaxY }}
+          initial={{ opacity: 0, y: 22, scale: 0.97 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.6, delay: 0.14, ease: easeOutExpo }}
+          className="relative flex flex-col items-center"
+        >
+          <div className="pointer-events-none absolute -inset-4 -z-10 rounded-[3rem] bg-[radial-gradient(circle_at_center,rgba(139,92,246,0.2),rgba(34,211,238,0.08)_55%,transparent_75%)] blur-xl" />
 
-            <h3 className="text-3xl font-bold text-primary">
-                2+
-            </h3>
+          <TiltCard maxTilt={6} className="rounded-[2.25rem]">
+            <div className="relative rounded-[2.25rem] border border-white/15 bg-[#121A2B] p-2.5 shadow-2xl shadow-black/60">
+              <div className="mx-auto mb-2 flex w-20 items-center justify-center gap-1.5">
+                <span className="h-1 w-10 rounded-full bg-white/15" />
+                <span className="h-1.5 w-1.5 rounded-full bg-white/20" />
+              </div>
 
-            <p className="text-sm text-muted">
-                Years Learning
-            </p>
+              <div className="relative aspect-[9/19.5] w-[215px] overflow-hidden rounded-[1.65rem] border border-white/10 bg-[#0B1020] sm:w-[232px]">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={currentApp.screenshot}
+                    initial={{ opacity: 0, scale: 0.97, y: 8 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.97, y: -8 }}
+                    transition={{ duration: 0.24, ease: easeOutExpo }}
+                    className="relative h-full w-full"
+                  >
+                    <Image
+                      src={currentApp.screenshot}
+                      alt={currentApp.alt}
+                      fill
+                      priority
+                      sizes="(max-width: 640px) 215px, 232px"
+                      className="object-contain"
+                    />
+                  </motion.div>
+                </AnimatePresence>
+              </div>
 
-        </div>
+              <div className="mt-2.5 flex items-center justify-between px-2">
+                <div className="min-w-0">
+                  <p className="truncate font-display text-xs font-semibold text-foreground">
+                    {currentApp.name}
+                  </p>
+                  <p className="truncate font-mono text-[11px] text-secondary">
+                    {currentApp.stack}
+                  </p>
+                </div>
+                <span className="rounded bg-white/5 px-2 py-0.5 font-mono text-[10px] text-muted">
+                  Android
+                </span>
+              </div>
+            </div>
+          </TiltCard>
 
-        <div className="glass rounded-2xl p-5 text-center">
-
-            <h3 className="text-3xl font-bold text-primary">
-                Clean
-            </h3>
-
-            <p className="text-sm text-muted">
-                Architecture
-            </p>
-
-        </div>
-    </div>
-
-</div>
+          {/* Animated App Switcher Tabs */}
+          <div
+            role="tablist"
+            aria-label="Preview featured Android apps"
+            className="mt-3.5 flex flex-wrap justify-center gap-1 rounded-xl border border-white/10 bg-[#121A2B] p-1"
+          >
+            {previewApps.map((app, index) => {
+              const active = selectedApp === index;
+              return (
+                <button
+                  key={app.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setSelectedApp(index)}
+                  className={`relative rounded-lg px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                    active ? "text-white" : "text-muted hover:text-foreground"
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="hero-app-tab"
+                      transition={springSnappy}
+                      className="absolute inset-0 -z-0 rounded-lg bg-primary"
+                    />
+                  )}
+                  <span className="relative z-10">{app.name}</span>
+                </button>
+              );
+            })}
+          </div>
+        </motion.div>
       </div>
 
-
-        <div className="glass rounded-2xl p-5">
-
-<h4 className="mb-4 font-semibold">
-Tech Stack
-</h4>
-
-<div className="flex flex-wrap gap-2">
-
-{[
-"Kotlin",
-"Compose",
-"MVVM",
-"Room",
-"Firebase",
-"REST API"
-].map((skill)=>(
-
-<span
-key={skill}
-className="rounded-full bg-primary/10 px-3 py-1 text-sm"
->
-
-{skill}
-
-</span>
-
-))}
-
-</div>
-
-</div>
-      <motion.a
-        href="#about"
-        data-cursor-hover
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 text-muted"
-        animate={{ y: [0, 8, 0] }}
-        transition={{ duration: 2, repeat: Infinity }}
-      >
-        <ArrowDown size={22} />
-      </motion.a>
+      {/* Portrait Lightbox Modal */}
+      <AnimatePresence>
+        {portraitOpen && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Awais Abbas Portrait"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setPortraitOpen(false)}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4 backdrop-blur-md"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.94, y: 12 }}
+              transition={{ duration: 0.22, ease: easeOutExpo }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-sm overflow-hidden rounded-2xl border border-white/15 bg-[#121A2B] p-3 shadow-2xl"
+            >
+              <button
+                type="button"
+                onClick={() => setPortraitOpen(false)}
+                aria-label="Close portrait preview"
+                className="absolute top-4 right-4 z-10 flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-[#0B1020]/80 text-foreground hover:border-white/30"
+              >
+                <X size={16} />
+              </button>
+              <div className="relative aspect-[4/4.4] w-full overflow-hidden rounded-xl bg-[#0B1020]">
+                <Image
+                  src="/profile.png"
+                  alt="Awais Abbas"
+                  fill
+                  sizes="384px"
+                  className="object-cover object-top"
+                />
+              </div>
+              <div className="px-2 pt-3 pb-1 text-center">
+                <p className="font-display text-base font-bold text-foreground">
+                  {siteConfig.name}
+                </p>
+                <p className="font-mono text-xs text-secondary">
+                  {siteConfig.designation}
+                </p>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

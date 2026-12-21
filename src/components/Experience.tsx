@@ -1,45 +1,155 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { timeline } from "@/data/content";
+import { Briefcase, GraduationCap, Calendar, Award } from "lucide-react";
+import { experiences, education } from "@/data/content";
 import SectionHeading from "./SectionHeading";
+import { easeOutExpo, viewportOnce } from "@/lib/motion";
 
 export default function Experience() {
   return (
-    <section id="experience" className="section-pad relative">
-      <div className="mx-auto max-w-4xl px-6">
+    <section id="experience" className="section-pad border-t border-white/5">
+      <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <SectionHeading
-          eyebrow="Journey"
-          title="My growth as an engineer"
-          subtitle="From first lines of code to shipping full mobile applications — here's the timeline."
+          eyebrow="Experience & Education"
+          title="Internships, Independent Builds & Academic Foundation"
+          subtitle="Hands-on Android internships alongside independent native app development and a Software Engineering degree."
         />
 
-        <div className="relative">
-          <div className="absolute left-4 top-0 bottom-0 w-px bg-gradient-to-b from-primary via-secondary to-accent sm:left-1/2" />
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.35fr_0.65fr]">
+          {/* Experience Timeline with Animated Line */}
+          <div className="relative space-y-6 pl-6">
+            <motion.div
+              aria-hidden="true"
+              initial={{ scaleY: 0 }}
+              whileInView={{ scaleY: 1 }}
+              viewport={viewportOnce}
+              transition={{ duration: 0.85, ease: easeOutExpo }}
+              style={{ transformOrigin: "top" }}
+              className="absolute top-2 bottom-2 left-[9px] w-px bg-gradient-to-b from-primary via-secondary/60 to-white/10"
+            />
 
-          <div className="space-y-10">
-            {timeline.map((item, i) => (
-              <motion.div
-                key={item.year}
-                initial={{ opacity: 0, x: i % 2 === 0 ? -30 : 30 }}
+            {experiences.map((exp, idx) => (
+              <motion.article
+                key={exp.id}
+                initial={{ opacity: 0, x: -16 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.55 }}
-                className={`relative flex flex-col gap-4 pl-12 sm:grid sm:grid-cols-2 sm:gap-10 sm:pl-0 ${
-                  i % 2 === 0 ? "" : "sm:[direction:rtl]"
-                }`}
+                viewport={viewportOnce}
+                transition={{
+                  duration: 0.45,
+                  delay: idx * 0.08,
+                  ease: easeOutExpo,
+                }}
+                whileHover={{ y: -3 }}
+                className="surface-card surface-card-hover relative rounded-2xl p-6"
               >
-                <span className="absolute left-2.5 top-1 h-3 w-3 -translate-x-1/2 rounded-full bg-gradient-to-br from-primary to-secondary ring-4 ring-background sm:left-1/2" />
+                <span
+                  aria-hidden="true"
+                  className="absolute top-7 -left-6 flex h-5 w-5 items-center justify-center rounded-full border border-primary/50 bg-[#0B1020]"
+                >
+                  <span className="h-2 w-2 rounded-full bg-secondary" />
+                </span>
 
-                <div className={`hidden sm:block ${i % 2 === 0 ? "" : "[direction:ltr]"}`} />
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <Briefcase size={15} className="text-primary" />
+                      <span className="font-mono text-xs text-secondary">
+                        {exp.organization}
+                      </span>
+                    </div>
+                    <h3 className="mt-1 text-lg font-bold text-foreground sm:text-xl">
+                      {exp.role}
+                    </h3>
+                  </div>
 
-                <div className={`glass rounded-2xl p-6 ${i % 2 === 0 ? "" : "[direction:ltr]"}`}>
-                  <span className="gradient-text text-sm font-bold">{item.year}</span>
-                  <h3 className="mt-1 text-lg font-semibold">{item.title}</h3>
-                  <p className="mt-2 text-sm text-muted">{item.description}</p>
+                  <div className="flex flex-col items-start gap-1 sm:items-end">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#0B1020] px-3 py-1 font-mono text-xs text-muted">
+                      <Calendar size={12} className="text-primary" />
+                      {exp.period}
+                    </span>
+                    <span className="font-mono text-[11px] text-muted/80">
+                      {exp.status}
+                    </span>
+                  </div>
                 </div>
-              </motion.div>
+
+                <p className="mt-3 text-sm leading-relaxed text-muted">
+                  {exp.summary}
+                </p>
+
+                <ul className="mt-4 space-y-2">
+                  {exp.highlights.map((point) => (
+                    <li
+                      key={point}
+                      className="flex items-start gap-2.5 text-xs leading-relaxed text-muted sm:text-sm"
+                    >
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-5 flex flex-wrap gap-1.5">
+                  {exp.technologies.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-md border border-white/10 bg-[#0B1020] px-2.5 py-1 font-mono text-[11px] text-muted"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </motion.article>
             ))}
+          </div>
+
+          {/* Education Card */}
+          <div>
+            <motion.aside
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={viewportOnce}
+              transition={{ duration: 0.5, delay: 0.1, ease: easeOutExpo }}
+              whileHover={{ y: -4 }}
+              className="surface-card surface-card-hover sticky top-24 rounded-2xl p-6"
+            >
+              <div className="mb-4 flex items-center gap-3">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-secondary/30 bg-secondary/10 text-secondary">
+                  <GraduationCap size={22} />
+                </div>
+                <div>
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-secondary">
+                    Education
+                  </p>
+                  <h3 className="text-lg font-bold text-foreground">
+                    Academic Degree
+                  </h3>
+                </div>
+              </div>
+
+              <div className="space-y-3 rounded-xl border border-white/10 bg-[#0B1020] p-4">
+                <div>
+                  <p className="text-base font-bold text-foreground">
+                    {education.degree}
+                  </p>
+                  <p className="mt-1 text-sm text-muted">
+                    {education.institution}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3 font-mono text-xs">
+                  <span className="inline-flex items-center gap-1.5 text-muted">
+                    <Calendar size={13} className="text-primary" />
+                    {education.period}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-md border border-primary/30 bg-primary/10 px-2.5 py-1 font-semibold text-foreground">
+                    <Award size={13} className="text-secondary" />
+                    CGPA: {education.cgpa}
+                  </span>
+                </div>
+              </div>
+            </motion.aside>
           </div>
         </div>
       </div>

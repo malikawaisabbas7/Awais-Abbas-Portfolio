@@ -5,14 +5,15 @@ import { motion, useScroll, useSpring } from "framer-motion";
 export default function ScrollProgress() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 120,
-    damping: 24,
+    stiffness: 140,
+    damping: 26,
     restDelta: 0.001,
   });
 
   return (
     <motion.div
-      className="fixed top-0 left-0 right-0 h-1 origin-left z-[90] bg-gradient-to-r from-primary via-secondary to-accent"
+      aria-hidden="true"
+      className="fixed top-0 left-0 right-0 z-[90] h-[2px] origin-left bg-gradient-to-r from-primary to-secondary"
       style={{ scaleX }}
     />
   );

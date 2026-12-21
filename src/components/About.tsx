@@ -1,60 +1,128 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { GraduationCap, Smartphone, Target, Sparkles } from "lucide-react";
+import { GraduationCap, Smartphone, Briefcase, Sparkles } from "lucide-react";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { siteConfig, education } from "@/data/content";
 import SectionHeading from "./SectionHeading";
+import {
+  easeOutExpo,
+  staggerContainer,
+  staggerItem,
+  viewportOnce,
+} from "@/lib/motion";
 
 const highlights = [
   {
     icon: GraduationCap,
-title: "Software Engineering Graduate",
-desc: "BS Software Engineering graduate with a strong foundation in software design, problem solving, and Android application development.",
+    title: "Education",
+    description: `${education.degree}, ${education.institution} (${education.period}) · CGPA: ${education.cgpa}.`,
   },
   {
     icon: Smartphone,
-    title: "Android Developer",
-    desc: "Building modern Android applications using Kotlin, Jetpack Compose, MVVM, Room Database, Firebase, and REST APIs.",
+    title: "Android Specialization",
+    description:
+      "Native Android development with Kotlin, Android SDK, Jetpack Compose, XML Views, and Material Design 3.",
+  },
+  {
+    icon: Briefcase,
+    title: "Internship Background",
+    description:
+      "Previous Android Developer Intern at MindByte Studios (07 Sep 2026 – 07 Dec 2026) and CodeAlpha virtual internship.",
   },
   {
     icon: Sparkles,
-    title: "Clean Code Advocate",
-    desc: "Focused on writing clean, maintainable, and efficient code while following Android development best practices.", 
-  },
-  {
-    icon: Target,
-    title: "Career Goal",
-    desc: "Growing as a professional Android Engineer and contributing to innovative mobile applications that solve real-world problems.",
+    title: "Current Availability",
+    description: siteConfig.availabilityText,
   },
 ];
 
 export default function About() {
   return (
-    <section id="about" className="section-pad relative">
-      <div className="mx-auto max-w-6xl px-6">
+    <section
+      id="about"
+      className="section-pad border-t border-white/5 bg-[#121A2B]/40"
+    >
+      <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <SectionHeading
           eyebrow="About Me"
-          title="Building Modern Android Applications"
-          subtitle="Software Engineering graduate specializing in Android development with Kotlin. Passionate about building scalable, user-friendly mobile applications using modern Android technologies."
+          title="Practical Android Engineering, Built From the Ground Up"
         />
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-          {highlights.map((item, i) => (
-            <motion.div
-              key={item.title}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              whileHover={{ y: -6 }}
-              className="glass group rounded-2xl p-6"
-            >
-              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-secondary text-white transition-transform group-hover:scale-110">
-                <item.icon size={22} />
-              </div>
-              <h3 className="mb-2 text-lg font-semibold">{item.title}</h3>
-              <p className="text-sm text-muted">{item.desc}</p>
-            </motion.div>
-          ))}
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={viewportOnce}
+            transition={{ duration: 0.5, ease: easeOutExpo }}
+            className="surface-card surface-card-hover relative flex flex-col justify-between overflow-hidden rounded-2xl p-6 sm:p-8"
+          >
+            <div className="pointer-events-none absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
+            <div className="space-y-4 text-sm leading-relaxed text-muted sm:text-base">
+              <p className="text-foreground/95">
+                I&apos;m Awais Abbas, an Android Developer focused on building
+                modern, reliable, and user-friendly mobile applications using
+                Kotlin and Android technologies.
+              </p>
+              <p>
+                I enjoy transforming ideas into functional applications,
+                implementing modern Android architecture, integrating APIs, and
+                improving application performance and user experience.
+              </p>
+              <p>
+                My development approach focuses on clean code, maintainable
+                architecture, and solving real-world problems through technology.
+              </p>
+            </div>
+
+            <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-white/10 pt-5">
+              <a
+                href={siteConfig.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-[#0B1020] px-4 py-2 text-xs font-medium text-foreground transition-colors hover:border-primary/50 hover:text-secondary sm:text-sm"
+              >
+                <FaGithub size={15} />
+                GitHub
+              </a>
+              <a
+                href={siteConfig.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-[#0B1020] px-4 py-2 text-xs font-medium text-foreground transition-colors hover:border-primary/50 hover:text-secondary sm:text-sm"
+              >
+                <FaLinkedin size={15} />
+                LinkedIn
+              </a>
+            </div>
+          </motion.div>
+
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportOnce}
+            className="grid grid-cols-1 gap-4 sm:grid-cols-2"
+          >
+            {highlights.map((item) => (
+              <motion.div
+                key={item.title}
+                variants={staggerItem}
+                whileHover={{ y: -4 }}
+                className="surface-card surface-card-hover group rounded-2xl p-5"
+              >
+                <div className="mb-3.5 flex h-10 w-10 items-center justify-center rounded-xl border border-primary/30 bg-primary/10 text-secondary transition-transform duration-200 group-hover:scale-110">
+                  <item.icon size={19} />
+                </div>
+                <h3 className="text-base font-semibold text-foreground">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-muted sm:text-sm">
+                  {item.description}
+                </p>
+              </motion.div>
+            ))}
+          </motion.div>
         </div>
       </div>
     </section>

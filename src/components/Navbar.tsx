@@ -1,129 +1,209 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Sun, Moon, Download } from "lucide-react";
-import { useTheme } from "./ThemeProvider";
+import { AnimatePresence, motion } from "framer-motion";
+import { Menu, X } from "lucide-react";
+import { siteConfig } from "@/data/content";
+import { easeOutExpo, springSnappy } from "@/lib/motion";
 
-const links = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#projects" },
-  { label: "Experience", href: "#experience" },
-  { label: "Certifications", href: "#certifications" },
-  { label: "Contact", href: "#contact" },
+const navLinks = [
+  { id: "home", label: "Home", href: "#home" },
+  { id: "about", label: "About", href: "#about" },
+  { id: "skills", label: "Skills", href: "#skills" },
+  { id: "projects", label: "Projects", href: "#projects" },
+  { id: "experience", label: "Experience", href: "#experience" },
+  { id: "contact", label: "Contact", href: "#contact" },
 ];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
-  const { theme, toggleTheme } = useTheme();
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeId, setActiveId] = useState("home");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
+    let ticking = false;
+
+    const updateActiveSection = () => {
+      const y = window.scrollY;
+      setScrolled(y > 16);
+
+      // If near the bottom of the document, always activate Contact
+      if (
+        window.innerHeight + y >=
+        document.documentElement.scrollHeight - 48
+      ) {
+        setActiveId("contact");
+        return;
+      }
+
+      const triggerY = window.innerHeight * 0.32;
+      let currentId = "home";
+
+      for (const link of navLinks) {
+        const el = document.getElementById(link.id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= triggerY) {
+          currentId = link.id;
+        }
+      }
+
+      setActiveId(currentId);
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(() => {
+          updateActiveSection();
+          ticking = false;
+        });
+      }
+    };
+
+    updateActiveSection();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileOpen]);
 
   return (
     <motion.header
-      initial={{ y: -80, opacity: 0 }}
+      initial={{ y: -24, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6 }}
+      transition={{ duration: 0.45, ease: easeOutExpo }}
       className={`fixed top-0 left-0 right-0 z-[70] transition-all duration-300 ${
-        scrolled ? "py-3" : "py-5"
+        scrolled
+          ? "glass-nav py-3 shadow-lg shadow-black/25"
+          : "bg-transparent py-4"
       }`}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 sm:px-6">
         <a
           href="#home"
-          data-cursor-hover
-          className="font-display text-lg font-bold tracking-tight"
+          className="group flex items-center gap-2 rounded-md font-display text-base font-bold tracking-tight text-foreground sm:text-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
-          Awais<span className="gradient-text">.Abbas</span>
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-primary/40 bg-primary/15 font-mono text-xs font-semibold text-secondary transition-transform duration-200 group-hover:scale-105">
+            AA
+          </span>
+          <span>Awais Abbas</span>
         </a>
 
-        <nav
-          className={`hidden items-center gap-1 rounded-full px-2 py-2 lg:flex ${
-            scrolled ? "glass" : ""
-          }`}
-        >
-          {links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              data-cursor-hover
-              className="rounded-full px-4 py-2 text-sm font-medium text-muted transition-colors hover:bg-primary/10 hover:text-foreground"
-            >
-              {link.label}
-            </a>
-          ))}
+        <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
+          {navLinks.map((link) => {
+            const isActive = activeId === link.id;
+            return (
+              <a
+                key={link.id}
+                href={link.href}
+                onClick={() => setActiveId(link.id)}
+                aria-current={isActive ? "page" : undefined}
+                className={`relative rounded-lg px-3.5 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                  isActive
+                    ? "text-foreground"
+                    : "text-muted hover:text-foreground"
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="nav-active-pill"
+                    transition={springSnappy}
+                    className="absolute inset-0 -z-10 rounded-lg border border-primary/30 bg-primary/15"
+                  />
+                )}
+                {link.label}
+              </a>
+            );
+          })}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
+          <motion.a
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
+            href="#contact"
+            className="hidden items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white shadow-md shadow-primary/20 transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary sm:inline-flex"
+          >
+            Let&apos;s Work Together
+          </motion.a>
+
           <button
-            onClick={toggleTheme}
-            data-cursor-hover
-            aria-label="Toggle theme"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-card/60 transition-colors hover:border-primary/50"
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-drawer"
+            className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-[#151E32] text-foreground transition-colors hover:border-primary/40 lg:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
-            {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
-          </button>
-          <a
-            href="/resume.pdf"
-            data-cursor-hover
-            className="hidden items-center gap-2 rounded-full bg-gradient-to-r from-primary to-secondary px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-primary/25 transition-transform hover:scale-105 sm:flex"
-          >
-            <Download size={16} /> Resume
-          </a>
-          <button
-            onClick={() => setOpen(true)}
-            aria-label="Open menu"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-card/60 lg:hidden"
-          >
-            <Menu size={18} />
+            {mobileOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
         </div>
       </div>
 
       <AnimatePresence>
-        {open && (
+        {mobileOpen && (
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[80] bg-background/95 backdrop-blur-lg lg:hidden"
+            id="mobile-nav-drawer"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.22, ease: easeOutExpo }}
+            className="overflow-hidden border-b border-white/10 bg-[#0B1020]/95 px-5 py-4 backdrop-blur-lg lg:hidden"
           >
-            <div className="flex justify-end p-6">
-              <button
-                onClick={() => setOpen(false)}
-                aria-label="Close menu"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10"
-              >
-                <X size={20} />
-              </button>
-            </div>
-            <nav className="flex flex-col items-center gap-6 px-6 pt-8">
-              {links.map((link, i) => (
-                <motion.a
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.06 }}
-                  className="text-2xl font-semibold"
-                >
-                  {link.label}
-                </motion.a>
-              ))}
+            <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
+              {navLinks.map((link, i) => {
+                const isActive = activeId === link.id;
+                return (
+                  <motion.a
+                    key={link.id}
+                    href={link.href}
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: i * 0.04, duration: 0.2 }}
+                    onClick={() => {
+                      setActiveId(link.id);
+                      setMobileOpen(false);
+                    }}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+                      isActive
+                        ? "bg-primary/15 text-foreground"
+                        : "text-muted hover:bg-white/5 hover:text-foreground"
+                    }`}
+                  >
+                    {link.label}
+                  </motion.a>
+                );
+              })}
               <a
-                href="/resume.pdf"
-                onClick={() => setOpen(false)}
-                className="mt-4 flex items-center gap-2 rounded-full bg-gradient-to-r from-primary to-secondary px-6 py-3 text-sm font-semibold text-white"
+                href="#contact"
+                onClick={() => {
+                  setActiveId("contact");
+                  setMobileOpen(false);
+                }}
+                className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white"
               >
-                <Download size={16} /> Download Resume
+                Let&apos;s Work Together
+              </a>
+              <a
+                href={siteConfig.cvPath}
+                download={siteConfig.cvDownloadName}
+                onClick={() => setMobileOpen(false)}
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/15 bg-[#151E32] px-4 py-2.5 text-sm font-medium text-foreground"
+              >
+                Download CV
               </a>
             </nav>
           </motion.div>

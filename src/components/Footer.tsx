@@ -1,59 +1,75 @@
-"use client";
-
 import { Mail } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { siteConfig } from "@/data/content";
 
-const links = [
+const footerLinks = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
+  { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
+  { label: "Experience", href: "#experience" },
   { label: "Contact", href: "#contact" },
 ];
 
 export default function Footer() {
   return (
-    <footer className="relative border-t border-white/10 py-12">
-      <div className="mx-auto max-w-6xl px-6">
-        <div className="flex flex-col items-center gap-8 sm:flex-row sm:items-start sm:justify-between">
-          <div className="text-center sm:text-left">
-            <p className="font-display text-lg font-bold">
-              Awais<span className="gradient-text">.Abbas</span>
+    <footer className="border-t border-white/10 bg-[#0B1020] py-12">
+      <div className="mx-auto max-w-6xl px-5 sm:px-6">
+        <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
+          <div>
+            <p className="font-display text-lg font-bold text-foreground">
+              {siteConfig.name}
             </p>
-            <p className="mt-1 text-sm text-muted">Android Developer specializing in Kotlin, Jetpack Compose and modern mobile architecture.</p>
+            <p className="mt-1 max-w-md text-sm text-muted">
+              Android Developer specializing in Kotlin, Jetpack Compose, XML
+              Views, and maintainable native Android applications.
+            </p>
           </div>
 
-          <div className="flex flex-col items-center gap-3 sm:items-start">
-            <p className="text-sm font-semibold uppercase tracking-wide text-muted">Quick Links</p>
-            <div className="flex flex-wrap justify-center gap-4 sm:justify-start">
-              {links.map((l) => (
-                <a key={l.href} href={l.href} className="text-sm text-muted transition-colors hover:text-primary">
-                  {l.label}
-                </a>
-              ))}
-            </div>
-          </div>
+          <nav aria-label="Footer navigation" className="flex flex-wrap gap-5">
+            {footerLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="text-sm text-muted transition-colors hover:text-foreground"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
 
-          <div className="flex flex-col items-center gap-3 sm:items-end">
-            <p className="text-sm font-semibold uppercase tracking-wide text-muted">Connect</p>
-            <div className="flex gap-3">
-              <a href="https://github.com/malikawaisabbas7" target="_blank" rel="noopener noreferrer" className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 transition-all duration-300 hover:-translate-y-1 hover:scale-110">
-                <FaGithub size={16} />
-              </a>
-              <a href="https://linkedin.com/in/malikawaisabbas7" target="_blank" rel="noopener noreferrer" className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 ttransition-all duration-300 hover:-translate-y-1 hover:scale-110">
-                <FaLinkedin size={16} />
-              </a>
-              <a href="mailto:malikawaisabbas7@gmail.com" className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 transition-all duration-300 hover:-translate-y-1 hover:scale-110">
-                <Mail size={16} />
-              </a>
-            </div>
+          <div className="flex items-center gap-2.5">
+            <a
+              href={siteConfig.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub profile"
+              className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-[#151E32] text-muted transition-colors hover:border-primary/50 hover:text-foreground"
+            >
+              <FaGithub size={16} />
+            </a>
+            <a
+              href={siteConfig.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn profile"
+              className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-[#151E32] text-muted transition-colors hover:border-primary/50 hover:text-foreground"
+            >
+              <FaLinkedin size={16} />
+            </a>
+            <a
+              href={`mailto:${siteConfig.email}`}
+              aria-label="Email Awais Abbas"
+              className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-[#151E32] text-muted transition-colors hover:border-primary/50 hover:text-foreground"
+            >
+              <Mail size={16} />
+            </a>
           </div>
         </div>
 
-        <div className="mt-10 border-t border-white/10 pt-6 text-center">
-          <p className="text-sm text-muted">
-            © {new Date().getFullYear()}  Designed & Developed by  Awais Abbas.
-Built with Next.js, TypeScript & Tailwind CSS.
-          </p>
+        <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-6 text-xs text-muted sm:flex-row">
+          <p>© {new Date().getFullYear()} Awais Abbas. All rights reserved.</p>
+          <p className="font-mono">Built with Next.js, TypeScript & Tailwind CSS</p>
         </div>
       </div>
     </footer>

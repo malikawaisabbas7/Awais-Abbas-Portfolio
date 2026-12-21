@@ -1,41 +1,193 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+
+interface TrailParticle {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  size: number;
+  alpha: number;
+  hue: number;
+}
 
 export default function CustomCursor() {
-  const [pos, setPos] = useState({ x: -100, y: -100 });
-  const [hovering, setHovering] = useState(false);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
-    const isFinePointer = window.matchMedia("(pointer: fine)").matches;
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setEnabled(isFinePointer);
-    if (!isFinePointer) return;
+    const finePointer = window.matchMedia("(pointer: fine)").matches;
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
 
-    const move = (e: MouseEvent) => setPos({ x: e.clientX, y: e.clientY });
-    const over = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
-      setHovering(!!target.closest("a, button, [data-cursor-hover]"));
-    };
-    window.addEventListener("mousemove", move);
-    window.addEventListener("mouseover", over);
-    return () => {
-      window.removeEventListener("mousemove", move);
-      window.removeEventListener("mouseover", over);
-    };
+    if (!finePointer || reducedMotion) return;
+
+    const frame = requestAnimationFrame(() => setEnabled(true));
+    return () => cancelAnimationFrame(frame);
   }, []);
+
+  useEffect(() => {
+    if (!enabled) return;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    const onResize = () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    };
+
+    const mouse = { x: -200, y: -200, active: false, hovering: false };
+    const comet = { x: -200, y: -200 };
+    const particles: TrailParticle[] = [];
+    const hues = [188, 262, 42]; // cyan, violet, warm gold
+
+    const spawnParticle = (x: number, y: number, count = 2) => {
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 1.4 + 0.3;
+        particles.push({
+          x: x + (Math.random() - 0.5) * 6,
+          y: y + (Math.random() - 0.5) * 6,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          size: Math.random() * 2.6 + 1.2,
+          alpha: 0.95,
+          hue: hues[Math.floor(Math.random() * hues.length)],
+        });
+      }
+      if (particles.length > 90) {
+        particles.splice(0, particles.length - 90);
+      }
+    };
+
+    const onMouseMove = (e: MouseEvent) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+      if (!mouse.active) {
+        comet.x = e.clientX;
+        comet.y = e.clientY;
+        mouse.active = true;
+      }
+      spawnParticle(e.clientX, e.clientY, 2);
+
+      const target = e.target as HTMLElement | null;
+      mouse.hovering = Boolean(
+        target?.closest(
+          "a, button, [role='button'], [role='tab'], input, textarea, .holo-card, .ref-item-card"
+        )
+      );
+    };
+
+    const onMouseDown = () => {
+      spawnParticle(mouse.x, mouse.y, 12);
+    };
+
+    const onMouseLeave = () => {
+      mouse.active = false;
+    };
+
+    window.addEventListener("resize", onResize);
+    window.addEventListener("mousemove", onMouseMove, { passive: true });
+    window.addEventListener("mousedown", onMouseDown);
+    document.addEventListener("mouseleave", onMouseLeave);
+
+    let rafId = 0;
+
+    const render = () => {
+      ctx.clearRect(0, 0, width, height);
+
+      if (mouse.active) {
+        // Smooth comet head interpolation
+        comet.x += (mouse.x - comet.x) * 0.28;
+        comet.y += (mouse.y - comet.y) * 0.28;
+
+        // Draw shooting-star tail particles
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.alpha *= 0.92;
+          p.size *= 0.97;
+
+          if (p.alpha < 0.04) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          ctx.save();
+          ctx.globalCompositeOperation = "lighter";
+          const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size * 3);
+          grad.addColorStop(0, `hsla(${p.hue}, 95%, 72%, ${p.alpha})`);
+          grad.addColorStop(1, `hsla(${p.hue}, 95%, 60%, 0)`);
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size * 3, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Outer glowing halo ring
+        const ringRadius = mouse.hovering ? 20 : 13;
+        ctx.save();
+        ctx.strokeStyle = mouse.hovering
+          ? "rgba(34, 211, 238, 0.85)"
+          : "rgba(139, 92, 246, 0.7)";
+        ctx.lineWidth = 1.6;
+        ctx.shadowBlur = 14;
+        ctx.shadowColor = mouse.hovering ? "#22D3EE" : "#8B5CF6";
+        ctx.beginPath();
+        ctx.arc(comet.x, comet.y, ringRadius, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        // Bright star core at exact pointer
+        ctx.save();
+        const coreGrad = ctx.createRadialGradient(
+          mouse.x,
+          mouse.y,
+          0,
+          mouse.x,
+          mouse.y,
+          10
+        );
+        coreGrad.addColorStop(0, "rgba(255, 255, 255, 1)");
+        coreGrad.addColorStop(0.35, "rgba(34, 211, 238, 0.9)");
+        coreGrad.addColorStop(1, "rgba(139, 92, 246, 0)");
+        ctx.fillStyle = coreGrad;
+        ctx.beginPath();
+        ctx.arc(mouse.x, mouse.y, 10, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      rafId = requestAnimationFrame(render);
+    };
+
+    rafId = requestAnimationFrame(render);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("mousemove", onMouseMove);
+      window.removeEventListener("mousedown", onMouseDown);
+      document.removeEventListener("mouseleave", onMouseLeave);
+    };
+  }, [enabled]);
 
   if (!enabled) return null;
 
   return (
-    <motion.div
-      className="pointer-events-none fixed top-0 left-0 z-[95] mix-blend-difference hidden md:block"
-      animate={{ x: pos.x - 12, y: pos.y - 12, scale: hovering ? 1.8 : 1 }}
-      transition={{ type: "spring", stiffness: 500, damping: 35, mass: 0.4 }}
-    >
-      <div className="h-6 w-6 rounded-full bg-white" />
-    </motion.div>
+    <canvas
+      ref={canvasRef}
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 z-[120] hidden md:block"
+    />
   );
 }
