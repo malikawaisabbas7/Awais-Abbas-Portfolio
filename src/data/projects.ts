@@ -34,6 +34,61 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: "meeting-alert",
+    title: "Meeting Alert",
+    subtitle: "Context-aware meeting notifications · Android application",
+    category: "featured",
+    badge: "Flagship · In Development",
+    description:
+      "A native Android application designed to help users notice important meeting moments through configurable profiles, keyword rules, and notification workflows.",
+    overview:
+      "Meeting Alert is being engineered as a Kotlin and Jetpack Compose Android application with layered architecture. Its current foundation includes profile and keyword management, local history, a caption-event simulator for development, and notification workflows.",
+    problemStatement:
+      "Important names, action items, and direct requests can be easy to miss during busy online meetings, especially when people need configurable rules for what deserves attention.",
+    solution:
+      "The application provides configurable meeting profiles and keyword rules, then evaluates supplied caption text through a local detection engine to classify matches and create alert events.",
+    uiToolkit: "Jetpack Compose · Material 3",
+    architecture: "Clean Architecture · MVVM · Hilt · Room · DataStore",
+    sdkRange: "Native Android (Kotlin)",
+    screenshots: [],
+    moduleSummary: {
+      packagePath: "com.meetingalert.app",
+      components: [
+        "Dashboard, Profiles, Keywords, Alerts, History, Settings, and development Simulator",
+        "Caption-text normalization, exact/fuzzy keyword matching, mention classification, confidence scoring, and duplicate-event prevention",
+        "Room, DataStore, Firebase integration source, and background workers",
+      ],
+    },
+    tech: [
+      "Kotlin",
+      "Jetpack Compose",
+      "Material 3",
+      "MVVM",
+      "Clean Architecture",
+      "Hilt",
+      "Room",
+      "DataStore",
+      "Firebase",
+      "WorkManager",
+    ],
+    features: [
+      "Configurable meeting profiles and keyword rules",
+      "Caption-text matching with exact and fuzzy matching paths",
+      "Mention/direct-request classification and confidence-based prioritization",
+      "Alert history with acknowledge, snooze, and dismiss workflows",
+      "Development-only simulator for supplying sample caption events",
+    ],
+    implementationHighlights: [
+      "Separates presentation, domain, and data responsibilities to keep detection logic testable.",
+      "Normalizes caption text and evaluates keyword matches with classification, confidence, and duplicate-event safeguards.",
+      "Uses Room for local persistence and DataStore for preferences, with Firebase integration source present in the repository.",
+    ],
+    github: "https://github.com/malikawaisabbas7/MeetingAlertApp",
+    repoLabel: "MeetingAlertApp",
+    scopeNote:
+      "Important development status: live Google Meet caption capture is not implemented. The caption simulator is a debug-only development tool, not a live meeting integration. Firebase source code in the repository does not mean cloud services are deployed or production-verified. The application remains in development and is not presented as a released product.",
+  },
+  {
     id: "spin-decision-wheel",
     title: "SpinDecisionWheel",
     subtitle: "Interactive Decision Maker with Custom Compose Canvas Wheel",
