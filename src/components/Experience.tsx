@@ -143,10 +143,15 @@ export default function Experience() {
                     <Calendar size={13} className="text-primary" />
                     {education.period}
                   </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-md border border-primary/30 bg-primary/10 px-2.5 py-1 font-semibold text-foreground">
-                    <Award size={13} className="text-secondary" />
-                    CGPA: {education.cgpa}
-                  </span>
+                  <div className="flex flex-wrap gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-md border border-primary/30 bg-primary/10 px-2.5 py-1 font-semibold text-foreground">
+                      <Award size={13} className="text-secondary" />
+                      CGPA: {education.cgpa}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-[#080B12] px-2.5 py-1 font-semibold text-muted">
+                      Final semester: {education.finalSemesterGpa}
+                    </span>
+                  </div>
                 </div>
               </div>
             </motion.aside>
