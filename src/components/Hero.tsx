@@ -199,8 +199,8 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 0.08, ease: easeOutExpo }}
             className="text-3xl font-bold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-[3.25rem]"
           >
-            Building Android Apps That Solve{" "}
-            <span className="gradient-text">Real Problems.</span>
+            Building Android experiences{" "}
+            <span className="gradient-text">that matter.</span>
           </motion.h1>
 
           <motion.p
