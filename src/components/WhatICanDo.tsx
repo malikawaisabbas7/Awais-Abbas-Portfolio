@@ -59,7 +59,7 @@ export default function WhatICanDo() {
   return (
     <section
       id="services"
-      className="section-pad border-t border-white/5 bg-[#0E1528]/70"
+      className="section-pad border-t border-white/5 bg-[#101827]/70"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         {/* Reference-inspired Services Typewriter Stroke-Fill Heading */}
@@ -159,7 +159,7 @@ export default function WhatICanDo() {
                     <div className="ref-item-corner ref-item-corner-tl" />
                     <div className="ref-item-corner ref-item-corner-br" />
 
-                    <div className="ref-item-picture bg-gradient-to-br from-[#151E32] via-[#0F172A] to-[#080C17] p-6">
+                    <div className="ref-item-picture bg-gradient-to-br from-[#142033] via-[#101827] to-[#080B12] p-6">
                       <div className="relative z-10 flex w-full items-center justify-between">
                         <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-primary/45 bg-primary/15 text-secondary">
                           <Icon size={24} />
