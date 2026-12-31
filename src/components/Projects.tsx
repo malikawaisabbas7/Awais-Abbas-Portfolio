@@ -13,6 +13,7 @@ import { TiltCard } from "./MotionPrimitives";
 import { easeOutExpo, springSnappy, viewportOnce } from "@/lib/motion";
 
 const FEATURED_GRID_IDS = new Set([
+  "meeting-alert",
   "spin-decision-wheel",
   "bluetooth-tracker",
   "local-music-player",
@@ -257,7 +258,7 @@ export default function Projects() {
             className="inline-flex flex-wrap items-center justify-center gap-1 rounded-xl border border-white/10 bg-[#121A2B] p-1"
           >
             {[
-              { id: "featured", label: "Featured (6)" },
+              { id: "featured", label: "Featured (7)" },
               { id: "all", label: `All Apps (${projects.length})` },
               { id: "compose", label: "Jetpack Compose" },
               { id: "xml", label: "XML & Platform" },
