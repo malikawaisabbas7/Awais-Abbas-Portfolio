@@ -28,9 +28,9 @@ const siteUrl = "https://awaisabbas.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Awais Abbas | Android Developer | Kotlin & Android Apps",
+  title: "Awais Abbas — Android Developer | Kotlin & Jetpack Compose",
   description:
-    "Explore the Android development portfolio of Awais Abbas, showcasing Kotlin applications, modern Android architecture, mobile projects, and software development skills.",
+    "Awais Abbas is an Android Developer focused on Kotlin, Jetpack Compose, and maintainable native Android applications. Explore engineering projects, architecture, and development experience.",
   keywords: [
     "Awais Abbas",
     "Android Developer",
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Awais Abbas | Android Developer | Kotlin & Android Apps",
+    title: "Awais Abbas — Android Developer | Kotlin & Jetpack Compose",
     description:
       "Explore the Android development portfolio of Awais Abbas, showcasing Kotlin applications, modern Android architecture, mobile projects, and software development skills.",
     url: siteUrl,
@@ -79,7 +79,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0B1020",
+  themeColor: "#080B12",
   width: "device-width",
   initialScale: 1,
 };
