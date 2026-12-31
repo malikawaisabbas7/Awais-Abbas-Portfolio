@@ -44,6 +44,11 @@ export default function GithubStats() {
 
   useEffect(() => {
     const controller = new AbortController();
+    let timedOut = false;
+    const timeoutId = window.setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, 8000);
 
     async function loadGithubData() {
       try {
@@ -80,16 +85,20 @@ export default function GithubStats() {
         }
         setUsingFallback(false);
       } catch (err) {
-        if ((err as Error).name !== "AbortError") {
+        if ((err as Error).name !== "AbortError" || timedOut) {
           setUsingFallback(true);
         }
       } finally {
+        window.clearTimeout(timeoutId);
         setLoading(false);
       }
     }
 
     loadGithubData();
-    return () => controller.abort();
+    return () => {
+      window.clearTimeout(timeoutId);
+      controller.abort();
+    };
   }, []);
 
   const kotlinCount = repos.filter((r) => r.language === "Kotlin").length;
