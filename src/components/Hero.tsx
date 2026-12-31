@@ -209,9 +209,9 @@ export default function Hero() {
             transition={{ duration: 0.52, delay: 0.14, ease: easeOutExpo }}
             className="mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-[1.0625rem]"
           >
-            I build practical, user-focused Android applications using Kotlin
-            and modern Android technologies, with a focus on clean architecture,
-            reliable integrations, and intuitive user experiences.
+            Software Engineering graduate and Android Developer building
+            practical native applications with Kotlin, Jetpack Compose, and
+            maintainable architecture—from interface design to platform integrations.
           </motion.p>
 
           {/* Structured Android Engineering Pillars */}
