@@ -222,27 +222,9 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="section-pad border-t border-white/5 bg-[#121A2B]/30"
+      className="section-pad border-t border-white/5 bg-[#101827]/35"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
-        {/* Waviy "PREVIOUS WORKS" Wave Heading */}
-        <div className="mb-6 flex flex-col items-center text-center">
-          <div
-            aria-label="Previous Works"
-            className="waviy-title mb-4 font-display text-3xl font-extrabold tracking-wide text-secondary sm:text-4xl md:text-5xl"
-          >
-            {"PREVIOUS WORKS".split("").map((char, idx) => (
-              <span
-                key={idx}
-                style={{ "--i": idx + 1 } as React.CSSProperties}
-                className={char === " " ? "w-3 sm:w-4" : "gradient-text"}
-              >
-                {char === " " ? "\u00A0" : char}
-              </span>
-            ))}
-          </div>
-        </div>
-
         <SectionHeading
           eyebrow="Featured Projects"
           title="Native Android Applications"
