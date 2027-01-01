@@ -13,7 +13,7 @@ const footerLinks = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-[#0B1020] py-12">
+    <footer className="border-t border-[#D8C9AE] bg-[#F5EFE1] py-12">
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
           <div>
@@ -44,7 +44,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub profile"
-              className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-[#151E32] text-muted transition-colors hover:border-primary/50 hover:text-foreground"
+              className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#D8C9AE] bg-[#E5D3AF] text-muted transition-colors hover:border-primary/50 hover:text-foreground"
             >
               <FaGithub size={16} />
             </a>
@@ -53,21 +53,21 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn profile"
-              className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-[#151E32] text-muted transition-colors hover:border-primary/50 hover:text-foreground"
+              className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#D8C9AE] bg-[#E5D3AF] text-muted transition-colors hover:border-primary/50 hover:text-foreground"
             >
               <FaLinkedin size={16} />
             </a>
             <a
               href={`mailto:${siteConfig.email}`}
               aria-label="Email Awais Abbas"
-              className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-[#151E32] text-muted transition-colors hover:border-primary/50 hover:text-foreground"
+              className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#D8C9AE] bg-[#E5D3AF] text-muted transition-colors hover:border-primary/50 hover:text-foreground"
             >
               <Mail size={16} />
             </a>
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-6 text-xs text-muted sm:flex-row">
+        <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-[#D8C9AE] pt-6 text-xs text-muted sm:flex-row">
           <p>© {new Date().getFullYear()} Awais Abbas. All rights reserved.</p>
           <p className="font-mono">Built with Next.js, TypeScript & Tailwind CSS</p>
         </div>
