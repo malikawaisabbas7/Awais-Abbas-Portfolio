@@ -159,7 +159,7 @@ export default function WhatICanDo() {
                     <div className="ref-item-corner ref-item-corner-tl" />
                     <div className="ref-item-corner ref-item-corner-br" />
 
-                    <div className="ref-item-picture bg-gradient-to-br from-[#E5D3AF] via-[#E5D3AF] to-[#080B12] p-6">
+                    <div className="ref-item-picture bg-gradient-to-br from-[#E5D3AF] via-[#E5D3AF] to-[#E5D3AF] p-6">
                       <div className="relative z-10 flex w-full items-center justify-between">
                         <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-primary/45 bg-primary/15 text-secondary">
                           <Icon size={24} />
