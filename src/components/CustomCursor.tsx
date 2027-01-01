@@ -46,7 +46,7 @@ export default function CustomCursor() {
     const mouse = { x: -200, y: -200, active: false, hovering: false };
     const comet = { x: -200, y: -200 };
     const particles: TrailParticle[] = [];
-    const hues = [188, 262, 42]; // cyan, violet, warm gold
+    const hues = [28, 34, 40]; // restrained Desert Sun amber tones
 
     const spawnParticle = (x: number, y: number, count = 2) => {
       for (let i = 0; i < count; i++) {
@@ -62,8 +62,8 @@ export default function CustomCursor() {
           hue: hues[Math.floor(Math.random() * hues.length)],
         });
       }
-      if (particles.length > 90) {
-        particles.splice(0, particles.length - 90);
+      if (particles.length > 54) {
+        particles.splice(0, particles.length - 54);
       }
     };
 
@@ -75,7 +75,7 @@ export default function CustomCursor() {
         comet.y = e.clientY;
         mouse.active = true;
       }
-      spawnParticle(e.clientX, e.clientY, 2);
+      spawnParticle(e.clientX, e.clientY, 1);
 
       const target = e.target as HTMLElement | null;
       mouse.hovering = Boolean(
@@ -134,14 +134,14 @@ export default function CustomCursor() {
         }
 
         // Outer glowing halo ring
-        const ringRadius = mouse.hovering ? 20 : 13;
+        const ringRadius = mouse.hovering ? 17 : 11;
         ctx.save();
         ctx.strokeStyle = mouse.hovering
-          ? "rgba(34, 211, 238, 0.85)"
-          : "rgba(139, 92, 246, 0.7)";
+          ? "rgba(240, 184, 117, 0.82)"
+          : "rgba(220, 151, 80, 0.68)";
         ctx.lineWidth = 1.6;
-        ctx.shadowBlur = 14;
-        ctx.shadowColor = mouse.hovering ? "#22D3EE" : "#8B5CF6";
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = mouse.hovering ? "#F6C98E" : "#DC9750";
         ctx.beginPath();
         ctx.arc(comet.x, comet.y, ringRadius, 0, Math.PI * 2);
         ctx.stroke();
@@ -158,8 +158,8 @@ export default function CustomCursor() {
           10
         );
         coreGrad.addColorStop(0, "rgba(255, 255, 255, 1)");
-        coreGrad.addColorStop(0.35, "rgba(34, 211, 238, 0.9)");
-        coreGrad.addColorStop(1, "rgba(139, 92, 246, 0)");
+        coreGrad.addColorStop(0.35, "rgba(240, 184, 117, 0.88)");
+        coreGrad.addColorStop(1, "rgba(220, 151, 80, 0)");
         ctx.fillStyle = coreGrad;
         ctx.beginPath();
         ctx.arc(mouse.x, mouse.y, 10, 0, Math.PI * 2);

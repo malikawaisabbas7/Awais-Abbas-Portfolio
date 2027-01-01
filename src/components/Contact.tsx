@@ -150,9 +150,9 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="section-pad border-t border-white/5 bg-[#121A2B]/40"
+      className="section-pad border-t border-[#46516B] bg-[#252F4B]/40"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-6">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6">
         <SectionHeading
           eyebrow="Contact"
           title="Have an Android App Idea? Let's Build It Together."
@@ -199,7 +199,7 @@ export default function Contact() {
                     whileTap={{ scale: 0.95 }}
                     onClick={handleCopyEmail}
                     aria-label="Copy email address"
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-white/10 bg-[#0B1020] px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:border-primary/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[#46516B] bg-[#1A2239] px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:border-primary/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   >
                     {copied ? (
                       <>
@@ -227,7 +227,7 @@ export default function Contact() {
                   href={siteConfig.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-[#0B1020] px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-primary/50 hover:text-secondary"
+                  className="inline-flex items-center gap-2 rounded-lg border border-[#46516B] bg-[#1A2239] px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-primary/50 hover:text-secondary"
                 >
                   <FaGithub size={16} />
                   GitHub
@@ -238,7 +238,7 @@ export default function Contact() {
                   href={siteConfig.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-[#0B1020] px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-primary/50 hover:text-secondary"
+                  className="inline-flex items-center gap-2 rounded-lg border border-[#46516B] bg-[#1A2239] px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-primary/50 hover:text-secondary"
                 >
                   <FaLinkedin size={16} />
                   LinkedIn
@@ -248,7 +248,7 @@ export default function Contact() {
                   whileTap={{ scale: 0.97 }}
                   href={siteConfig.cvPath}
                   download={siteConfig.cvDownloadName}
-                  className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-primary/20 transition-colors hover:bg-primary/90"
+                  className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-[#1E2640] shadow-md shadow-primary/20 transition-colors hover:bg-primary/90"
                 >
                   <Download size={15} />
                   Download CV
@@ -284,7 +284,7 @@ export default function Contact() {
                   autoComplete="name"
                   placeholder="Your name"
                   onChange={() => clearError("name")}
-                  className="w-full rounded-xl border border-white/10 bg-[#0B1020] px-4 py-3 text-sm text-foreground placeholder:text-muted/50 outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20"
+                  className="w-full rounded-xl border border-[#46516B] bg-[#1A2239] px-4 py-3 text-sm text-foreground placeholder:text-muted/50 outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20"
                 />
                 {errors.name && (
                   <p className="mt-1 text-xs text-rose-400">{errors.name}</p>
@@ -306,7 +306,7 @@ export default function Contact() {
                   autoComplete="email"
                   placeholder="you@company.com"
                   onChange={() => clearError("email")}
-                  className="w-full rounded-xl border border-white/10 bg-[#0B1020] px-4 py-3 text-sm text-foreground placeholder:text-muted/50 outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20"
+                  className="w-full rounded-xl border border-[#46516B] bg-[#1A2239] px-4 py-3 text-sm text-foreground placeholder:text-muted/50 outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20"
                 />
                 {errors.email && (
                   <p className="mt-1 text-xs text-rose-400">{errors.email}</p>
@@ -328,7 +328,7 @@ export default function Contact() {
                 required
                 placeholder="Junior Android Developer Opportunity / Freelance App"
                 onChange={() => clearError("subject")}
-                className="w-full rounded-xl border border-white/10 bg-[#0B1020] px-4 py-3 text-sm text-foreground placeholder:text-muted/50 outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20"
+                className="w-full rounded-xl border border-[#46516B] bg-[#1A2239] px-4 py-3 text-sm text-foreground placeholder:text-muted/50 outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20"
               />
               {errors.subject && (
                 <p className="mt-1 text-xs text-rose-400">{errors.subject}</p>
@@ -349,7 +349,7 @@ export default function Contact() {
                 required
                 placeholder="Hi Awais, I'd like to discuss an Android role or project..."
                 onChange={() => clearError("message")}
-                className="w-full resize-none rounded-xl border border-white/10 bg-[#0B1020] px-4 py-3 text-sm text-foreground placeholder:text-muted/50 outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20"
+                className="w-full resize-none rounded-xl border border-[#46516B] bg-[#1A2239] px-4 py-3 text-sm text-foreground placeholder:text-muted/50 outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20"
               />
               {errors.message && (
                 <p className="mt-1 text-xs text-rose-400">{errors.message}</p>
@@ -397,7 +397,7 @@ export default function Contact() {
                 whileHover={{ scale: 1.01 }}
                 whileTap={{ scale: 0.985 }}
                 disabled={status === "sending"}
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-primary/20 transition-colors hover:bg-primary/90 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3.5 text-sm font-semibold text-[#1E2640] shadow-lg shadow-primary/20 transition-colors hover:bg-primary/90 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
               >
                 {status === "sending" ? (
                   <>
@@ -416,7 +416,7 @@ export default function Contact() {
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 href={`mailto:${siteConfig.email}`}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#0B1020] px-4 py-3.5 text-sm font-medium text-muted transition-colors hover:border-primary/40 hover:text-foreground"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#46516B] bg-[#1A2239] px-4 py-3.5 text-sm font-medium text-muted transition-colors hover:border-primary/40 hover:text-foreground"
               >
                 <Mail size={15} />
                 Direct Email

@@ -18,7 +18,7 @@ export default function SectionHeading({
 
   return (
     <div
-      className={`mb-10 flex flex-col sm:mb-12 ${
+      className={`mb-12 flex flex-col sm:mb-14 ${
         align === "center" ? "items-center text-center" : "items-start text-left"
       }`}
     >
@@ -35,7 +35,7 @@ export default function SectionHeading({
 
       <h2
         aria-label={title}
-        className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl md:text-4xl"
+        className="max-w-4xl text-3xl font-bold leading-[1.12] tracking-[-0.035em] text-foreground sm:text-4xl md:text-[2.75rem]"
       >
         {words.map((word, idx) => (
           <motion.span
@@ -71,7 +71,7 @@ export default function SectionHeading({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={viewportOnce}
           transition={{ duration: 0.45, delay: 0.16, ease: easeOutExpo }}
-          className="mt-3 max-w-2xl text-sm leading-relaxed text-muted sm:text-base"
+          className="mt-4 max-w-3xl text-sm leading-7 text-muted sm:text-base sm:leading-8"
         >
           {subtitle}
         </motion.p>

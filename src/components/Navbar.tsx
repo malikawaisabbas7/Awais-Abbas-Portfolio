@@ -87,10 +87,10 @@ export default function Navbar() {
       className={`fixed top-0 left-0 right-0 z-[70] transition-all duration-300 ${
         scrolled
           ? "glass-nav py-3 shadow-lg shadow-black/25"
-          : "bg-transparent py-4"
+          : "glass-nav py-4"
       }`}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 sm:px-6">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 sm:px-6">
         <a
           href="#home"
           className="group flex items-center gap-2 rounded-md font-display text-base font-bold tracking-tight text-foreground sm:text-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
@@ -134,7 +134,7 @@ export default function Navbar() {
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
             href="#contact"
-            className="hidden items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white shadow-md shadow-primary/20 transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary sm:inline-flex"
+            className="hidden items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-[#1E2640] shadow-md shadow-primary/20 transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary sm:inline-flex"
           >
             Let&apos;s Work Together
           </motion.a>
@@ -145,7 +145,7 @@ export default function Navbar() {
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
-            className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-[#142033] text-foreground transition-colors hover:border-primary/40 lg:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#46516B] bg-[#252F4B] text-foreground transition-colors hover:border-primary/40 lg:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             {mobileOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
@@ -160,7 +160,7 @@ export default function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.22, ease: easeOutExpo }}
-            className="overflow-hidden border-b border-white/10 bg-[#080B12]/95 px-5 py-4 backdrop-blur-lg lg:hidden"
+            className="overflow-hidden border-b border-[#46516B] bg-[#252F4B]/95 px-5 py-4 backdrop-blur-lg lg:hidden"
           >
             <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
               {navLinks.map((link, i) => {
@@ -193,7 +193,7 @@ export default function Navbar() {
                   setActiveId("contact");
                   setMobileOpen(false);
                 }}
-                className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white"
+                className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-[#1E2640]"
               >
                 Let&apos;s Work Together
               </a>
@@ -201,7 +201,7 @@ export default function Navbar() {
                 href={siteConfig.cvPath}
                 download={siteConfig.cvDownloadName}
                 onClick={() => setMobileOpen(false)}
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/15 bg-[#142033] px-4 py-2.5 text-sm font-medium text-foreground"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#46516B] bg-[#252F4B] px-4 py-2.5 text-sm font-medium text-foreground"
               >
                 Download CV
               </a>

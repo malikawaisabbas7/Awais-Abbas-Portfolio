@@ -70,15 +70,15 @@ function HoloCertificateCard({
         onMouseLeave={handleLeave}
         className={`holo-card ${themeClass} ${
           isActive ? "holo-active" : ""
-        } flex aspect-[5/7] w-full max-w-[270px] flex-col justify-between p-5`}
+        } flex aspect-[5/7] w-full max-w-[286px] flex-col justify-between p-5`}
       >
         {/* Top Holo Card Header */}
         <div className="relative z-10 flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-black/45 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-white/90 backdrop-blur-sm">
+          <span className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-black/65 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#F3F4F8] backdrop-blur-sm">
             <BadgeCheck size={11} className="text-secondary" />
             Verified
           </span>
-          <span className="inline-flex items-center gap-1 font-mono text-[10px] text-white/75">
+          <span className="inline-flex items-center gap-1 font-mono text-[10px] text-[#F3F4F8]">
             <Sparkles size={11} />
             {cert.date ?? "2026"}
           </span>
@@ -86,7 +86,7 @@ function HoloCertificateCard({
 
         {/* Center Crest & Credential Title */}
         <div className="relative z-10 my-auto flex flex-col items-center text-center">
-          <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-white/20 bg-white/10 text-white shadow-lg backdrop-blur-md">
+          <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-white/20 bg-[#46516B] text-[#F3F4F8] shadow-lg backdrop-blur-md">
             <Award size={30} />
           </div>
 
@@ -94,31 +94,31 @@ function HoloCertificateCard({
             {cert.issuer}
           </p>
 
-          <h3 className="mt-2 font-display text-lg font-bold leading-snug text-white">
+          <h3 className="mt-2 font-display text-lg font-bold leading-snug text-[#F3F4F8]">
             {cert.title}
           </h3>
 
           {cert.credentialId && (
-            <p className="mt-2 rounded border border-white/15 bg-black/40 px-2.5 py-0.5 font-mono text-[10px] text-white/80">
+            <p className="mt-2 rounded border border-[#46516B] bg-black/65 px-2.5 py-0.5 font-mono text-[10px] text-[#F3F4F8]">
               ID: {cert.credentialId}
             </p>
           )}
 
           {cert.note && (
-            <p className="mt-2 text-[11px] leading-relaxed text-white/70">
+            <p className="mt-2 text-[11px] leading-relaxed text-[#B8C0D1]">
               {cert.note}
             </p>
           )}
         </div>
 
         {/* Bottom Action Strip */}
-        <div className="relative z-20 flex flex-col gap-2 border-t border-white/15 pt-3">
+        <div className="relative z-20 flex flex-col gap-2 border-t border-[#46516B] pt-3">
           {cert.credentialUrl && (
             <a
               href={cert.credentialUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-secondary/45 bg-secondary/20 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-secondary/35"
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-[#F0B875] bg-[#F0B875] px-3 py-1.5 text-xs font-semibold text-[#1E2640] transition-colors hover:bg-[#303B57]"
             >
               Verify Credential <ExternalLink size={12} />
             </a>
@@ -128,7 +128,7 @@ function HoloCertificateCard({
               href={cert.certificatePdf}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-white/20 bg-black/45 px-3 py-1.5 text-xs font-medium text-white/90 transition-colors hover:border-white/45 hover:bg-black/65"
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-white/20 bg-black/65 px-3 py-1.5 text-xs font-medium text-[#F3F4F8] transition-colors hover:border-white/60 hover:bg-black/80"
             >
               <FileText size={12} /> View Certificate PDF
             </a>
@@ -145,17 +145,17 @@ export default function Certifications() {
   return (
     <section
       id="certifications"
-      className="section-pad border-t border-white/5 bg-[#121A2B]/30"
+      className="section-pad border-t border-[#46516B]/75 bg-[#252F4B]/22"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-6">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6">
         <SectionHeading
           eyebrow="Certificates"
           title="Verified Holographic Credentials"
-          subtitle="Hover over any certificate card to activate interactive 3D holographic tilt, specular foil, and sparkle shimmer."
+          subtitle="Professional learning and verified credentials across Android development, AI and cybersecurity."
           align="center"
         />
 
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
           {certifications.map((cert, idx) => (
             <HoloCertificateCard
               key={`${cert.title}-${cert.issuer}`}

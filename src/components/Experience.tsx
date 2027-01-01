@@ -8,15 +8,15 @@ import { easeOutExpo, viewportOnce } from "@/lib/motion";
 
 export default function Experience() {
   return (
-    <section id="experience" className="section-pad border-t border-white/5">
-      <div className="mx-auto max-w-6xl px-5 sm:px-6">
+    <section id="experience" className="section-pad border-t border-[#46516B]">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6">
         <SectionHeading
           eyebrow="Experience & Education"
           title="Internships, Independent Builds & Academic Foundation"
           subtitle="Hands-on Android internships alongside independent native app development and a Software Engineering degree."
         />
 
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.35fr_0.65fr]">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:gap-12">
           {/* Experience Timeline with Animated Line */}
           <div className="relative space-y-6 pl-6">
             <motion.div
@@ -41,11 +41,11 @@ export default function Experience() {
                   ease: easeOutExpo,
                 }}
                 whileHover={{ y: -3 }}
-                className="surface-card surface-card-hover relative rounded-2xl p-6"
+                className="surface-card surface-card-hover relative rounded-2xl p-7"
               >
                 <span
                   aria-hidden="true"
-                  className="absolute top-7 -left-6 flex h-5 w-5 items-center justify-center rounded-full border border-primary/50 bg-[#080B12]"
+                  className="absolute top-7 -left-6 flex h-5 w-5 items-center justify-center rounded-full border border-primary/50 bg-[#252F4B]"
                 >
                   <span className="h-2 w-2 rounded-full bg-secondary" />
                 </span>
@@ -64,7 +64,7 @@ export default function Experience() {
                   </div>
 
                   <div className="flex flex-col items-start gap-1 sm:items-end">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#080B12] px-3 py-1 font-mono text-xs text-muted">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#46516B] bg-[#252F4B] px-3 py-1 font-mono text-xs text-muted">
                       <Calendar size={12} className="text-primary" />
                       {exp.period}
                     </span>
@@ -94,7 +94,7 @@ export default function Experience() {
                   {exp.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-md border border-white/10 bg-[#080B12] px-2.5 py-1 font-mono text-[11px] text-muted"
+                      className="rounded-md border border-[#46516B] bg-[#252F4B] px-2.5 py-1 font-mono text-[11px] text-muted"
                     >
                       {tech}
                     </span>
@@ -112,7 +112,7 @@ export default function Experience() {
               viewport={viewportOnce}
               transition={{ duration: 0.5, delay: 0.1, ease: easeOutExpo }}
               whileHover={{ y: -4 }}
-              className="surface-card surface-card-hover sticky top-24 rounded-2xl p-6"
+              className="surface-card surface-card-hover sticky top-24 rounded-2xl p-7"
             >
               <div className="mb-4 flex items-center gap-3">
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-secondary/30 bg-secondary/10 text-secondary">
@@ -128,7 +128,7 @@ export default function Experience() {
                 </div>
               </div>
 
-              <div className="space-y-3 rounded-xl border border-white/10 bg-[#080B12] p-4">
+              <div className="space-y-3 rounded-xl border border-[#46516B] bg-[#252F4B] p-4">
                 <div>
                   <p className="text-base font-bold text-foreground">
                     {education.degree}
@@ -138,7 +138,7 @@ export default function Experience() {
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3 font-mono text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#46516B] pt-3 font-mono text-xs">
                   <span className="inline-flex items-center gap-1.5 text-muted">
                     <Calendar size={13} className="text-primary" />
                     {education.period}
@@ -148,7 +148,7 @@ export default function Experience() {
                       <Award size={13} className="text-secondary" />
                       CGPA: {education.cgpa}
                     </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-[#080B12] px-2.5 py-1 font-semibold text-muted">
+                    <span className="inline-flex items-center gap-1.5 rounded-md border border-[#46516B] bg-[#252F4B] px-2.5 py-1 font-semibold text-muted">
                       Final semester: {education.finalSemesterGpa}
                     </span>
                   </div>

@@ -1,194 +1,91 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Smartphone, Layers, Cpu, ArrowRight, CheckCircle2 } from "lucide-react";
+import { Smartphone, Layers, Cpu, ArrowUpRight, Check } from "lucide-react";
 import { easeOutExpo, viewportOnce } from "@/lib/motion";
 
 const capabilities = [
   {
     id: "android-apps",
-    tag: "01 · UI & Native Apps",
+    number: "01",
+    tag: "UI & Native Apps",
     title: "Native Android Development",
-    flashLabel: "Kotlin · Compose · XML",
+    stack: ["Kotlin", "Jetpack Compose", "XML Views", "Material 3"],
     icon: Smartphone,
-    description:
-      "Designing and building responsive, user-focused native Android applications using Kotlin, Jetpack Compose, XML Views, and Material Design 3.",
-    bullets: [
-      "Custom Compose Canvas graphics & smooth animations",
-      "XML Views, View Binding, RecyclerView & DiffUtil",
-      "Dark-mode & adaptive screen layouts",
-    ],
+    description: "Designing and building responsive, user-focused native Android applications using Kotlin, Jetpack Compose, XML Views, and Material Design 3.",
+    bullets: ["Custom Compose Canvas graphics and animations", "XML Views, View Binding, RecyclerView and DiffUtil", "Dark-mode and adaptive screen layouts"],
     ctaHref: "#projects",
-    ctaLabel: "View Work",
+    ctaLabel: "Explore applications",
   },
   {
     id: "architecture-storage",
-    tag: "02 · Architecture & Data",
-    title: "Clean Architecture & Storage",
-    flashLabel: "MVVM · Hilt · Room",
+    number: "02",
+    tag: "Architecture & Data",
+    title: "Maintainable App Architecture",
+    stack: ["MVVM", "Repository Pattern", "Hilt / Koin", "Room"],
     icon: Layers,
-    description:
-      "Structuring Android codebases with MVVM, Repository Pattern, Hilt or Koin dependency injection, and reliable offline-first local storage.",
-    bullets: [
-      "MVVM with StateFlow, LiveData & Kotlin Coroutines",
-      "Room Database, SQLite, DataStore & SharedPreferences",
-      "Unit tests & Compose UI instrumentation testing",
-    ],
+    description: "Structuring Android codebases with MVVM, Repository Pattern, Hilt or Koin dependency injection, and reliable offline-first local storage.",
+    bullets: ["StateFlow, LiveData and Kotlin Coroutines", "Room, SQLite, DataStore and SharedPreferences", "Unit tests and Compose UI instrumentation"],
     ctaHref: "#skills",
-    ctaLabel: "View Work",
+    ctaLabel: "Explore technical skills",
   },
   {
     id: "platform-integrations",
-    tag: "03 · Hardware, Media & Cloud",
-    title: "BLE, Media3 & Cloud APIs",
-    flashLabel: "BLE · Media3 · Firebase",
+    number: "03",
+    tag: "Hardware, Media & Cloud",
+    title: "Platform & Service Integration",
+    stack: ["Bluetooth LE", "Media3", "Retrofit", "Firebase"],
     icon: Cpu,
-    description:
-      "Integrating Android platform capabilities including Bluetooth Low Energy scanning, background audio playback, REST APIs, and Firebase services.",
-    bullets: [
-      "BLE discovery, RSSI estimation & runtime permissions",
-      "Media3 ExoPlayer, MediaSessionService & notification controls",
-      "Retrofit REST APIs, Firebase Auth, Firestore & FCM",
-    ],
+    description: "Integrating Android platform capabilities including Bluetooth Low Energy scanning, background audio playback, REST APIs, and Firebase services.",
+    bullets: ["BLE discovery, RSSI estimation and runtime permissions", "Media3 ExoPlayer, MediaSessionService and notifications", "Retrofit REST APIs, Firebase Auth, Firestore and FCM"],
     ctaHref: "#contact",
-    ctaLabel: "View Work",
+    ctaLabel: "Discuss a project",
   },
 ];
 
 export default function WhatICanDo() {
   return (
-    <section
-      id="services"
-      className="section-pad border-t border-white/5 bg-[#101827]/70"
-    >
-      <div className="mx-auto max-w-6xl px-5 sm:px-6">
-        {/* Reference-inspired Services Typewriter Stroke-Fill Heading */}
-        <div className="mb-14 flex flex-col items-center text-center">
-          <span className="mb-3 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.18em] text-secondary">
-            Services &amp; Capabilities
-          </span>
-
-          <h2
-            data-text="WHAT I CAN DO"
-            className="services-stroke-text font-display text-4xl font-extrabold tracking-tight sm:text-5xl md:text-6xl"
-          >
-            WHAT I CAN DO
-          </h2>
-
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-            From custom Jetpack Compose interfaces to BLE hardware scanning and
-            background Media3 services—hover any card for 3D flashback pop-out.
-          </p>
+    <section id="services" className="section-pad border-t border-[#46516B]/75 bg-[#252F4B]/35">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6">
+        <div className="mb-12 max-w-3xl">
+          <span className="inline-flex rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-secondary">Engineering capabilities</span>
+          <h2 className="mt-4 font-display text-3xl font-bold leading-tight tracking-[-0.035em] text-foreground sm:text-4xl md:text-5xl">From interface to platform integration.</h2>
+          <p className="mt-4 max-w-2xl text-sm leading-7 text-muted sm:text-base">A practical view of the Android features, architecture and platform capabilities I bring into application development.</p>
         </div>
 
-        {/* Alternating Reference-Exact Dotted-Split 3D Flashback Rows */}
-        <div className="space-y-14 md:space-y-0">
+        <div className="grid gap-4 lg:grid-cols-3">
           {capabilities.map((cap, index) => {
-            const isEven = index % 2 === 1;
             const Icon = cap.icon;
-
             return (
-              <motion.div
+              <motion.article
                 key={cap.id}
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={viewportOnce}
-                transition={{ duration: 0.5, ease: easeOutExpo }}
-                className="ref-item-row grid grid-cols-1 items-center gap-8 py-6 md:grid-cols-2 md:gap-0 md:py-10"
+                transition={{ duration: 0.42, delay: index * 0.06, ease: easeOutExpo }}
+                className="surface-card surface-card-hover group flex h-full flex-col rounded-2xl p-6"
               >
-                {/* Text Column */}
-                <div
-                  className={`flex flex-col justify-center md:px-10 ${
-                    isEven
-                      ? "md:order-2 md:items-start md:text-left"
-                      : "md:items-end md:text-right"
-                  }`}
-                >
-                  <span className="font-mono text-xs uppercase tracking-wider text-secondary">
-                    {cap.tag}
-                  </span>
-                  <h3 className="mt-2 text-2xl font-bold text-foreground sm:text-3xl">
-                    {cap.title}
-                  </h3>
-                  <p className="mt-3 max-w-md text-sm leading-relaxed text-muted sm:text-base">
-                    {cap.description}
-                  </p>
-
-                  <ul
-                    className={`mt-4 space-y-2 ${
-                      isEven ? "" : "md:flex md:flex-col md:items-end"
-                    }`}
-                  >
-                    {cap.bullets.map((bullet) => (
-                      <li
-                        key={bullet}
-                        className={`flex items-start gap-2 text-xs text-muted sm:text-sm ${
-                          isEven ? "" : "md:flex-row-reverse"
-                        }`}
-                      >
-                        <CheckCircle2
-                          size={15}
-                          className="mt-0.5 shrink-0 text-primary"
-                        />
-                        <span>{bullet}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <a
-                    href={cap.ctaHref}
-                    className="group mt-6 inline-flex w-fit items-center gap-2 rounded-lg border border-primary/40 bg-primary/15 px-5 py-2.5 text-xs font-semibold text-foreground transition-colors hover:border-secondary/60 hover:bg-primary/25 sm:text-sm"
-                  >
-                    {cap.ctaLabel}
-                    <ArrowRight
-                      size={14}
-                      className="text-secondary transition-transform duration-200 group-hover:translate-x-1"
-                    />
-                  </a>
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-xs tracking-[0.16em] text-secondary">{cap.number} / {cap.tag}</span>
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-primary/30 bg-primary/10 text-secondary"><Icon size={21} strokeWidth={1.8} /></span>
                 </div>
-
-                {/* 3D Flashback Pop-Out Card Column with Dotted Center Divider */}
-                <div
-                  className={`ref-item-stage flex justify-center md:px-10 ${
-                    isEven
-                      ? "md:order-1 md:border-r-4 md:border-dotted md:border-primary/40"
-                      : "md:border-l-4 md:border-dotted md:border-primary/40"
-                  }`}
-                >
-                  <div className="ref-item-card">
-                    <div className="ref-item-corner ref-item-corner-tl" />
-                    <div className="ref-item-corner ref-item-corner-br" />
-
-                    <div className="ref-item-picture bg-gradient-to-br from-[#142033] via-[#101827] to-[#080B12] p-6">
-                      <div className="relative z-10 flex w-full items-center justify-between">
-                        <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-primary/45 bg-primary/15 text-secondary">
-                          <Icon size={24} />
-                        </div>
-                        <span className="rounded-full border border-secondary/35 bg-secondary/10 px-3 py-1 font-mono text-[11px] font-medium text-secondary">
-                          {cap.flashLabel}
-                        </span>
-                      </div>
-
-                      <div className="relative z-10 my-auto text-center">
-                        <h4 className="font-display text-xl font-bold text-foreground">
-                          {cap.title}
-                        </h4>
-                        <p className="mt-2 text-xs leading-relaxed text-muted">
-                          {cap.bullets[0]}
-                        </p>
-                      </div>
-
-                      <div className="relative z-10 flex w-full items-center justify-between border-t border-white/10 pt-3 font-mono text-[11px] text-muted">
-                        <span>Android Native</span>
-                        <span className="text-secondary">{cap.tag.split("·")[0].trim()}</span>
-                      </div>
-
-                      {/* Subtle Ambient Flash Glow Revealed on Hover (keeps text 100% readable) */}
-                      <div className="ref-item-flash" />
-                    </div>
-                  </div>
+                <h3 className="mt-7 font-display text-xl font-semibold leading-snug text-foreground">{cap.title}</h3>
+                <p className="mt-3 text-sm leading-7 text-muted">{cap.description}</p>
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {cap.stack.map((item) => <span key={item} className="rounded-md border border-[#46516B] bg-[#1E2640]/75 px-2.5 py-1 font-mono text-[10px] text-[#D5DAE5]">{item}</span>)}
                 </div>
-              </motion.div>
+                <ul className="mt-6 space-y-3 border-t border-[#46516B]/75 pt-5">
+                  {cap.bullets.map((bullet) => (
+                    <li key={bullet} className="flex items-start gap-2.5 text-xs leading-5 text-muted sm:text-sm">
+                      <Check size={15} className="mt-0.5 shrink-0 text-secondary" />
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+                <a href={cap.ctaHref} className="mt-auto inline-flex w-fit items-center gap-2 pt-7 text-sm font-semibold text-secondary transition-colors hover:text-[#F6C98E]">
+                  {cap.ctaLabel}<ArrowUpRight size={15} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
+              </motion.article>
             );
           })}
         </div>
