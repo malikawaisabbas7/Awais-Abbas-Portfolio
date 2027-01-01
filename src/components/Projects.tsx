@@ -52,7 +52,7 @@ function ProjectGridCard({
           {/* Top Visual Preview: Masked Grid + Glow + Optical Magnifier */}
           {currentShot ? (
             project.id === "meeting-alert" ? (
-              <div className="relative overflow-hidden border-b border-[#D8C9AE] bg-[#F5EFE1]/90 px-3 pb-4 pt-5">
+              <div className="relative overflow-hidden border-b border-[#26364D] bg-[#F3F6FC]/90 px-3 pb-4 pt-5">
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-8 inset-y-6 rounded-full bg-primary/20 opacity-40 blur-[55px]"
@@ -72,8 +72,8 @@ function ProjectGridCard({
                           <div
                             className={
                               shotIndex === 1
-                                ? "relative aspect-[9/19.5] overflow-hidden rounded-[1.15rem] border-[4px] border-[#D8C9AE] bg-black shadow-xl"
-                                : "relative aspect-[9/19.5] overflow-hidden rounded-[0.9rem] border-[3px] border-[#D8C9AE] bg-black/90 opacity-90 shadow-lg"
+                                ? "relative aspect-[9/19.5] overflow-hidden rounded-[1.15rem] border-[4px] border-[#26364D] bg-black shadow-xl"
+                                : "relative aspect-[9/19.5] overflow-hidden rounded-[0.9rem] border-[3px] border-[#26364D] bg-black/90 opacity-90 shadow-lg"
                             }
                           >
                             <Image
@@ -104,7 +104,7 @@ function ProjectGridCard({
                 </div>
               </div>
             ) : (
-            <div className="relative flex flex-col items-center justify-center overflow-hidden border-b border-[#D8C9AE] bg-[#F5EFE1]/90 px-4 pt-5 pb-4">
+            <div className="relative flex flex-col items-center justify-center overflow-hidden border-b border-[#26364D] bg-[#F3F6FC]/90 px-4 pt-5 pb-4">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-8 inset-y-6 rounded-full bg-primary/20 opacity-40 blur-[55px]"
@@ -114,7 +114,7 @@ function ProjectGridCard({
                 className="pointer-events-none absolute inset-0 subtle-grid [mask-image:radial-gradient(75%_65%_at_50%_50%,black,transparent)]"
               />
 
-              <div className="relative z-10 aspect-[9/19.5] w-[132px] overflow-hidden rounded-[1.35rem] border-[4px] border-[#D8C9AE] bg-black shadow-xl transition-transform duration-300 group-hover:scale-[1.03]">
+              <div className="relative z-10 aspect-[9/19.5] w-[132px] overflow-hidden rounded-[1.35rem] border-[4px] border-[#26364D] bg-black shadow-xl transition-transform duration-300 group-hover:scale-[1.03]">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={currentShot.src}
@@ -163,7 +163,7 @@ function ProjectGridCard({
             </div>
             )
           ) : (
-            <div className="relative flex h-[220px] flex-col justify-between overflow-hidden border-b border-[#D8C9AE] bg-[#F5EFE1]/90 p-5">
+            <div className="relative flex h-[220px] flex-col justify-between overflow-hidden border-b border-[#26364D] bg-[#F3F6FC]/90 p-5">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 subtle-grid opacity-70"
@@ -173,7 +173,7 @@ function ProjectGridCard({
                   <FolderGit2 size={14} />
                   Verified Code Module
                 </span>
-                <span className="rounded border border-[#D8C9AE] bg-[#E5D3AF] px-2 py-0.5 font-mono text-[10px] text-muted">
+                <span className="rounded border border-[#26364D] bg-[#111C2E] px-2 py-0.5 font-mono text-[10px] text-muted">
                   Kotlin
                 </span>
               </div>
@@ -218,19 +218,19 @@ function ProjectGridCard({
               {project.tech.slice(0, 4).map((tech) => (
                 <span
                   key={tech}
-                  className="rounded border border-[#D8C9AE] bg-[#F5EFE1] px-2 py-0.5 font-mono text-[11px] text-muted"
+                  className="rounded border border-[#26364D] bg-[#F3F6FC] px-2 py-0.5 font-mono text-[11px] text-muted"
                 >
                   {tech}
                 </span>
               ))}
               {project.tech.length > 4 && (
-                <span className="rounded border border-[#D8C9AE] bg-[#F5EFE1] px-2 py-0.5 font-mono text-[11px] text-secondary">
+                <span className="rounded border border-[#26364D] bg-[#F3F6FC] px-2 py-0.5 font-mono text-[11px] text-secondary">
                   +{project.tech.length - 4}
                 </span>
               )}
             </div>
 
-            <div className="relative z-20 mt-4 flex items-center justify-between gap-2 border-t border-[#D8C9AE] pt-4">
+            <div className="relative z-20 mt-4 flex items-center justify-between gap-2 border-t border-[#26364D] pt-4">
               <a
                 href={project.github}
                 target="_blank"
@@ -244,7 +244,7 @@ function ProjectGridCard({
               <button
                 type="button"
                 onClick={() => onSelect(project)}
-                className="inline-flex items-center gap-1 rounded-lg bg-primary/15 px-3 py-1.5 text-xs font-semibold text-secondary transition-colors hover:bg-primary hover:text-[#F5EFE1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                className="inline-flex items-center gap-1 rounded-lg bg-primary/15 px-3 py-1.5 text-xs font-semibold text-secondary transition-colors hover:bg-primary hover:text-[#F3F6FC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
                 View Details
                 <ArrowUpRight size={13} />
@@ -277,7 +277,7 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="section-pad border-t border-[#D8C9AE] bg-[#E5D3AF]/35"
+      className="section-pad border-t border-[#26364D] bg-[#111C2E]/35"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <SectionHeading
@@ -292,7 +292,7 @@ export default function Projects() {
           <div
             role="group"
             aria-label="Filter Android projects"
-            className="inline-flex flex-wrap items-center justify-center gap-1 rounded-xl border border-[#D8C9AE] bg-[#E5D3AF] p-1"
+            className="inline-flex flex-wrap items-center justify-center gap-1 rounded-xl border border-[#26364D] bg-[#111C2E] p-1"
           >
             {[
               { id: "featured", label: "Featured (7)" },
@@ -312,7 +312,7 @@ export default function Projects() {
                   }
                   className={`relative rounded-lg px-3.5 py-1.5 text-xs font-medium transition-colors sm:text-sm ${
                     active
-                      ? "text-[#F5EFE1]"
+                      ? "text-[#F3F6FC]"
                       : "text-muted hover:text-foreground"
                   }`}
                 >
