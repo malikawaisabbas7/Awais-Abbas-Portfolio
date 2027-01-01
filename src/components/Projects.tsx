@@ -67,7 +67,7 @@ function ProjectGridCard({
                       shot && (
                         <div
                           key={shot.src}
-                          className={shotIndex === 1 ? "w-[112px] shrink-0" : "w-[72px] shrink-0"}
+                          className={shotIndex === 1 ? "w-[100px] shrink-0 sm:w-[112px]" : "w-[64px] shrink-0 sm:w-[72px]"}
                         >
                           <div
                             className={
@@ -81,7 +81,7 @@ function ProjectGridCard({
                               alt={shot.alt}
                               fill
                               unoptimized
-                              sizes={shotIndex === 1 ? "112px" : "72px"}
+                              sizes={shotIndex === 1 ? "(max-width: 640px) 100px, 112px" : "(max-width: 640px) 64px, 72px"}
                               className="object-contain"
                             />
                           </div>
