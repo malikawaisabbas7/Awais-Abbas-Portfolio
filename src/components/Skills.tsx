@@ -42,7 +42,7 @@ const archFlowNodes = [
 export default function Skills() {
   return (
     <section id="skills" className="section-pad border-t border-[#46516B]">
-      <div className="mx-auto max-w-6xl px-5 sm:px-6">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6">
         <div className="mb-10 flex flex-col items-start">
           <div className="mb-2">
             <span className="skills-bounce-text font-display text-3xl font-extrabold uppercase tracking-wider text-transparent bg-gradient-to-r from-[#F0B875] to-[#F0B875] bg-clip-text sm:text-4xl">
