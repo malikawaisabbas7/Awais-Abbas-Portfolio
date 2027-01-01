@@ -61,7 +61,7 @@ export default function WhatICanDo() {
       id="services"
       className="section-pad border-t border-[#46516B] bg-[#252F4B]/70"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-6">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6">
         {/* Reference-inspired Services Typewriter Stroke-Fill Heading */}
         <div className="mb-14 flex flex-col items-center text-center">
           <span className="mb-3 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.18em] text-secondary">
