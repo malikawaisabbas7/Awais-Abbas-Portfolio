@@ -160,7 +160,7 @@ export default function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.22, ease: easeOutExpo }}
-            className="overflow-hidden border-b border-[#D8C9AE] bg-[#080B12]/95 px-5 py-4 backdrop-blur-lg lg:hidden"
+            className="overflow-hidden border-b border-[#D8C9AE] bg-[#E5D3AF]/95 px-5 py-4 backdrop-blur-lg lg:hidden"
           >
             <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
               {navLinks.map((link, i) => {
