@@ -52,7 +52,7 @@ function ProjectGridCard({
           {/* Top Visual Preview: Masked Grid + Glow + Optical Magnifier */}
           {currentShot ? (
             project.id === "meeting-alert" ? (
-              <div className="relative overflow-hidden border-b border-[#46516B]/80 bg-[linear-gradient(145deg,#202A45,#151D32)] px-3 pb-5 pt-7">
+              <div className="relative flex min-h-[340px] flex-col justify-center overflow-hidden border-b border-[#46516B]/80 bg-[linear-gradient(145deg,#202A45,#151D32)] px-3 pb-5 pt-7">
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-8 inset-y-6 rounded-full bg-primary/20 opacity-40 blur-[55px]"
@@ -104,7 +104,7 @@ function ProjectGridCard({
                 </div>
               </div>
             ) : (
-            <div className="relative flex flex-col items-center justify-center overflow-hidden border-b border-[#46516B]/80 bg-[linear-gradient(145deg,#202A45,#151D32)] px-4 pt-7 pb-5">
+            <div className="relative flex min-h-[340px] flex-col items-center justify-center overflow-hidden border-b border-[#46516B]/80 bg-[linear-gradient(145deg,#202A45,#151D32)] px-4 pt-7 pb-5">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-8 inset-y-6 rounded-full bg-primary/20 opacity-40 blur-[55px]"
@@ -163,7 +163,7 @@ function ProjectGridCard({
             </div>
             )
           ) : (
-            <div className="relative flex h-[220px] flex-col justify-between overflow-hidden border-b border-[#46516B] bg-[#1A2239] p-5">
+            <div className="relative flex min-h-[340px] flex-col justify-between overflow-hidden border-b border-[#46516B] bg-[#1A2239] p-5">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 subtle-grid opacity-70"
