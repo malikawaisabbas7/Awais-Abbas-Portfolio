@@ -90,7 +90,7 @@ export default function Navbar() {
           : "bg-transparent py-4"
       }`}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 sm:px-6">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 sm:px-6">
         <a
           href="#home"
           className="group flex items-center gap-2 rounded-md font-display text-base font-bold tracking-tight text-foreground sm:text-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
