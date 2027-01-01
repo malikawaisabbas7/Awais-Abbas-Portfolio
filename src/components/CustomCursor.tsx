@@ -141,7 +141,7 @@ export default function CustomCursor() {
           : "rgba(139, 92, 246, 0.7)";
         ctx.lineWidth = 1.6;
         ctx.shadowBlur = 14;
-        ctx.shadowColor = mouse.hovering ? "#22D3EE" : "#8B5CF6";
+        ctx.shadowColor = mouse.hovering ? "#AEC4D4" : "#790D16";
         ctx.beginPath();
         ctx.arc(comet.x, comet.y, ringRadius, 0, Math.PI * 2);
         ctx.stroke();
