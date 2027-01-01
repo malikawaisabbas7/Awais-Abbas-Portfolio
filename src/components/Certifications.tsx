@@ -74,11 +74,11 @@ function HoloCertificateCard({
       >
         {/* Top Holo Card Header */}
         <div className="relative z-10 flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-black/65 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#F3F6FC] backdrop-blur-sm">
+          <span className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-black/65 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#F3F4F8] backdrop-blur-sm">
             <BadgeCheck size={11} className="text-secondary" />
             Verified
           </span>
-          <span className="inline-flex items-center gap-1 font-mono text-[10px] text-[#F3F6FC]">
+          <span className="inline-flex items-center gap-1 font-mono text-[10px] text-[#F3F4F8]">
             <Sparkles size={11} />
             {cert.date ?? "2026"}
           </span>
@@ -86,7 +86,7 @@ function HoloCertificateCard({
 
         {/* Center Crest & Credential Title */}
         <div className="relative z-10 my-auto flex flex-col items-center text-center">
-          <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-white/20 bg-[#26364D] text-[#F3F6FC] shadow-lg backdrop-blur-md">
+          <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-white/20 bg-[#46516B] text-[#F3F4F8] shadow-lg backdrop-blur-md">
             <Award size={30} />
           </div>
 
@@ -94,31 +94,31 @@ function HoloCertificateCard({
             {cert.issuer}
           </p>
 
-          <h3 className="mt-2 font-display text-lg font-bold leading-snug text-[#F3F6FC]">
+          <h3 className="mt-2 font-display text-lg font-bold leading-snug text-[#F3F4F8]">
             {cert.title}
           </h3>
 
           {cert.credentialId && (
-            <p className="mt-2 rounded border border-[#26364D] bg-black/65 px-2.5 py-0.5 font-mono text-[10px] text-[#F3F6FC]">
+            <p className="mt-2 rounded border border-[#46516B] bg-black/65 px-2.5 py-0.5 font-mono text-[10px] text-[#F3F4F8]">
               ID: {cert.credentialId}
             </p>
           )}
 
           {cert.note && (
-            <p className="mt-2 text-[11px] leading-relaxed text-[#A7B4C8]">
+            <p className="mt-2 text-[11px] leading-relaxed text-[#B8C0D1]">
               {cert.note}
             </p>
           )}
         </div>
 
         {/* Bottom Action Strip */}
-        <div className="relative z-20 flex flex-col gap-2 border-t border-[#26364D] pt-3">
+        <div className="relative z-20 flex flex-col gap-2 border-t border-[#46516B] pt-3">
           {cert.credentialUrl && (
             <a
               href={cert.credentialUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-[#22D3EE] bg-[#22D3EE] px-3 py-1.5 text-xs font-semibold text-[#F3F6FC] transition-colors hover:bg-[#183B56]"
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-[#F0B875] bg-[#F0B875] px-3 py-1.5 text-xs font-semibold text-[#1E2640] transition-colors hover:bg-[#303B57]"
             >
               Verify Credential <ExternalLink size={12} />
             </a>
@@ -128,7 +128,7 @@ function HoloCertificateCard({
               href={cert.certificatePdf}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-white/20 bg-black/65 px-3 py-1.5 text-xs font-medium text-[#F3F6FC] transition-colors hover:border-white/60 hover:bg-black/80"
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-white/20 bg-black/65 px-3 py-1.5 text-xs font-medium text-[#F3F4F8] transition-colors hover:border-white/60 hover:bg-black/80"
             >
               <FileText size={12} /> View Certificate PDF
             </a>
@@ -145,7 +145,7 @@ export default function Certifications() {
   return (
     <section
       id="certifications"
-      className="section-pad border-t border-[#26364D] bg-[#111C2E]/30"
+      className="section-pad border-t border-[#46516B] bg-[#252F4B]/30"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <SectionHeading
