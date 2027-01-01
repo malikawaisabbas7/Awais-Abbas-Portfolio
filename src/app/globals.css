@@ -10,7 +10,7 @@
   --text-primary: #F3F4F8;
   --text-secondary: #B8C0D1;
   --border-subtle: #46516B;
-  --border-strong: rgba(79, 140, 255, 0.28);
+  --border-strong: rgba(220, 151, 80, 0.28);
 }
 
 @theme inline {
@@ -50,7 +50,7 @@ body {
 
 ::selection {
   color: #F3F4F8;
-  background: rgba(79, 140, 255, 0.78);
+  background: rgba(220, 151, 80, 0.78);
 }
 
 :focus-visible {
@@ -85,12 +85,12 @@ h6 {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(79, 140, 255, 0.32);
+  background: rgba(220, 151, 80, 0.32);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(79, 140, 255, 0.48);
+  background: rgba(220, 151, 80, 0.48);
 }
 
 .gradient-text {
@@ -111,12 +111,12 @@ h6 {
 }
 
 .surface-card-hover:hover {
-  border-color: rgba(79, 140, 255, 0.28);
-  box-shadow: 0 18px 40px -18px rgba(79, 140, 255, 0.18);
+  border-color: rgba(220, 151, 80, 0.28);
+  box-shadow: 0 18px 40px -18px rgba(220, 151, 80, 0.18);
 }
 
 .glass-nav {
-  background: rgba(11, 18, 32, 0.88);
+  background: rgba(30, 38, 64, 0.90);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border-subtle);
@@ -136,8 +136,8 @@ h6 {
 
 .subtle-grid {
   background-image:
-    linear-gradient(to right, rgba(79, 140, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(79, 140, 255, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(220, 151, 80, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(220, 151, 80, 0.045) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
@@ -156,11 +156,11 @@ h6 {
     linear-gradient(var(--bg-secondary), var(--bg-secondary)) padding-box,
     conic-gradient(
       from var(--border-angle),
-      rgba(79, 140, 255, 0.12) 0deg,
-      rgba(79, 140, 255, 0.55) 70deg,
-      rgba(34, 211, 238, 0.85) 140deg,
-      rgba(79, 140, 255, 0.10) 220deg,
-      rgba(79, 140, 255, 0.12) 360deg
+      rgba(220, 151, 80, 0.12) 0deg,
+      rgba(220, 151, 80, 0.55) 70deg,
+      rgba(240, 184, 117, 0.85) 140deg,
+      rgba(220, 151, 80, 0.10) 220deg,
+      rgba(220, 151, 80, 0.12) 360deg
     ) border-box;
   border: 1px solid transparent;
   animation: conic-rotate 7s linear infinite;
@@ -179,7 +179,7 @@ h6 {
   background-image: linear-gradient(
     110deg,
     transparent 25%,
-    rgba(79, 140, 255, 0.12) 50%,
+    rgba(220, 151, 80, 0.12) 50%,
     transparent 75%
   );
   background-size: 220% 100%;
@@ -274,7 +274,7 @@ h6 {
 .skills-bounce-text {
   display: inline-block;
   animation: skills-newbounce 3.2s ease-in-out infinite;
-  text-shadow: 0 8px 24px rgba(79, 140, 255, 0.28);
+  text-shadow: 0 8px 24px rgba(220, 151, 80, 0.28);
 }
 
 /* 2. Services Typewriter Stroke-Fill Heading (from johnson-takashi .services) */
@@ -290,9 +290,9 @@ h6 {
 .services-stroke-text {
   position: relative;
   display: inline-block;
-  color: rgba(243, 246, 252, 0.72);
+  color: rgba(243, 244, 248, 0.72);
   text-transform: uppercase;
-  -webkit-text-stroke: 1.5px rgba(79, 140, 255, 0.48);
+  -webkit-text-stroke: 1.5px rgba(220, 151, 80, 0.48);
   text-shadow: 0 6px 22px rgba(0, 0, 0, 0.30);
 }
 
@@ -329,7 +329,7 @@ h6 {
   display: inline-flex;
   flex-wrap: wrap;
   justify-content: center;
-  -webkit-box-reflect: below -10px linear-gradient(transparent, rgba(79, 140, 255, 0.12));
+  -webkit-box-reflect: below -10px linear-gradient(transparent, rgba(220, 151, 80, 0.12));
 }
 
 .waviy-title span {
@@ -434,7 +434,7 @@ h6 {
     5px 5px 5px -5px var(--color2),
     -7px -7px 10px -5px transparent,
     7px 7px 10px -5px transparent,
-    0 0 5px 0px rgba(11, 18, 32, 0),
+    0 0 5px 0px rgba(30, 38, 64, 0),
     0 35px 28px -16px rgba(0, 0, 0, 0.32);
   transition: transform 0.5s ease, box-shadow 0.2s ease;
   will-change: transform, filter;
@@ -496,7 +496,7 @@ h6 {
   background-image:
     url("https://assets.codepen.io/13471/sparkles.gif"),
     url("https://assets.codepen.io/13471/holo.png"),
-    linear-gradient(125deg, rgba(79, 140, 255, 0.30) 15%, rgba(17, 28, 46, 0.40) 30%, rgba(11, 18, 32, 0.30) 40%, rgba(124, 184, 255, 0.25) 60%, rgba(124, 184, 255, 0.40) 70%, rgba(79, 140, 255, 0.30) 85%);
+    linear-gradient(125deg, rgba(220, 151, 80, 0.30) 15%, rgba(37, 47, 75, 0.40) 30%, rgba(30, 38, 64, 0.30) 40%, rgba(246, 201, 142, 0.25) 60%, rgba(246, 201, 142, 0.40) 70%, rgba(220, 151, 80, 0.30) 85%);
   background-position: var(--px-spark) var(--py-spark);
   background-size: 160%;
   background-blend-mode: overlay;
@@ -529,7 +529,7 @@ h6 {
     20px 20px 30px -25px var(--color2),
     -7px -7px 10px -5px var(--color1),
     7px 7px 10px -5px var(--color2),
-    0 0 13px 4px rgba(79, 140, 255, 0.18),
+    0 0 13px 4px rgba(220, 151, 80, 0.18),
     0 35px 30px -16px rgba(0, 0, 0, 0.30);
 }
 
@@ -597,8 +597,8 @@ h6 {
   min-height: 290px;
   border-radius: 12px;
   box-shadow:
-    rgba(243, 246, 252, 0.18) 0px 2px 4px,
-    rgba(243, 246, 252, 0.12) 0px 7px 13px -3px;
+    rgba(243, 244, 248, 0.18) 0px 2px 4px,
+    rgba(243, 244, 248, 0.12) 0px 7px 13px -3px;
   transform-style: preserve-3d;
   outline: 0px dashed transparent;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, outline-offset 0.35s ease;
@@ -650,7 +650,7 @@ h6 {
   min-height: 290px;
   overflow: hidden;
   border-radius: 12px;
-  outline: 1px ridge rgba(79, 140, 255, 0.45);
+  outline: 1px ridge rgba(220, 151, 80, 0.45);
   outline-offset: -8px;
   transform-style: preserve-3d;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), outline-offset 0.35s ease;
@@ -661,8 +661,8 @@ h6 {
   inset: 0;
   background: radial-gradient(
     circle at 80% 20%,
-    rgba(34, 211, 238, 0.18) 0%,
-    rgba(79, 140, 255, 0.10) 45%,
+    rgba(240, 184, 117, 0.18) 0%,
+    rgba(220, 151, 80, 0.10) 45%,
     transparent 75%
   );
   opacity: 0;
@@ -674,9 +674,9 @@ h6 {
 .ref-item-stage:hover .ref-item-card {
   transform: rotateX(8deg) rotateY(-6deg) translateY(-4px);
   box-shadow:
-    rgba(79, 140, 255, 0.32) 0px 8px 24px,
-    rgba(34, 211, 238, 0.28) 0px 14px 32px -6px;
-  outline: 1px dashed rgba(34, 211, 238, 0.45);
+    rgba(220, 151, 80, 0.32) 0px 8px 24px,
+    rgba(240, 184, 117, 0.28) 0px 14px 32px -6px;
+  outline: 1px dashed rgba(240, 184, 117, 0.45);
   outline-offset: 16px;
 }
 
