@@ -20,8 +20,8 @@ export default function Home() {
         <TechMarquee />
         <About />
         <WhatICanDo />
-        <Skills />
         <Projects />
+        <Skills />
         <Experience />
         <Certifications />
         <GithubStats />

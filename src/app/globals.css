@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --bg-primary: #0b1020;
-  --bg-secondary: #121a2b;
-  --bg-card: #151e32;
-  --accent-primary: #8b5cf6;
-  --accent-secondary: #22d3ee;
-  --text-primary: #f8fafc;
-  --text-secondary: #a8b3c7;
+  --bg-primary: #080B12;
+  --bg-secondary: #101827;
+  --bg-card: #142033;
+  --accent-primary: #1688FF;
+  --accent-secondary: #65B7FF;
+  --text-primary: #E8EEF8;
+  --text-secondary: #AAB7CA;
   --border-subtle: rgba(148, 163, 184, 0.14);
   --border-strong: rgba(139, 92, 246, 0.35);
 }
@@ -38,22 +38,32 @@ html {
 }
 
 body {
+  min-width: 320px;
   background-color: var(--bg-primary);
   color: var(--text-primary);
   font-family: var(--font-sans);
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  body,
-  a,
-  button,
-  [role="button"] {
-    cursor: none;
-  }
+::selection {
+  color: #FFFFFF;
+  background: rgba(22, 136, 255, 0.72);
 }
+
+:focus-visible {
+  outline: 2px solid var(--accent-secondary);
+  outline-offset: 3px;
+}
+
+a,
+button,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Keep native pointer and keyboard affordances available to every visitor. */
 
 h1,
 h2,
@@ -83,7 +93,7 @@ h6 {
 }
 
 .gradient-text {
-  background: linear-gradient(120deg, #f8fafc 0%, #c4b5fd 45%, #22d3ee 100%);
+  background: linear-gradient(120deg, #E8EEF8 0%, #65B7FF 58%, #1688FF 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -294,12 +304,12 @@ h6 {
   height: 100%;
   overflow: hidden;
   white-space: nowrap;
-  background: linear-gradient(90deg, #8b5cf6 0%, #22d3ee 100%);
+  background: linear-gradient(90deg, #1688FF 0%, #65B7FF 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-stroke: 0px transparent;
-  border-right: 3px solid #22d3ee;
+  border-right: 3px solid #65B7FF;
   animation: services-fill 5.5s linear infinite;
 }
 
@@ -602,7 +612,7 @@ h6 {
   border-radius: 100px;
   z-index: 0;
   content: "";
-  border: 2px solid #8b5cf6;
+  border: 2px solid #1688FF;
   transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
 }
@@ -620,13 +630,13 @@ h6 {
 .ref-item-corner-tl {
   top: -12px;
   left: -12px;
-  border-color: #22d3ee;
+  border-color: #65B7FF;
 }
 
 .ref-item-corner-br {
   bottom: -12px;
   right: -12px;
-  border-color: #22d3ee;
+  border-color: #65B7FF;
 }
 
 .ref-item-picture {

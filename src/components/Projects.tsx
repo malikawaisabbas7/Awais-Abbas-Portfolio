@@ -13,6 +13,7 @@ import { TiltCard } from "./MotionPrimitives";
 import { easeOutExpo, springSnappy, viewportOnce } from "@/lib/motion";
 
 const FEATURED_GRID_IDS = new Set([
+  "meeting-alert",
   "spin-decision-wheel",
   "bluetooth-tracker",
   "local-music-player",
@@ -50,6 +51,59 @@ function ProjectGridCard({
         <div className="surface-card surface-card-hover group flex h-full flex-col overflow-hidden rounded-2xl">
           {/* Top Visual Preview: Masked Grid + Glow + Optical Magnifier */}
           {currentShot ? (
+            project.id === "meeting-alert" ? (
+              <div className="relative overflow-hidden border-b border-white/10 bg-[#0B1020]/90 px-3 pb-4 pt-5">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-8 inset-y-6 rounded-full bg-primary/20 opacity-40 blur-[55px]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 subtle-grid [mask-image:radial-gradient(75%_65%_at_50%_50%,black,transparent)]"
+                />
+                <div className="relative z-10 flex items-end justify-center gap-2.5 sm:gap-3">
+                  {[project.screenshots[1], project.screenshots[0], project.screenshots[2]].map(
+                    (shot, shotIndex) =>
+                      shot && (
+                        <div
+                          key={shot.src}
+                          className={shotIndex === 1 ? "w-[100px] shrink-0 sm:w-[112px]" : "w-[64px] shrink-0 sm:w-[72px]"}
+                        >
+                          <div
+                            className={
+                              shotIndex === 1
+                                ? "relative aspect-[9/19.5] overflow-hidden rounded-[1.15rem] border-[4px] border-[#1F293D] bg-black shadow-xl"
+                                : "relative aspect-[9/19.5] overflow-hidden rounded-[0.9rem] border-[3px] border-[#1F293D] bg-black/90 opacity-90 shadow-lg"
+                            }
+                          >
+                            <Image
+                              src={shot.src}
+                              alt={shot.alt}
+                              fill
+                              unoptimized
+                              sizes={shotIndex === 1 ? "(max-width: 640px) 100px, 112px" : "(max-width: 640px) 64px, 72px"}
+                              className="object-contain"
+                            />
+                          </div>
+                          <p className="mt-2 line-clamp-2 text-center font-mono text-[9px] leading-tight text-muted">
+                            {shotIndex === 1
+                              ? "DASHBOARD"
+                              : shotIndex === 0
+                                ? "ALERTS"
+                                : "SETTINGS"}
+                          </p>
+                        </div>
+                      )
+                  )}
+                </div>
+                <div className="relative z-10 mt-3 flex items-center justify-center gap-1.5">
+                  <span className="h-1.5 w-1.5 rounded-full bg-secondary" />
+                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-secondary">
+                    Android app · In development
+                  </span>
+                </div>
+              </div>
+            ) : (
             <div className="relative flex flex-col items-center justify-center overflow-hidden border-b border-white/10 bg-[#0B1020]/90 px-4 pt-5 pb-4">
               <div
                 aria-hidden="true"
@@ -81,6 +135,7 @@ function ProjectGridCard({
                         alt={currentShot.alt}
                         fill
                         sizes="140px"
+                        unoptimized
                         className="object-contain"
                       />
                     </ImageMagnifier>
@@ -106,6 +161,7 @@ function ProjectGridCard({
                 </div>
               )}
             </div>
+            )
           ) : (
             <div className="relative flex h-[220px] flex-col justify-between overflow-hidden border-b border-white/10 bg-[#0B1020]/90 p-5">
               <div
@@ -221,27 +277,9 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="section-pad border-t border-white/5 bg-[#121A2B]/30"
+      className="section-pad border-t border-white/5 bg-[#101827]/35"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
-        {/* Waviy "PREVIOUS WORKS" Wave Heading */}
-        <div className="mb-6 flex flex-col items-center text-center">
-          <div
-            aria-label="Previous Works"
-            className="waviy-title mb-4 font-display text-3xl font-extrabold tracking-wide text-secondary sm:text-4xl md:text-5xl"
-          >
-            {"PREVIOUS WORKS".split("").map((char, idx) => (
-              <span
-                key={idx}
-                style={{ "--i": idx + 1 } as React.CSSProperties}
-                className={char === " " ? "w-3 sm:w-4" : "gradient-text"}
-              >
-                {char === " " ? "\u00A0" : char}
-              </span>
-            ))}
-          </div>
-        </div>
-
         <SectionHeading
           eyebrow="Featured Projects"
           title="Native Android Applications"
@@ -257,7 +295,7 @@ export default function Projects() {
             className="inline-flex flex-wrap items-center justify-center gap-1 rounded-xl border border-white/10 bg-[#121A2B] p-1"
           >
             {[
-              { id: "featured", label: "Featured (6)" },
+              { id: "featured", label: "Featured (7)" },
               { id: "all", label: `All Apps (${projects.length})` },
               { id: "compose", label: "Jetpack Compose" },
               { id: "xml", label: "XML & Platform" },

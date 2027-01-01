@@ -41,7 +41,7 @@ export default function About() {
   return (
     <section
       id="about"
-      className="section-pad border-t border-white/5 bg-[#121A2B]/40"
+      className="section-pad border-t border-white/5 bg-[#101827]/40"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <SectionHeading
@@ -72,7 +72,20 @@ export default function About() {
               <p>
                 My development approach focuses on clean code, maintainable
                 architecture, and solving real-world problems through technology.
+                I have completed Android development internships with MindByte
+                Studios and CodeAlpha, alongside independently building portfolio applications.
               </p>
+              <div className="rounded-xl border border-primary/25 bg-primary/5 p-4">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-secondary">
+                  AI-assisted engineering workflow
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-muted">
+                  I use tools such as Claude Code, Antigravity, and ChatGPT Codex
+                  to support planning and implementation. I review generated
+                  changes, investigate issues, and validate the result through
+                  builds and testing rather than relying on unverified output.
+                </p>
+              </div>
             </div>
 
             <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-white/10 pt-5">
@@ -80,7 +93,7 @@ export default function About() {
                 href={siteConfig.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-[#0B1020] px-4 py-2 text-xs font-medium text-foreground transition-colors hover:border-primary/50 hover:text-secondary sm:text-sm"
+                className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-[#080B12] px-4 py-2 text-xs font-medium text-foreground transition-colors hover:border-primary/50 hover:text-secondary sm:text-sm"
               >
                 <FaGithub size={15} />
                 GitHub
@@ -89,7 +102,7 @@ export default function About() {
                 href={siteConfig.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-[#0B1020] px-4 py-2 text-xs font-medium text-foreground transition-colors hover:border-primary/50 hover:text-secondary sm:text-sm"
+                className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-[#080B12] px-4 py-2 text-xs font-medium text-foreground transition-colors hover:border-primary/50 hover:text-secondary sm:text-sm"
               >
                 <FaLinkedin size={15} />
                 LinkedIn

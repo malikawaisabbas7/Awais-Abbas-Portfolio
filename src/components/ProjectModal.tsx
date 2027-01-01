@@ -81,10 +81,10 @@ function ProjectModalDialog({
         exit={{ opacity: 0, y: 14, scale: 0.98 }}
         transition={{ duration: 0.22 }}
         onClick={(e) => e.stopPropagation()}
-        className="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#121A2B] shadow-2xl"
+        className="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#101827] shadow-2xl"
       >
         {/* Sticky Header */}
-        <div className="flex items-start justify-between gap-4 border-b border-white/10 bg-[#151E32]/90 px-5 py-4 sm:px-7">
+        <div className="flex items-start justify-between gap-4 border-b border-white/10 bg-[#142033]/90 px-5 py-4 sm:px-7">
           <div className="min-w-0">
             <span className="inline-flex items-center rounded-full border border-primary/30 bg-primary/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-primary">
               {project.badge}
@@ -114,10 +114,10 @@ function ProjectModalDialog({
             <div className="space-y-4">
               {currentScreenshot ? (
                 <>
-                  <div className="relative flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#0B1020] p-4">
+                  <div className="relative flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#080B12] p-4">
                     {/* Media Mode Switcher if demo GIF is available */}
                     {project.demoGif && (
-                      <div className="mb-3 flex items-center gap-2 rounded-lg border border-white/10 bg-[#151E32] p-1">
+                      <div className="mb-3 flex items-center gap-2 rounded-lg border border-white/10 bg-[#142033] p-1">
                         <button
                           type="button"
                           onClick={() => setShowDemoGif(false)}
@@ -163,6 +163,7 @@ function ProjectModalDialog({
                             src={currentScreenshot.src}
                             alt={currentScreenshot.alt}
                             fill
+                            unoptimized
                             sizes="(max-width: 768px) 235px, 260px"
                             className="object-contain"
                           />
@@ -196,6 +197,7 @@ function ProjectModalDialog({
                             src={shot.src}
                             alt={shot.alt}
                             fill
+                            unoptimized
                             sizes="40px"
                             className="object-cover"
                           />
@@ -205,7 +207,7 @@ function ProjectModalDialog({
                   )}
                 </>
               ) : (
-                <div className="rounded-2xl border border-white/10 bg-[#0B1020] p-6">
+                <div className="rounded-2xl border border-white/10 bg-[#080B12] p-6">
                   <div className="mb-3 flex items-center gap-2 text-secondary">
                     <FolderGit2 size={18} />
                     <span className="font-mono text-xs uppercase tracking-wider">
@@ -217,7 +219,7 @@ function ProjectModalDialog({
                   </p>
                   {project.moduleSummary && (
                     <>
-                      <p className="mt-2 break-all rounded-lg border border-white/10 bg-[#151E32] px-3 py-2 font-mono text-xs text-muted">
+                      <p className="mt-2 break-all rounded-lg border border-white/10 bg-[#142033] px-3 py-2 font-mono text-xs text-muted">
                         {project.moduleSummary.packagePath}
                       </p>
                       <ul className="mt-4 space-y-2">
@@ -240,7 +242,7 @@ function ProjectModalDialog({
               )}
 
               {/* Quick Technical Metadata */}
-              <div className="space-y-2.5 rounded-xl border border-white/10 bg-[#151E32] p-4 text-xs">
+              <div className="space-y-2.5 rounded-xl border border-white/10 bg-[#142033] p-4 text-xs">
                 <div className="flex items-start gap-2.5">
                   <Smartphone size={15} className="mt-0.5 shrink-0 text-primary" />
                   <div>
@@ -289,7 +291,7 @@ function ProjectModalDialog({
               </div>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="rounded-xl border border-white/10 bg-[#151E32] p-4">
+                <div className="rounded-xl border border-white/10 bg-[#142033] p-4">
                   <h4 className="font-mono text-xs uppercase tracking-wider text-primary">
                     Problem Statement
                   </h4>
@@ -297,7 +299,7 @@ function ProjectModalDialog({
                     {project.problemStatement}
                   </p>
                 </div>
-                <div className="rounded-xl border border-white/10 bg-[#151E32] p-4">
+                <div className="rounded-xl border border-white/10 bg-[#142033] p-4">
                   <h4 className="font-mono text-xs uppercase tracking-wider text-secondary">
                     Solution
                   </h4>
@@ -362,7 +364,7 @@ function ProjectModalDialog({
                   {project.tech.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-md border border-white/10 bg-[#0B1020] px-2.5 py-1 font-mono text-xs text-foreground/90"
+                      className="rounded-md border border-white/10 bg-[#080B12] px-2.5 py-1 font-mono text-xs text-foreground/90"
                     >
                       {tech}
                     </span>

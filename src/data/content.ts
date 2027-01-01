@@ -30,6 +30,7 @@ export interface EducationItem {
   institution: string;
   period: string;
   cgpa: string;
+  finalSemesterGpa: string;
 }
 
 export interface CertificationItem {
@@ -202,6 +203,7 @@ export const education: EducationItem = {
   institution: "University of Mianwali",
   period: "2022–2026",
   cgpa: "3.11/4.00",
+  finalSemesterGpa: "3.92/4.00",
 };
 
 export const certifications: CertificationItem[] = [
