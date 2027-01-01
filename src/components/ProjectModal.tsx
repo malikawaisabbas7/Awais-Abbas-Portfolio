@@ -163,6 +163,7 @@ function ProjectModalDialog({
                             src={currentScreenshot.src}
                             alt={currentScreenshot.alt}
                             fill
+                            unoptimized
                             sizes="(max-width: 768px) 235px, 260px"
                             className="object-contain"
                           />
@@ -196,6 +197,7 @@ function ProjectModalDialog({
                             src={shot.src}
                             alt={shot.alt}
                             fill
+                            unoptimized
                             sizes="40px"
                             className="object-cover"
                           />
