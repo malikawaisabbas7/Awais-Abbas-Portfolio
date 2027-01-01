@@ -123,7 +123,7 @@ function ProjectModalDialog({
                           onClick={() => setShowDemoGif(false)}
                           className={`flex items-center gap-1.5 rounded-md px-3 py-1 text-xs font-medium transition-colors ${
                             !showDemoGif
-                              ? "bg-primary text-[#F3F4F8]"
+                              ? "bg-primary text-[#1E2640]"
                               : "text-muted hover:text-foreground"
                           }`}
                         >
@@ -134,7 +134,7 @@ function ProjectModalDialog({
                           onClick={() => setShowDemoGif(true)}
                           className={`flex items-center gap-1.5 rounded-md px-3 py-1 text-xs font-medium transition-colors ${
                             showDemoGif
-                              ? "bg-primary text-[#F3F4F8]"
+                              ? "bg-primary text-[#1E2640]"
                               : "text-muted hover:text-foreground"
                           }`}
                         >
