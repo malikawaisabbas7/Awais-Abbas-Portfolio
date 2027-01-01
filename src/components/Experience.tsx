@@ -45,7 +45,7 @@ export default function Experience() {
               >
                 <span
                   aria-hidden="true"
-                  className="absolute top-7 -left-6 flex h-5 w-5 items-center justify-center rounded-full border border-primary/50 bg-[#080B12]"
+                  className="absolute top-7 -left-6 flex h-5 w-5 items-center justify-center rounded-full border border-primary/50 bg-[#E5D3AF]"
                 >
                   <span className="h-2 w-2 rounded-full bg-secondary" />
                 </span>
@@ -64,7 +64,7 @@ export default function Experience() {
                   </div>
 
                   <div className="flex flex-col items-start gap-1 sm:items-end">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D8C9AE] bg-[#080B12] px-3 py-1 font-mono text-xs text-muted">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D8C9AE] bg-[#E5D3AF] px-3 py-1 font-mono text-xs text-muted">
                       <Calendar size={12} className="text-primary" />
                       {exp.period}
                     </span>
@@ -94,7 +94,7 @@ export default function Experience() {
                   {exp.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-md border border-[#D8C9AE] bg-[#080B12] px-2.5 py-1 font-mono text-[11px] text-muted"
+                      className="rounded-md border border-[#D8C9AE] bg-[#E5D3AF] px-2.5 py-1 font-mono text-[11px] text-muted"
                     >
                       {tech}
                     </span>
@@ -128,7 +128,7 @@ export default function Experience() {
                 </div>
               </div>
 
-              <div className="space-y-3 rounded-xl border border-[#D8C9AE] bg-[#080B12] p-4">
+              <div className="space-y-3 rounded-xl border border-[#D8C9AE] bg-[#E5D3AF] p-4">
                 <div>
                   <p className="text-base font-bold text-foreground">
                     {education.degree}
@@ -148,7 +148,7 @@ export default function Experience() {
                       <Award size={13} className="text-secondary" />
                       CGPA: {education.cgpa}
                     </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-md border border-[#D8C9AE] bg-[#080B12] px-2.5 py-1 font-semibold text-muted">
+                    <span className="inline-flex items-center gap-1.5 rounded-md border border-[#D8C9AE] bg-[#E5D3AF] px-2.5 py-1 font-semibold text-muted">
                       Final semester: {education.finalSemesterGpa}
                     </span>
                   </div>
