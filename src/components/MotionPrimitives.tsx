@@ -34,7 +34,7 @@ export function TiltCard({
   const rotateY = useSpring(rawRotateY, { stiffness: 260, damping: 24 });
   const glowOpacity = useSpring(rawGlowOpacity, { stiffness: 220, damping: 25 });
 
-  const sheenBackground = useMotionTemplate`radial-gradient(360px circle at ${rawMouseX}% ${rawMouseY}%, rgba(139, 92, 246, 0.14), rgba(34, 211, 238, 0.06) 45%, transparent 75%)`;
+  const sheenBackground = useMotionTemplate`radial-gradient(360px circle at ${rawMouseX}% ${rawMouseY}%, rgba(220, 151, 80, 0.13), rgba(240, 184, 117, 0.055) 45%, transparent 75%)`;
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const el = ref.current;
