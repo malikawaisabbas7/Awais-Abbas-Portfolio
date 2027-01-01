@@ -52,7 +52,7 @@ function ProjectGridCard({
           {/* Top Visual Preview: Masked Grid + Glow + Optical Magnifier */}
           {currentShot ? (
             project.id === "meeting-alert" ? (
-              <div className="relative overflow-hidden border-b border-[#46516B] bg-[#1A2239] px-3 pb-4 pt-5">
+              <div className="relative overflow-hidden border-b border-[#46516B]/80 bg-[linear-gradient(145deg,#202A45,#151D32)] px-3 pb-5 pt-7">
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-8 inset-y-6 rounded-full bg-primary/20 opacity-40 blur-[55px]"
@@ -104,7 +104,7 @@ function ProjectGridCard({
                 </div>
               </div>
             ) : (
-            <div className="relative flex flex-col items-center justify-center overflow-hidden border-b border-[#46516B] bg-[#1A2239] px-4 pt-5 pb-4">
+            <div className="relative flex flex-col items-center justify-center overflow-hidden border-b border-[#46516B]/80 bg-[linear-gradient(145deg,#202A45,#151D32)] px-4 pt-7 pb-5">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-8 inset-y-6 rounded-full bg-primary/20 opacity-40 blur-[55px]"
@@ -114,7 +114,7 @@ function ProjectGridCard({
                 className="pointer-events-none absolute inset-0 subtle-grid [mask-image:radial-gradient(75%_65%_at_50%_50%,black,transparent)]"
               />
 
-              <div className="relative z-10 aspect-[9/19.5] w-[132px] overflow-hidden rounded-[1.35rem] border-[4px] border-[#46516B] bg-black shadow-xl transition-transform duration-300 group-hover:scale-[1.03]">
+              <div className="relative z-10 aspect-[9/19.5] w-[148px] overflow-hidden rounded-[1.35rem] border-[4px] border-[#46516B] bg-black shadow-xl transition-transform duration-300 group-hover:scale-[1.03]">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={currentShot.src}
@@ -191,7 +191,7 @@ function ProjectGridCard({
           )}
 
           {/* Compact Card Body */}
-          <div className="flex flex-1 flex-col p-5">
+          <div className="flex flex-1 flex-col p-6">
             <div className="flex items-center justify-between gap-2">
               <span className="rounded-full border border-primary/30 bg-primary/10 px-2.5 py-0.5 font-mono text-[10px] font-medium text-secondary">
                 {project.badge}
@@ -201,11 +201,11 @@ function ProjectGridCard({
               </span>
             </div>
 
-            <h3 className="mt-2.5 text-lg font-bold text-foreground">
+            <h3 className="mt-3 text-xl font-bold tracking-tight text-foreground">
               {project.title}
             </h3>
 
-            <p className="mt-1.5 line-clamp-3 flex-1 text-xs leading-relaxed text-muted sm:text-sm">
+            <p className="mt-2 line-clamp-3 flex-1 text-sm leading-6 text-muted">
               {project.description}
             </p>
 
@@ -214,7 +214,7 @@ function ProjectGridCard({
               <span className="truncate">{project.architecture}</span>
             </div>
 
-            <div className="mt-3.5 flex flex-wrap gap-1.5">
+            <div className="mt-4 flex flex-wrap gap-2">
               {project.tech.slice(0, 4).map((tech) => (
                 <span
                   key={tech}
@@ -277,9 +277,9 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="section-pad border-t border-[#46516B] bg-[#252F4B]/35"
+      className="section-pad border-t border-[#46516B]/75 bg-[linear-gradient(180deg,rgba(37,47,75,0.38),rgba(30,38,64,0.12))]"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-6">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6">
         <SectionHeading
           eyebrow="Featured Projects"
           title="Native Android Applications"
@@ -333,7 +333,7 @@ export default function Projects() {
         {/* 3-Col Desktop / 2-Col Tablet / 1-Col Mobile Grid */}
         <motion.div
           layout
-          className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+          className="grid grid-cols-1 gap-7 md:grid-cols-2 xl:grid-cols-3"
         >
           <AnimatePresence mode="popLayout">
             {visibleProjects.map((project, index) => (
