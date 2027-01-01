@@ -65,7 +65,7 @@ export default function ImageMagnifier({
             backgroundSize: `${coords.width * zoom}px ${coords.height * zoom}px`,
             backgroundPosition: `${bgPosX} ${bgPosY}`,
           }}
-          className="pointer-events-none absolute z-30 hidden rounded-full border-2 border-secondary/90 bg-[#0B1020] shadow-[0_0_24px_rgba(34,211,238,0.45),inset_0_0_14px_rgba(255,255,255,0.2)] sm:block"
+          className="pointer-events-none absolute z-30 hidden rounded-full border-2 border-secondary/90 bg-[#F5EFE1] shadow-[0_0_24px_rgba(174,196,212,0.45),inset_0_0_14px_rgba(255,255,255,0.2)] sm:block"
         />
       )}
     </div>
