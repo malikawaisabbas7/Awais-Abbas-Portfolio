@@ -104,7 +104,7 @@ export default function GithubStats() {
   const kotlinCount = repos.filter((r) => r.language === "Kotlin").length;
 
   return (
-    <section id="github" className="section-pad border-t border-white/5">
+    <section id="github" className="section-pad border-t border-[#D8C9AE]">
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <SectionHeading
           eyebrow="GitHub"
@@ -120,7 +120,7 @@ export default function GithubStats() {
           className="surface-card rounded-2xl p-6 sm:p-8"
         >
           {/* Profile Summary Header */}
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#D8C9AE] pb-6">
             <div className="flex items-center gap-3.5">
               <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-primary/30 bg-primary/15 text-foreground">
                 <FaGithub size={22} />
@@ -144,7 +144,7 @@ export default function GithubStats() {
                 href={`${siteConfig.githubUrl}?tab=repositories`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-foreground transition-colors hover:border-primary/50 hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:text-sm"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#D8C9AE] bg-white/5 px-4 py-2 text-xs font-semibold text-foreground transition-colors hover:border-primary/50 hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:text-sm"
               >
                 <FaGithub size={14} />
                 GitHub Repositories
@@ -156,7 +156,7 @@ export default function GithubStats() {
                 href={siteConfig.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-foreground transition-colors hover:border-secondary/50 hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary sm:text-sm"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#D8C9AE] bg-white/5 px-4 py-2 text-xs font-semibold text-foreground transition-colors hover:border-secondary/50 hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary sm:text-sm"
               >
                 <FaLinkedin size={14} />
                 LinkedIn Profile
@@ -166,7 +166,7 @@ export default function GithubStats() {
           </div>
 
           {usingFallback && (
-            <div className="mt-4 flex items-center gap-2 rounded-lg border border-white/10 bg-[#0B1020] px-3.5 py-2 text-xs text-muted">
+            <div className="mt-4 flex items-center gap-2 rounded-lg border border-[#D8C9AE] bg-[#F5EFE1] px-3.5 py-2 text-xs text-muted">
               <AlertCircle size={14} className="shrink-0 text-secondary" />
               <span>
                 Showing verified repository snapshot (GitHub public API rate limit
@@ -181,7 +181,7 @@ export default function GithubStats() {
               {Array.from({ length: 6 }).map((_, idx) => (
                 <div
                   key={idx}
-                  className="h-36 animate-pulse rounded-xl border border-white/10 bg-[#0B1020]/70 p-4"
+                  className="h-36 animate-pulse rounded-xl border border-[#D8C9AE] bg-[#F5EFE1]/70 p-4"
                 />
               ))}
             </div>
@@ -201,7 +201,7 @@ export default function GithubStats() {
                   href={repo.html_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex flex-col justify-between rounded-xl border border-white/10 bg-[#0B1020] p-4 transition-colors hover:border-primary/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  className="group flex flex-col justify-between rounded-xl border border-[#D8C9AE] bg-[#F5EFE1] p-4 transition-colors hover:border-primary/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">
@@ -226,7 +226,7 @@ export default function GithubStats() {
                     </p>
                   </div>
 
-                  <div className="mt-4 flex items-center justify-between gap-2 border-t border-white/5 pt-3 font-mono text-[11px] text-muted">
+                  <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#D8C9AE] pt-3 font-mono text-[11px] text-muted">
                     <span className="inline-flex items-center gap-1.5">
                       <Code2 size={12} className="text-primary" />
                       {repo.language ?? "Kotlin"}
