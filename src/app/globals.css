@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --bg-primary: #F5EFE1;
-  --bg-secondary: #E5D3AF;
-  --bg-card: #E5D3AF;
-  --accent-primary: #790D16;
-  --accent-secondary: #36566B;
-  --accent-soft: #AEC4D4;
-  --text-primary: #29231C;
-  --text-secondary: #62584B;
-  --border-subtle: #D8C9AE;
-  --border-strong: rgba(121, 13, 22, 0.28);
+  --bg-primary: #0B1220;
+  --bg-secondary: #111C2E;
+  --bg-card: #111C2E;
+  --accent-primary: #4F8CFF;
+  --accent-secondary: #22D3EE;
+  --accent-soft: #7CB8FF;
+  --text-primary: #F3F6FC;
+  --text-secondary: #A7B4C8;
+  --border-subtle: #26364D;
+  --border-strong: rgba(79, 140, 255, 0.28);
 }
 
 @theme inline {
@@ -35,7 +35,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5.5rem;
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 body {
@@ -49,8 +49,8 @@ body {
 }
 
 ::selection {
-  color: #F5EFE1;
-  background: rgba(121, 13, 22, 0.78);
+  color: #F3F6FC;
+  background: rgba(79, 140, 255, 0.78);
 }
 
 :focus-visible {
@@ -85,16 +85,16 @@ h6 {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(121, 13, 22, 0.32);
+  background: rgba(79, 140, 255, 0.32);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(121, 13, 22, 0.48);
+  background: rgba(79, 140, 255, 0.48);
 }
 
 .gradient-text {
-  background: linear-gradient(120deg, #29231C 0%, #AEC4D4 58%, #790D16 100%);
+  background: linear-gradient(120deg, #F3F6FC 0%, #7CB8FF 58%, #4F8CFF 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -103,7 +103,7 @@ h6 {
 .surface-card {
   background-color: var(--bg-card);
   border: 1px solid var(--border-subtle);
-  box-shadow: 0 10px 30px -15px rgba(41, 35, 28, 0.22);
+  box-shadow: 0 10px 30px -15px rgba(243, 246, 252, 0.22);
 }
 
 .surface-card-hover {
@@ -111,12 +111,12 @@ h6 {
 }
 
 .surface-card-hover:hover {
-  border-color: rgba(121, 13, 22, 0.28);
-  box-shadow: 0 18px 40px -18px rgba(121, 13, 22, 0.18);
+  border-color: rgba(79, 140, 255, 0.28);
+  box-shadow: 0 18px 40px -18px rgba(79, 140, 255, 0.18);
 }
 
 .glass-nav {
-  background: rgba(245, 239, 225, 0.88);
+  background: rgba(11, 18, 32, 0.88);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border-subtle);
@@ -136,8 +136,8 @@ h6 {
 
 .subtle-grid {
   background-image:
-    linear-gradient(to right, rgba(121, 13, 22, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(121, 13, 22, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(79, 140, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(79, 140, 255, 0.045) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
@@ -156,11 +156,11 @@ h6 {
     linear-gradient(var(--bg-secondary), var(--bg-secondary)) padding-box,
     conic-gradient(
       from var(--border-angle),
-      rgba(121, 13, 22, 0.12) 0deg,
-      rgba(121, 13, 22, 0.55) 70deg,
-      rgba(54, 86, 107, 0.85) 140deg,
-      rgba(121, 13, 22, 0.10) 220deg,
-      rgba(121, 13, 22, 0.12) 360deg
+      rgba(79, 140, 255, 0.12) 0deg,
+      rgba(79, 140, 255, 0.55) 70deg,
+      rgba(34, 211, 238, 0.85) 140deg,
+      rgba(79, 140, 255, 0.10) 220deg,
+      rgba(79, 140, 255, 0.12) 360deg
     ) border-box;
   border: 1px solid transparent;
   animation: conic-rotate 7s linear infinite;
@@ -179,7 +179,7 @@ h6 {
   background-image: linear-gradient(
     110deg,
     transparent 25%,
-    rgba(121, 13, 22, 0.12) 50%,
+    rgba(79, 140, 255, 0.12) 50%,
     transparent 75%
   );
   background-size: 220% 100%;
@@ -274,7 +274,7 @@ h6 {
 .skills-bounce-text {
   display: inline-block;
   animation: skills-newbounce 3.2s ease-in-out infinite;
-  text-shadow: 0 8px 24px rgba(121, 13, 22, 0.28);
+  text-shadow: 0 8px 24px rgba(79, 140, 255, 0.28);
 }
 
 /* 2. Services Typewriter Stroke-Fill Heading (from johnson-takashi .services) */
@@ -290,10 +290,10 @@ h6 {
 .services-stroke-text {
   position: relative;
   display: inline-block;
-  color: rgba(229, 211, 175, 0.6);
+  color: rgba(17, 28, 46, 0.6);
   text-transform: uppercase;
-  -webkit-text-stroke: 1.5px rgba(121, 13, 22, 0.48);
-  text-shadow: 0 6px 22px rgba(41, 35, 28, 0.24);
+  -webkit-text-stroke: 1.5px rgba(79, 140, 255, 0.48);
+  text-shadow: 0 6px 22px rgba(243, 246, 252, 0.24);
 }
 
 .services-stroke-text::before {
@@ -305,12 +305,12 @@ h6 {
   height: 100%;
   overflow: hidden;
   white-space: nowrap;
-  background: linear-gradient(90deg, #790D16 0%, #AEC4D4 100%);
+  background: linear-gradient(90deg, #4F8CFF 0%, #7CB8FF 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-stroke: 0px transparent;
-  border-right: 3px solid #AEC4D4;
+  border-right: 3px solid #7CB8FF;
   animation: services-fill 5.5s linear infinite;
 }
 
@@ -329,7 +329,7 @@ h6 {
   display: inline-flex;
   flex-wrap: wrap;
   justify-content: center;
-  -webkit-box-reflect: below -10px linear-gradient(transparent, rgba(121, 13, 22, 0.12));
+  -webkit-box-reflect: below -10px linear-gradient(transparent, rgba(79, 140, 255, 0.12));
 }
 
 .waviy-title span {
@@ -418,8 +418,8 @@ h6 {
 }
 
 .holo-card {
-  --color1: #AEC4D4;
-  --color2: #790D16;
+  --color1: #7CB8FF;
+  --color2: #4F8CFF;
   --lp: 50%;
   --tp: 50%;
   --px-spark: 50%;
@@ -428,40 +428,40 @@ h6 {
   position: relative;
   overflow: hidden;
   border-radius: 5% / 3.5%;
-  background-color: #E5D3AF;
+  background-color: #111C2E;
   box-shadow:
     -5px -5px 5px -5px var(--color1),
     5px 5px 5px -5px var(--color2),
     -7px -7px 10px -5px transparent,
     7px 7px 10px -5px transparent,
-    0 0 5px 0px rgba(245, 239, 225, 0),
-    0 35px 28px -16px rgba(41, 35, 28, 0.28);
+    0 0 5px 0px rgba(11, 18, 32, 0),
+    0 35px 28px -16px rgba(243, 246, 252, 0.28);
   transition: transform 0.5s ease, box-shadow 0.2s ease;
   will-change: transform, filter;
   transform-origin: center;
 }
 
 .holo-card.holo-charizard {
-  --color1: #E5D3AF;
-  --color2: #790D16;
+  --color1: #111C2E;
+  --color2: #4F8CFF;
 }
 
 .holo-card.holo-pika {
-  --color1: #AEC4D4;
-  --color2: #E5D3AF;
+  --color1: #7CB8FF;
+  --color2: #111C2E;
 }
 
 .holo-card.holo-eevee {
-  --color1: #D8C9AE;
-  --color2: #E5D3AF;
-  --color3: #AEC4D4;
-  --color4: #AEC4D4;
-  --color5: #790D16;
+  --color1: #26364D;
+  --color2: #111C2E;
+  --color3: #7CB8FF;
+  --color4: #7CB8FF;
+  --color5: #4F8CFF;
 }
 
 .holo-card.holo-mewtwo {
-  --color1: #AEC4D4;
-  --color2: #790D16;
+  --color1: #7CB8FF;
+  --color2: #4F8CFF;
 }
 
 .holo-card::before,
@@ -496,7 +496,7 @@ h6 {
   background-image:
     url("https://assets.codepen.io/13471/sparkles.gif"),
     url("https://assets.codepen.io/13471/holo.png"),
-    linear-gradient(125deg, rgba(121, 13, 22, 0.30) 15%, rgba(229, 211, 175, 0.40) 30%, rgba(245, 239, 225, 0.30) 40%, rgba(174, 196, 212, 0.25) 60%, rgba(174, 196, 212, 0.40) 70%, rgba(121, 13, 22, 0.30) 85%);
+    linear-gradient(125deg, rgba(79, 140, 255, 0.30) 15%, rgba(17, 28, 46, 0.40) 30%, rgba(11, 18, 32, 0.30) 40%, rgba(124, 184, 255, 0.25) 60%, rgba(124, 184, 255, 0.40) 70%, rgba(79, 140, 255, 0.30) 85%);
   background-position: var(--px-spark) var(--py-spark);
   background-size: 160%;
   background-blend-mode: overlay;
@@ -529,8 +529,8 @@ h6 {
     20px 20px 30px -25px var(--color2),
     -7px -7px 10px -5px var(--color1),
     7px 7px 10px -5px var(--color2),
-    0 0 13px 4px rgba(121, 13, 22, 0.18),
-    0 35px 30px -16px rgba(41, 35, 28, 0.24);
+    0 0 13px 4px rgba(79, 140, 255, 0.18),
+    0 35px 30px -16px rgba(243, 246, 252, 0.24);
 }
 
 .holo-card.holo-eevee:hover,
@@ -538,7 +538,7 @@ h6 {
   box-shadow:
     0 0 30px -5px white,
     0 0 10px -2px white,
-    0 35px 30px -16px rgba(41, 35, 28, 0.24);
+    0 35px 30px -16px rgba(243, 246, 252, 0.24);
 }
 
 .holo-card.holo-active::before,
@@ -591,14 +591,14 @@ h6 {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: #E5D3AF;
+  background: #111C2E;
   width: 100%;
   max-width: 400px;
   min-height: 290px;
   border-radius: 12px;
   box-shadow:
-    rgba(41, 35, 28, 0.18) 0px 2px 4px,
-    rgba(41, 35, 28, 0.12) 0px 7px 13px -3px;
+    rgba(243, 246, 252, 0.18) 0px 2px 4px,
+    rgba(243, 246, 252, 0.12) 0px 7px 13px -3px;
   transform-style: preserve-3d;
   outline: 0px dashed transparent;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, outline-offset 0.35s ease;
@@ -613,7 +613,7 @@ h6 {
   border-radius: 100px;
   z-index: 0;
   content: "";
-  border: 2px solid #790D16;
+  border: 2px solid #4F8CFF;
   transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
 }
@@ -631,13 +631,13 @@ h6 {
 .ref-item-corner-tl {
   top: -12px;
   left: -12px;
-  border-color: #AEC4D4;
+  border-color: #7CB8FF;
 }
 
 .ref-item-corner-br {
   bottom: -12px;
   right: -12px;
-  border-color: #AEC4D4;
+  border-color: #7CB8FF;
 }
 
 .ref-item-picture {
@@ -650,7 +650,7 @@ h6 {
   min-height: 290px;
   overflow: hidden;
   border-radius: 12px;
-  outline: 1px ridge rgba(121, 13, 22, 0.45);
+  outline: 1px ridge rgba(79, 140, 255, 0.45);
   outline-offset: -8px;
   transform-style: preserve-3d;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), outline-offset 0.35s ease;
@@ -661,8 +661,8 @@ h6 {
   inset: 0;
   background: radial-gradient(
     circle at 80% 20%,
-    rgba(54, 86, 107, 0.18) 0%,
-    rgba(121, 13, 22, 0.10) 45%,
+    rgba(34, 211, 238, 0.18) 0%,
+    rgba(79, 140, 255, 0.10) 45%,
     transparent 75%
   );
   opacity: 0;
@@ -674,9 +674,9 @@ h6 {
 .ref-item-stage:hover .ref-item-card {
   transform: rotateX(8deg) rotateY(-6deg) translateY(-4px);
   box-shadow:
-    rgba(121, 13, 22, 0.32) 0px 8px 24px,
-    rgba(54, 86, 107, 0.28) 0px 14px 32px -6px;
-  outline: 1px dashed rgba(54, 86, 107, 0.45);
+    rgba(79, 140, 255, 0.32) 0px 8px 24px,
+    rgba(34, 211, 238, 0.28) 0px 14px 32px -6px;
+  outline: 1px dashed rgba(34, 211, 238, 0.45);
   outline-offset: 16px;
 }
 
