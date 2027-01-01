@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --bg-primary: #080B12;
-  --bg-secondary: #101827;
-  --bg-card: #142033;
-  --accent-primary: #1688FF;
-  --accent-secondary: #65B7FF;
-  --text-primary: #E8EEF8;
-  --text-secondary: #AAB7CA;
-  --border-subtle: rgba(148, 163, 184, 0.14);
-  --border-strong: rgba(139, 92, 246, 0.35);
+  --bg-primary: #F5EFE1;
+  --bg-secondary: #E5D3AF;
+  --bg-card: #E5D3AF;
+  --accent-primary: #790D16;
+  --accent-secondary: #AEC4D4;
+  --text-primary: #29231C;
+  --text-secondary: #62584B;
+  --border-subtle: #D8C9AE;
+  --border-strong: rgba(121, 13, 22, 0.28);
 }
 
 @theme inline {
@@ -34,7 +34,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5.5rem;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
@@ -84,16 +84,16 @@ h6 {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(139, 92, 246, 0.45);
+  background: rgba(121, 13, 22, 0.32);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(139, 92, 246, 0.7);
+  background: rgba(121, 13, 22, 0.48);
 }
 
 .gradient-text {
-  background: linear-gradient(120deg, #E8EEF8 0%, #65B7FF 58%, #1688FF 100%);
+  background: linear-gradient(120deg, #29231C 0%, #AEC4D4 58%, #790D16 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -110,12 +110,12 @@ h6 {
 }
 
 .surface-card-hover:hover {
-  border-color: rgba(139, 92, 246, 0.35);
-  box-shadow: 0 18px 40px -18px rgba(139, 92, 246, 0.22);
+  border-color: rgba(121, 13, 22, 0.28);
+  box-shadow: 0 18px 40px -18px rgba(121, 13, 22, 0.18);
 }
 
 .glass-nav {
-  background: rgba(11, 16, 32, 0.82);
+  background: rgba(245, 239, 225, 0.88);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border-subtle);
@@ -135,8 +135,8 @@ h6 {
 
 .subtle-grid {
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, rgba(121, 13, 22, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(121, 13, 22, 0.045) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
@@ -155,11 +155,11 @@ h6 {
     linear-gradient(var(--bg-secondary), var(--bg-secondary)) padding-box,
     conic-gradient(
       from var(--border-angle),
-      rgba(139, 92, 246, 0.15) 0deg,
-      rgba(139, 92, 246, 0.75) 70deg,
-      rgba(34, 211, 238, 0.75) 140deg,
-      rgba(139, 92, 246, 0.12) 220deg,
-      rgba(139, 92, 246, 0.15) 360deg
+      rgba(121, 13, 22, 0.12) 0deg,
+      rgba(121, 13, 22, 0.55) 70deg,
+      rgba(174, 196, 212, 0.85) 140deg,
+      rgba(121, 13, 22, 0.10) 220deg,
+      rgba(121, 13, 22, 0.12) 360deg
     ) border-box;
   border: 1px solid transparent;
   animation: conic-rotate 7s linear infinite;
@@ -273,7 +273,7 @@ h6 {
 .skills-bounce-text {
   display: inline-block;
   animation: skills-newbounce 3.2s ease-in-out infinite;
-  text-shadow: 0 8px 24px rgba(139, 92, 246, 0.35);
+  text-shadow: 0 8px 24px rgba(121, 13, 22, 0.28);
 }
 
 /* 2. Services Typewriter Stroke-Fill Heading (from johnson-takashi .services) */
@@ -289,7 +289,7 @@ h6 {
 .services-stroke-text {
   position: relative;
   display: inline-block;
-  color: rgba(11, 16, 32, 0.6);
+  color: rgba(229, 211, 175, 0.6);
   text-transform: uppercase;
   -webkit-text-stroke: 1.5px rgba(139, 92, 246, 0.65);
   text-shadow: 0 6px 22px rgba(2, 6, 23, 0.8);
@@ -304,12 +304,12 @@ h6 {
   height: 100%;
   overflow: hidden;
   white-space: nowrap;
-  background: linear-gradient(90deg, #1688FF 0%, #65B7FF 100%);
+  background: linear-gradient(90deg, #790D16 0%, #AEC4D4 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-stroke: 0px transparent;
-  border-right: 3px solid #65B7FF;
+  border-right: 3px solid #AEC4D4;
   animation: services-fill 5.5s linear infinite;
 }
 
@@ -417,8 +417,8 @@ h6 {
 }
 
 .holo-card {
-  --color1: #efb2fb;
-  --color2: #acc6f8;
+  --color1: #AEC4D4;
+  --color2: #790D16;
   --lp: 50%;
   --tp: 50%;
   --px-spark: 50%;
@@ -427,7 +427,7 @@ h6 {
   position: relative;
   overflow: hidden;
   border-radius: 5% / 3.5%;
-  background-color: #080d1a;
+  background-color: #E5D3AF;
   box-shadow:
     -5px -5px 5px -5px var(--color1),
     5px 5px 5px -5px var(--color2),
@@ -441,26 +441,26 @@ h6 {
 }
 
 .holo-card.holo-charizard {
-  --color1: #fac76e;
-  --color2: #dd571c;
+  --color1: #E5D3AF;
+  --color2: #790D16;
 }
 
 .holo-card.holo-pika {
-  --color1: #54a29e;
-  --color2: #a79d66;
+  --color1: #AEC4D4;
+  --color2: #E5D3AF;
 }
 
 .holo-card.holo-eevee {
-  --color1: #ec9bb6;
-  --color2: #ccac6f;
-  --color3: #69e4a5;
-  --color4: #8ec5d6;
-  --color5: #b98cce;
+  --color1: #D8C9AE;
+  --color2: #E5D3AF;
+  --color3: #AEC4D4;
+  --color4: #AEC4D4;
+  --color5: #790D16;
 }
 
 .holo-card.holo-mewtwo {
-  --color1: #efb2fb;
-  --color2: #acc6f8;
+  --color1: #AEC4D4;
+  --color2: #790D16;
 }
 
 .holo-card::before,
@@ -590,7 +590,7 @@ h6 {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: #060a14;
+  background: #E5D3AF;
   width: 100%;
   max-width: 400px;
   min-height: 290px;
@@ -612,7 +612,7 @@ h6 {
   border-radius: 100px;
   z-index: 0;
   content: "";
-  border: 2px solid #1688FF;
+  border: 2px solid #790D16;
   transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
 }
@@ -630,13 +630,13 @@ h6 {
 .ref-item-corner-tl {
   top: -12px;
   left: -12px;
-  border-color: #65B7FF;
+  border-color: #AEC4D4;
 }
 
 .ref-item-corner-br {
   bottom: -12px;
   right: -12px;
-  border-color: #65B7FF;
+  border-color: #AEC4D4;
 }
 
 .ref-item-picture {
@@ -660,8 +660,8 @@ h6 {
   inset: 0;
   background: radial-gradient(
     circle at 80% 20%,
-    rgba(34, 211, 238, 0.16) 0%,
-    rgba(139, 92, 246, 0.14) 45%,
+    rgba(174, 196, 212, 0.18) 0%,
+    rgba(121, 13, 22, 0.10) 45%,
     transparent 75%
   );
   opacity: 0;
@@ -673,9 +673,9 @@ h6 {
 .ref-item-stage:hover .ref-item-card {
   transform: rotateX(8deg) rotateY(-6deg) translateY(-4px);
   box-shadow:
-    rgba(139, 92, 246, 0.45) 0px 8px 24px,
-    rgba(34, 211, 238, 0.28) 0px 14px 32px -6px;
-  outline: 1px dashed rgba(34, 211, 238, 0.45);
+    rgba(121, 13, 22, 0.32) 0px 8px 24px,
+    rgba(174, 196, 212, 0.28) 0px 14px 32px -6px;
+  outline: 1px dashed rgba(174, 196, 212, 0.45);
   outline-offset: 16px;
 }
 
