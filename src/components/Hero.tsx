@@ -89,10 +89,10 @@ export default function Hero() {
     <section
       ref={sectionRef}
       id="home"
-      className="relative overflow-hidden pt-20 pb-12 sm:pt-[5.25rem] sm:pb-16"
+      className="relative overflow-hidden pt-24 pb-14 sm:pt-28 sm:pb-20"
     >
       {/* Controlled dark-tech backdrop with cell-ripple ambient grid */}
-      <div className="pointer-events-none absolute inset-0 -z-10 subtle-grid" />
+      <div className="pointer-events-none absolute inset-0 -z-10 subtle-grid opacity-40" />
       <svg
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 h-full w-full opacity-60"
@@ -120,7 +120,7 @@ export default function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1.1, delay: 0.2 }}
-        className="pointer-events-none absolute top-16 right-0 -z-10 h-[360px] w-[420px] rounded-full bg-[radial-gradient(circle_at_center,rgba(220,151,80,0.08),transparent_70%)] blur-2xl"
+        className="pointer-events-none absolute top-20 right-0 -z-10 h-[300px] w-[360px] rounded-full bg-[radial-gradient(circle_at_center,rgba(220,151,80,0.055),transparent_70%)] blur-2xl"
       />
 
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 sm:px-6 lg:grid-cols-[1.12fr_0.88fr] lg:gap-16">
@@ -197,7 +197,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 18, filter: "blur(6px)" }}
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             transition={{ duration: 0.6, delay: 0.08, ease: easeOutExpo }}
-            className="max-w-[15ch] text-4xl font-bold leading-[1.06] tracking-[-0.045em] text-foreground sm:text-5xl lg:text-[3.65rem]"
+            className="max-w-[19ch] text-4xl font-bold leading-[1.08] tracking-[-0.045em] text-foreground sm:text-5xl lg:text-[3.55rem]"
           >
             Building Android experiences{" "}
             <span className="gradient-text">that matter.</span>
