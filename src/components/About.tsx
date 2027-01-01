@@ -41,7 +41,7 @@ export default function About() {
   return (
     <section
       id="about"
-      className="section-pad border-t border-[#D8C9AE] bg-[#E5D3AF]/40"
+      className="section-pad border-t border-[#26364D] bg-[#111C2E]/40"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <SectionHeading
@@ -88,12 +88,12 @@ export default function About() {
               </div>
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-[#D8C9AE] pt-5">
+            <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-[#26364D] pt-5">
               <a
                 href={siteConfig.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-[#D8C9AE] bg-[#E5D3AF] px-4 py-2 text-xs font-medium text-foreground transition-colors hover:border-primary/50 hover:text-secondary sm:text-sm"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#26364D] bg-[#111C2E] px-4 py-2 text-xs font-medium text-foreground transition-colors hover:border-primary/50 hover:text-secondary sm:text-sm"
               >
                 <FaGithub size={15} />
                 GitHub
@@ -102,7 +102,7 @@ export default function About() {
                 href={siteConfig.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-[#D8C9AE] bg-[#E5D3AF] px-4 py-2 text-xs font-medium text-foreground transition-colors hover:border-primary/50 hover:text-secondary sm:text-sm"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#26364D] bg-[#111C2E] px-4 py-2 text-xs font-medium text-foreground transition-colors hover:border-primary/50 hover:text-secondary sm:text-sm"
               >
                 <FaLinkedin size={15} />
                 LinkedIn
