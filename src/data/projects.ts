@@ -50,7 +50,28 @@ export const projects: Project[] = [
     uiToolkit: "Jetpack Compose · Material 3",
     architecture: "Clean Architecture · MVVM · Hilt · Room · DataStore",
     sdkRange: "Native Android (Kotlin)",
-    screenshots: [],
+    screenshots: [
+      {
+        src: "https://raw.githubusercontent.com/malikawaisabbas7/MeetingAlertApp/main/docs/ui-ux/audit_screenshots/g_reg_home.png",
+        alt: "Meeting Alert Android dashboard showing profile status, alert summary, and app navigation",
+        caption: "Dashboard · Current development build",
+      },
+      {
+        src: "https://raw.githubusercontent.com/malikawaisabbas7/MeetingAlertApp/main/docs/ui-ux/audit_screenshots/d3_alerts_active.png",
+        alt: "Meeting Alert alert center showing active meeting mention alerts",
+        caption: "Alert Center · Active alert workflow",
+      },
+      {
+        src: "https://raw.githubusercontent.com/malikawaisabbas7/MeetingAlertApp/main/docs/ui-ux/audit_screenshots/e_notification_settings.png",
+        alt: "Meeting Alert notification settings for sound, vibration, escalation, and quiet hours",
+        caption: "Notification Settings · User-configurable alert behavior",
+      },
+      {
+        src: "https://raw.githubusercontent.com/malikawaisabbas7/MeetingAlertApp/main/docs/ui-ux/audit_screenshots/f_simulator_scenarios_fixed.png",
+        alt: "Meeting Alert debug event simulator showing sample caption scenarios and priority levels",
+        caption: "Event Simulator · Debug-only development tool",
+      },
+    ],
     moduleSummary: {
       packagePath: "com.meetingalert.app",
       components: [
