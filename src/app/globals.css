@@ -102,7 +102,7 @@ h6 {
 .surface-card {
   background-color: var(--bg-card);
   border: 1px solid var(--border-subtle);
-  box-shadow: 0 10px 30px -15px rgba(2, 6, 23, 0.7);
+  box-shadow: 0 10px 30px -15px rgba(41, 35, 28, 0.22);
 }
 
 .surface-card-hover {
@@ -291,8 +291,8 @@ h6 {
   display: inline-block;
   color: rgba(229, 211, 175, 0.6);
   text-transform: uppercase;
-  -webkit-text-stroke: 1.5px rgba(139, 92, 246, 0.65);
-  text-shadow: 0 6px 22px rgba(2, 6, 23, 0.8);
+  -webkit-text-stroke: 1.5px rgba(121, 13, 22, 0.48);
+  text-shadow: 0 6px 22px rgba(41, 35, 28, 0.24);
 }
 
 .services-stroke-text::before {
@@ -328,7 +328,7 @@ h6 {
   display: inline-flex;
   flex-wrap: wrap;
   justify-content: center;
-  -webkit-box-reflect: below -10px linear-gradient(transparent, rgba(139, 92, 246, 0.16));
+  -webkit-box-reflect: below -10px linear-gradient(transparent, rgba(121, 13, 22, 0.12));
 }
 
 .waviy-title span {
@@ -434,7 +434,7 @@ h6 {
     -7px -7px 10px -5px transparent,
     7px 7px 10px -5px transparent,
     0 0 5px 0px rgba(245, 239, 225, 0),
-    0 35px 28px -16px rgba(0, 0, 0, 0.75);
+    0 35px 28px -16px rgba(41, 35, 28, 0.28);
   transition: transform 0.5s ease, box-shadow 0.2s ease;
   will-change: transform, filter;
   transform-origin: center;
@@ -529,7 +529,7 @@ h6 {
     -7px -7px 10px -5px var(--color1),
     7px 7px 10px -5px var(--color2),
     0 0 13px 4px rgba(121, 13, 22, 0.18),
-    0 35px 30px -16px rgba(0, 0, 0, 0.7);
+    0 35px 30px -16px rgba(41, 35, 28, 0.24);
 }
 
 .holo-card.holo-eevee:hover,
@@ -537,7 +537,7 @@ h6 {
   box-shadow:
     0 0 30px -5px white,
     0 0 10px -2px white,
-    0 35px 30px -16px rgba(0, 0, 0, 0.7);
+    0 35px 30px -16px rgba(41, 35, 28, 0.24);
 }
 
 .holo-card.holo-active::before,
@@ -596,8 +596,8 @@ h6 {
   min-height: 290px;
   border-radius: 12px;
   box-shadow:
-    rgba(0, 0, 0, 0.5) 0px 2px 4px,
-    rgba(0, 0, 0, 0.35) 0px 7px 13px -3px;
+    rgba(41, 35, 28, 0.18) 0px 2px 4px,
+    rgba(41, 35, 28, 0.12) 0px 7px 13px -3px;
   transform-style: preserve-3d;
   outline: 0px dashed transparent;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, outline-offset 0.35s ease;
@@ -649,7 +649,7 @@ h6 {
   min-height: 290px;
   overflow: hidden;
   border-radius: 12px;
-  outline: 1px ridge rgba(139, 92, 246, 0.6);
+  outline: 1px ridge rgba(121, 13, 22, 0.45);
   outline-offset: -8px;
   transform-style: preserve-3d;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), outline-offset 0.35s ease;
