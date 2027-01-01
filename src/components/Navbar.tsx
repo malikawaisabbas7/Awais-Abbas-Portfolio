@@ -87,7 +87,7 @@ export default function Navbar() {
       className={`fixed top-0 left-0 right-0 z-[70] transition-all duration-300 ${
         scrolled
           ? "glass-nav py-3 shadow-lg shadow-black/25"
-          : "bg-transparent py-4"
+          : "glass-nav py-4"
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 sm:px-6">
