@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --bg-primary: #0B1220;
-  --bg-secondary: #111C2E;
-  --bg-card: #111C2E;
-  --accent-primary: #4F8CFF;
-  --accent-secondary: #22D3EE;
-  --accent-soft: #7CB8FF;
-  --text-primary: #F3F6FC;
-  --text-secondary: #A7B4C8;
-  --border-subtle: #26364D;
+  --bg-primary: #1E2640;
+  --bg-secondary: #252F4B;
+  --bg-card: #303B57;
+  --accent-primary: #DC9750;
+  --accent-secondary: #F0B875;
+  --accent-soft: #F6C98E;
+  --text-primary: #F3F4F8;
+  --text-secondary: #B8C0D1;
+  --border-subtle: #46516B;
   --border-strong: rgba(79, 140, 255, 0.28);
 }
 
@@ -49,7 +49,7 @@ body {
 }
 
 ::selection {
-  color: #F3F6FC;
+  color: #F3F4F8;
   background: rgba(79, 140, 255, 0.78);
 }
 
@@ -94,7 +94,7 @@ h6 {
 }
 
 .gradient-text {
-  background: linear-gradient(120deg, #F3F6FC 0%, #7CB8FF 58%, #4F8CFF 100%);
+  background: linear-gradient(120deg, #F3F4F8 0%, #F6C98E 58%, #DC9750 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -305,12 +305,12 @@ h6 {
   height: 100%;
   overflow: hidden;
   white-space: nowrap;
-  background: linear-gradient(90deg, #4F8CFF 0%, #7CB8FF 100%);
+  background: linear-gradient(90deg, #DC9750 0%, #F6C98E 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-stroke: 0px transparent;
-  border-right: 3px solid #7CB8FF;
+  border-right: 3px solid #F6C98E;
   animation: services-fill 5.5s linear infinite;
 }
 
@@ -418,8 +418,8 @@ h6 {
 }
 
 .holo-card {
-  --color1: #7CB8FF;
-  --color2: #4F8CFF;
+  --color1: #F6C98E;
+  --color2: #DC9750;
   --lp: 50%;
   --tp: 50%;
   --px-spark: 50%;
@@ -428,7 +428,7 @@ h6 {
   position: relative;
   overflow: hidden;
   border-radius: 5% / 3.5%;
-  background-color: #111C2E;
+  background-color: #252F4B;
   box-shadow:
     -5px -5px 5px -5px var(--color1),
     5px 5px 5px -5px var(--color2),
@@ -442,26 +442,26 @@ h6 {
 }
 
 .holo-card.holo-charizard {
-  --color1: #111C2E;
-  --color2: #4F8CFF;
+  --color1: #252F4B;
+  --color2: #DC9750;
 }
 
 .holo-card.holo-pika {
-  --color1: #7CB8FF;
-  --color2: #111C2E;
+  --color1: #F6C98E;
+  --color2: #252F4B;
 }
 
 .holo-card.holo-eevee {
-  --color1: #26364D;
-  --color2: #111C2E;
-  --color3: #7CB8FF;
-  --color4: #7CB8FF;
-  --color5: #4F8CFF;
+  --color1: #46516B;
+  --color2: #252F4B;
+  --color3: #F6C98E;
+  --color4: #F6C98E;
+  --color5: #DC9750;
 }
 
 .holo-card.holo-mewtwo {
-  --color1: #7CB8FF;
-  --color2: #4F8CFF;
+  --color1: #F6C98E;
+  --color2: #DC9750;
 }
 
 .holo-card::before,
@@ -591,7 +591,7 @@ h6 {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: #111C2E;
+  background: #252F4B;
   width: 100%;
   max-width: 400px;
   min-height: 290px;
@@ -613,7 +613,7 @@ h6 {
   border-radius: 100px;
   z-index: 0;
   content: "";
-  border: 2px solid #4F8CFF;
+  border: 2px solid #DC9750;
   transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
 }
@@ -631,13 +631,13 @@ h6 {
 .ref-item-corner-tl {
   top: -12px;
   left: -12px;
-  border-color: #7CB8FF;
+  border-color: #F6C98E;
 }
 
 .ref-item-corner-br {
   bottom: -12px;
   right: -12px;
-  border-color: #7CB8FF;
+  border-color: #F6C98E;
 }
 
 .ref-item-picture {
