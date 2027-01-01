@@ -114,7 +114,7 @@ function ProjectModalDialog({
             <div className="space-y-4">
               {currentScreenshot ? (
                 <>
-                  <div className="relative flex flex-col items-center justify-center rounded-2xl border border-[#D8C9AE] bg-[#080B12] p-4">
+                  <div className="relative flex flex-col items-center justify-center rounded-2xl border border-[#D8C9AE] bg-[#E5D3AF] p-4">
                     {/* Media Mode Switcher if demo GIF is available */}
                     {project.demoGif && (
                       <div className="mb-3 flex items-center gap-2 rounded-lg border border-[#D8C9AE] bg-[#E5D3AF] p-1">
@@ -207,7 +207,7 @@ function ProjectModalDialog({
                   )}
                 </>
               ) : (
-                <div className="rounded-2xl border border-[#D8C9AE] bg-[#080B12] p-6">
+                <div className="rounded-2xl border border-[#D8C9AE] bg-[#E5D3AF] p-6">
                   <div className="mb-3 flex items-center gap-2 text-secondary">
                     <FolderGit2 size={18} />
                     <span className="font-mono text-xs uppercase tracking-wider">
@@ -364,7 +364,7 @@ function ProjectModalDialog({
                   {project.tech.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-md border border-[#D8C9AE] bg-[#080B12] px-2.5 py-1 font-mono text-xs text-foreground/90"
+                      className="rounded-md border border-[#D8C9AE] bg-[#E5D3AF] px-2.5 py-1 font-mono text-xs text-foreground/90"
                     >
                       {tech}
                     </span>
