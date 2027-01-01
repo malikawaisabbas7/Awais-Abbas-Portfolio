@@ -244,7 +244,7 @@ function ProjectGridCard({
               <button
                 type="button"
                 onClick={() => onSelect(project)}
-                className="inline-flex items-center gap-1 rounded-lg bg-primary/15 px-3 py-1.5 text-xs font-semibold text-secondary transition-colors hover:bg-primary hover:text-[#29231C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                className="inline-flex items-center gap-1 rounded-lg bg-primary/15 px-3 py-1.5 text-xs font-semibold text-secondary transition-colors hover:bg-primary hover:text-[#F5EFE1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
                 View Details
                 <ArrowUpRight size={13} />
@@ -312,7 +312,7 @@ export default function Projects() {
                   }
                   className={`relative rounded-lg px-3.5 py-1.5 text-xs font-medium transition-colors sm:text-sm ${
                     active
-                      ? "text-[#29231C]"
+                      ? "text-[#F5EFE1]"
                       : "text-muted hover:text-foreground"
                   }`}
                 >
