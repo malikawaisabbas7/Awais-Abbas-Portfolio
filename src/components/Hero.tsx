@@ -139,7 +139,7 @@ export default function Hero() {
               whileTap={{ scale: 0.98 }}
               onClick={() => setPortraitOpen(true)}
               aria-label="Enlarge profile portrait of Awais Abbas"
-              className="group relative h-28 w-24 shrink-0 overflow-hidden rounded-2xl border border-primary/40 bg-[#151E32] shadow-md ring-2 ring-primary/15 transition-colors hover:border-secondary/60 hover:ring-secondary/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary sm:h-32 sm:w-28"
+              className="group relative h-28 w-24 shrink-0 overflow-hidden rounded-2xl border border-primary/40 bg-[#E5D3AF] shadow-md ring-2 ring-primary/15 transition-colors hover:border-secondary/60 hover:ring-secondary/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary sm:h-32 sm:w-28"
             >
               <Image
                 src="/profile.png"
@@ -150,7 +150,7 @@ export default function Hero() {
                 className="object-cover object-top transition-transform duration-300 group-hover:scale-105"
               />
               <PortraitTileReveal rows={4} cols={4} />
-              <span className="absolute right-1.5 bottom-1.5 z-20 flex h-6 w-6 items-center justify-center rounded-md bg-black/65 text-white/90 opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
+              <span className="absolute right-1.5 bottom-1.5 z-20 flex h-6 w-6 items-center justify-center rounded-md bg-black/65 text-[#29231C]/90 opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
                 <Maximize2 size={11} />
               </span>
             </motion.button>
@@ -232,7 +232,7 @@ export default function Hero() {
                   ease: easeOutExpo,
                 }}
                 whileHover={{ y: -3 }}
-                className="rounded-xl border border-white/10 bg-[#121A2B]/85 px-3.5 py-2.5 transition-colors hover:border-primary/40"
+                className="rounded-xl border border-[#D8C9AE] bg-[#E5D3AF]/85 px-3.5 py-2.5 transition-colors hover:border-primary/40"
               >
                 <p className="font-mono text-[10px] uppercase tracking-wider text-secondary">
                   {item.label}
@@ -255,7 +255,7 @@ export default function Hero() {
               whileHover={{ y: -2, scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               href="#projects"
-              className="animate-shiny-badge inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-primary/25 transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+              className="animate-shiny-badge inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-[#29231C] shadow-lg shadow-primary/25 transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
             >
               View My Projects
               <ArrowRight size={16} />
@@ -265,7 +265,7 @@ export default function Hero() {
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.98 }}
               href="#contact"
-              className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-[#151E32] px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:border-primary/50 hover:bg-[#19233A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="inline-flex items-center gap-2 rounded-lg border border-[#D8C9AE] bg-[#E5D3AF] px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:border-primary/50 hover:bg-[#D8C9AE] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <Mail size={16} />
               Let&apos;s Work Together
@@ -276,7 +276,7 @@ export default function Hero() {
               whileTap={{ scale: 0.98 }}
               href={siteConfig.cvPath}
               download={siteConfig.cvDownloadName}
-              className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-[#121A2B] px-4 py-3 text-sm font-medium text-muted transition-colors hover:border-white/25 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="inline-flex items-center gap-2 rounded-lg border border-[#D8C9AE] bg-[#E5D3AF] px-4 py-3 text-sm font-medium text-muted transition-colors hover:border-[#790D16]/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <Download size={16} />
               <span>CV</span>
@@ -289,7 +289,7 @@ export default function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Awais Abbas on GitHub"
-              className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-[#121A2B] px-4 py-3 text-sm font-medium text-muted transition-colors hover:border-white/25 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="inline-flex items-center gap-2 rounded-lg border border-[#D8C9AE] bg-[#E5D3AF] px-4 py-3 text-sm font-medium text-muted transition-colors hover:border-[#790D16]/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <FaGithub size={16} />
               <span>GitHub</span>
@@ -302,7 +302,7 @@ export default function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Awais Abbas on LinkedIn"
-              className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-[#121A2B] px-4 py-3 text-sm font-medium text-muted transition-colors hover:border-white/25 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="inline-flex items-center gap-2 rounded-lg border border-[#D8C9AE] bg-[#E5D3AF] px-4 py-3 text-sm font-medium text-muted transition-colors hover:border-[#790D16]/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <FaLinkedin size={16} />
               <span>LinkedIn</span>
@@ -339,13 +339,13 @@ export default function Hero() {
           <div className="pointer-events-none absolute -inset-4 -z-10 rounded-[3rem] bg-[radial-gradient(circle_at_center,rgba(139,92,246,0.2),rgba(34,211,238,0.08)_55%,transparent_75%)] blur-xl" />
 
           <TiltCard maxTilt={6} className="rounded-[2.25rem]">
-            <div className="relative rounded-[2.25rem] border border-white/15 bg-[#121A2B] p-2.5 shadow-2xl shadow-black/60">
+            <div className="relative rounded-[2.25rem] border border-[#D8C9AE] bg-[#E5D3AF] p-2.5 shadow-2xl shadow-black/60">
               <div className="mx-auto mb-2 flex w-20 items-center justify-center gap-1.5">
                 <span className="h-1 w-10 rounded-full bg-white/15" />
                 <span className="h-1.5 w-1.5 rounded-full bg-white/20" />
               </div>
 
-              <div className="relative aspect-[9/19.5] w-[215px] overflow-hidden rounded-[1.65rem] border border-white/10 bg-[#0B1020] sm:w-[232px]">
+              <div className="relative aspect-[9/19.5] w-[215px] overflow-hidden rounded-[1.65rem] border border-[#D8C9AE] bg-[#F5EFE1] sm:w-[232px]">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={currentApp.screenshot}
@@ -387,7 +387,7 @@ export default function Hero() {
           <div
             role="tablist"
             aria-label="Preview featured Android apps"
-            className="mt-3.5 flex flex-wrap justify-center gap-1 rounded-xl border border-white/10 bg-[#121A2B] p-1"
+            className="mt-3.5 flex flex-wrap justify-center gap-1 rounded-xl border border-[#D8C9AE] bg-[#E5D3AF] p-1"
           >
             {previewApps.map((app, index) => {
               const active = selectedApp === index;
@@ -399,7 +399,7 @@ export default function Hero() {
                   aria-selected={active}
                   onClick={() => setSelectedApp(index)}
                   className={`relative rounded-lg px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
-                    active ? "text-white" : "text-muted hover:text-foreground"
+                    active ? "text-[#29231C]" : "text-muted hover:text-foreground"
                   }`}
                 >
                   {active && (
@@ -436,17 +436,17 @@ export default function Hero() {
               exit={{ opacity: 0, scale: 0.94, y: 12 }}
               transition={{ duration: 0.22, ease: easeOutExpo }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-sm overflow-hidden rounded-2xl border border-white/15 bg-[#121A2B] p-3 shadow-2xl"
+              className="relative w-full max-w-sm overflow-hidden rounded-2xl border border-[#D8C9AE] bg-[#E5D3AF] p-3 shadow-2xl"
             >
               <button
                 type="button"
                 onClick={() => setPortraitOpen(false)}
                 aria-label="Close portrait preview"
-                className="absolute top-4 right-4 z-10 flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-[#0B1020]/80 text-foreground hover:border-white/30"
+                className="absolute top-4 right-4 z-10 flex h-8 w-8 items-center justify-center rounded-lg border border-[#D8C9AE] bg-[#F5EFE1]/80 text-foreground hover:border-white/30"
               >
                 <X size={16} />
               </button>
-              <div className="relative aspect-[4/4.4] w-full overflow-hidden rounded-xl bg-[#0B1020]">
+              <div className="relative aspect-[4/4.4] w-full overflow-hidden rounded-xl bg-[#F5EFE1]">
                 <Image
                   src="/profile.png"
                   alt="Awais Abbas"
