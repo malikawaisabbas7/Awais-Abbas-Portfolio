@@ -152,7 +152,7 @@ export default function Contact() {
       id="contact"
       className="section-pad border-t border-[#46516B] bg-[#252F4B]/40"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-6">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6">
         <SectionHeading
           eyebrow="Contact"
           title="Have an Android App Idea? Let's Build It Together."
