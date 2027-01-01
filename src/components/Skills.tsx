@@ -45,7 +45,7 @@ export default function Skills() {
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <div className="mb-10 flex flex-col items-start">
           <div className="mb-2">
-            <span className="skills-bounce-text font-display text-3xl font-extrabold uppercase tracking-wider text-transparent bg-gradient-to-r from-[#1688FF] to-[#65B7FF] bg-clip-text sm:text-4xl">
+            <span className="skills-bounce-text font-display text-3xl font-extrabold uppercase tracking-wider text-transparent bg-gradient-to-r from-[#36566B] to-[#36566B] bg-clip-text sm:text-4xl">
               Skills
             </span>
           </div>
@@ -78,7 +78,7 @@ export default function Skills() {
               <div key={node.layer} className="contents">
                 <motion.div
                   whileHover={{ y: -2 }}
-                  className="rounded-xl border border-[#D8C9AE] bg-[#080B12] px-4 py-3 transition-colors hover:border-primary/45"
+                  className="rounded-xl border border-[#D8C9AE] bg-[#E5D3AF] px-4 py-3 transition-colors hover:border-primary/45"
                 >
                   <p className="font-display text-xs font-bold text-foreground sm:text-sm">
                     {node.layer}
@@ -107,14 +107,14 @@ export default function Skills() {
                         y1="7"
                         x2="34"
                         y2="7"
-                        stroke="#65B7FF"
+                        stroke="#36566B"
                         strokeWidth="2"
                         strokeLinecap="round"
                         className="animate-flow-loop"
                       />
                       <path
                         d="M32 3L38 7L32 11"
-                        stroke="#65B7FF"
+                        stroke="#36566B"
                         strokeWidth="1.75"
                         strokeLinecap="round"
                         strokeLinejoin="round"
@@ -162,7 +162,7 @@ export default function Skills() {
                             ease: easeOutExpo,
                           }}
                           whileHover={{ y: -2 }}
-                          className="rounded-md border border-[#D8C9AE] bg-[#080B12] px-2.5 py-1 font-mono text-xs text-muted transition-colors hover:border-secondary/45 hover:text-foreground"
+                          className="rounded-md border border-[#D8C9AE] bg-[#E5D3AF] px-2.5 py-1 font-mono text-xs text-muted transition-colors hover:border-secondary/45 hover:text-foreground"
                         >
                           {skill}
                         </motion.li>
