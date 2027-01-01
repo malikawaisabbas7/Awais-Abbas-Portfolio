@@ -5,7 +5,6 @@ import {
   Code2,
   Smartphone,
   Layers,
-  Cpu,
   Database,
   Cloud,
   Box,
@@ -13,19 +12,13 @@ import {
 } from "lucide-react";
 import { skillCategories, learningSkills, type SkillCategory } from "@/data/content";
 import SectionHeading from "./SectionHeading";
-import { TiltCard } from "./MotionPrimitives";
-import {
-  easeOutExpo,
-  staggerContainer,
-  staggerItem,
-  viewportOnce,
-} from "@/lib/motion";
+import { easeOutExpo, staggerContainer, staggerItem, viewportOnce } from "@/lib/motion";
 
 const iconMap: Record<SkillCategory["iconName"], typeof Code2> = {
   code: Code2,
   smartphone: Smartphone,
   layers: Layers,
-  cpu: Cpu,
+  cpu: Code2,
   database: Database,
   cloud: Cloud,
   box: Box,
@@ -33,94 +26,44 @@ const iconMap: Record<SkillCategory["iconName"], typeof Code2> = {
 };
 
 const archFlowNodes = [
-  { layer: "UI Layer", detail: "Compose · XML · View Binding" },
-  { layer: "ViewModel", detail: "StateFlow · Coroutines" },
-  { layer: "Repository", detail: "Hilt / Koin · Domain" },
+  { layer: "Presentation", detail: "Jetpack Compose · XML · View Binding" },
+  { layer: "State & Logic", detail: "ViewModel · StateFlow · Coroutines" },
+  { layer: "Domain", detail: "Use cases · Repository Pattern" },
   { layer: "Data & Platform", detail: "Room · Retrofit · BLE · Media3" },
 ];
 
 export default function Skills() {
   return (
-    <section id="skills" className="section-pad border-t border-[#46516B]">
+    <section id="skills" className="section-pad border-t border-[#46516B]/75">
       <div className="mx-auto max-w-7xl px-5 sm:px-6">
-        <div className="mb-10 flex flex-col items-start">
-          <div className="mb-2">
-            <span className="skills-bounce-text font-display text-3xl font-extrabold uppercase tracking-wider text-transparent bg-gradient-to-r from-[#F0B875] to-[#F0B875] bg-clip-text sm:text-4xl">
-              Skills
-            </span>
-          </div>
-          <SectionHeading
-            eyebrow="Technical Skills"
-            title="Android Stack & Engineering Toolkit"
-            subtitle="Technologies, architecture patterns, and Android platform APIs I have used in real applications and internship assignments."
-          />
-        </div>
+        <SectionHeading
+          eyebrow="Technical Expertise"
+          title="The Android Stack I Build With"
+          subtitle="A practical toolkit spanning native UI, application architecture, persistence, networking and Android platform integrations."
+        />
 
-        {/* Animated MVVM Architecture Data-Flow Strip (inspired by flow-loop SVG paths) */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={viewportOnce}
           transition={{ duration: 0.45, ease: easeOutExpo }}
-          className="mb-8 rounded-2xl border border-[#46516B] bg-[#252F4B]/80 p-5"
+          className="mb-8 overflow-hidden rounded-2xl border border-[#46516B]/80 bg-[#252F4B]/75"
         >
-          <div className="mb-3 flex items-center justify-between">
-            <span className="font-mono text-[11px] uppercase tracking-wider text-secondary">
-              Android Application Architecture
-            </span>
-            <span className="hidden font-mono text-[11px] text-muted sm:inline">
-              Illustrative layered structure
-            </span>
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#46516B]/70 px-5 py-4">
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-secondary">Engineering workflow</p>
+              <h3 className="mt-1 text-base font-semibold text-foreground">How an Android feature is structured</h3>
+            </div>
+            <span className="rounded-full border border-[#46516B] bg-[#1E2640] px-3 py-1 font-mono text-[10px] text-muted">MVVM · Repository</span>
           </div>
-
-          <div className="grid grid-cols-1 items-center gap-3 md:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr]">
-            {archFlowNodes.map((node, i) => (
-              <div key={node.layer} className="contents">
-                <motion.div
-                  whileHover={{ y: -2 }}
-                  className="rounded-xl border border-[#46516B] bg-[#252F4B] px-4 py-3 transition-colors hover:border-primary/45"
-                >
-                  <p className="font-display text-xs font-bold text-foreground sm:text-sm">
-                    {node.layer}
-                  </p>
-                  <p className="mt-0.5 font-mono text-[11px] text-muted">
-                    {node.detail}
-                  </p>
-                </motion.div>
-
-                {i < archFlowNodes.length - 1 && (
-                  <div
-                    aria-hidden="true"
-                    className="hidden items-center justify-center md:flex"
-                  >
-                    <svg width="42" height="14" viewBox="0 0 42 14" fill="none">
-                      <line
-                        x1="2"
-                        y1="7"
-                        x2="34"
-                        y2="7"
-                        stroke="rgba(220, 151, 80, 0.28)"
-                        strokeWidth="2"
-                      />
-                      <line
-                        x1="2"
-                        y1="7"
-                        x2="34"
-                        y2="7"
-                        stroke="#F0B875"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        className="animate-flow-loop"
-                      />
-                      <path
-                        d="M32 3L38 7L32 11"
-                        stroke="#F0B875"
-                        strokeWidth="1.75"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </div>
+          <div className="grid gap-px bg-[#46516B]/65 sm:grid-cols-2 xl:grid-cols-4">
+            {archFlowNodes.map((node, index) => (
+              <div key={node.layer} className="relative bg-[#252F4B] px-5 py-5">
+                <span className="font-mono text-[10px] tracking-widest text-secondary">0{index + 1}</span>
+                <h4 className="mt-2 font-display text-sm font-semibold text-foreground">{node.layer}</h4>
+                <p className="mt-1.5 text-xs leading-5 text-muted">{node.detail}</p>
+                {index < archFlowNodes.length - 1 && (
+                  <span aria-hidden="true" className="absolute right-3 top-1/2 hidden -translate-y-1/2 text-secondary/70 xl:block">→</span>
                 )}
               </div>
             ))}
@@ -132,71 +75,51 @@ export default function Skills() {
           initial="hidden"
           whileInView="visible"
           viewport={viewportOnce}
-          className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
+          className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3"
         >
-          {skillCategories.map((category) => {
+          {skillCategories.map((category, index) => {
             const Icon = iconMap[category.iconName];
             return (
-              <motion.div key={category.id} variants={staggerItem}>
-                <TiltCard maxTilt={4} className="rounded-2xl">
-                  <div className="surface-card surface-card-hover group flex h-full flex-col rounded-2xl p-5">
-                    <div className="mb-4 flex items-center gap-3">
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-primary/30 bg-primary/10 text-primary transition-all duration-200 group-hover:scale-110 group-hover:border-secondary/40 group-hover:text-secondary">
-                        <Icon size={18} />
-                      </div>
-                      <h3 className="text-sm font-semibold text-foreground sm:text-base">
-                        {category.title}
-                      </h3>
+              <motion.article
+                key={category.id}
+                variants={staggerItem}
+                className={`surface-card surface-card-hover group rounded-2xl p-5 sm:p-6 ${category.id === "android-ui" ? "xl:col-span-2" : ""}`}
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-primary/30 bg-primary/10 text-secondary">
+                      <Icon size={20} strokeWidth={1.8} />
+                    </span>
+                    <div>
+                      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-secondary">Skill group 0{index + 1}</p>
+                      <h3 className="mt-1 font-display text-base font-semibold text-foreground">{category.title}</h3>
                     </div>
-
-                    <ul className="relative z-20 flex flex-wrap gap-1.5">
-                      {category.skills.map((skill, sIdx) => (
-                        <motion.li
-                          key={skill}
-                          initial={{ opacity: 0, scale: 0.92 }}
-                          whileInView={{ opacity: 1, scale: 1 }}
-                          viewport={viewportOnce}
-                          transition={{
-                            duration: 0.28,
-                            delay: Math.min(sIdx * 0.035, 0.28),
-                            ease: easeOutExpo,
-                          }}
-                          whileHover={{ y: -2 }}
-                          className="rounded-md border border-[#46516B] bg-[#252F4B] px-2.5 py-1 font-mono text-xs text-muted transition-colors hover:border-secondary/45 hover:text-foreground"
-                        >
-                          {skill}
-                        </motion.li>
-                      ))}
-                    </ul>
                   </div>
-                </TiltCard>
-              </motion.div>
+                  <span className="font-mono text-xs text-muted">{String(category.skills.length).padStart(2, "0")}</span>
+                </div>
+                <ul className="mt-5 flex flex-wrap gap-2">
+                  {category.skills.map((skill) => (
+                    <li key={skill} className="rounded-lg border border-[#46516B]/90 bg-[#1E2640]/75 px-3 py-1.5 text-xs font-medium text-[#D5DAE5] transition-colors hover:border-primary/50 hover:text-foreground">
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
+              </motion.article>
             );
           })}
         </motion.div>
 
-        {/* Currently Strengthening */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={viewportOnce}
-          transition={{ duration: 0.4, ease: easeOutExpo }}
-          className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#46516B] bg-[#252F4B]/65 px-5 py-4"
-        >
-          <span className="font-mono text-xs uppercase tracking-wider text-secondary">
-            Currently Strengthening
-          </span>
+        <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-primary/25 bg-[linear-gradient(110deg,rgba(220,151,80,0.09),rgba(37,47,75,0.7)_42%)] p-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-secondary">Currently strengthening</p>
+            <p className="mt-1 text-sm text-foreground">Continuously improving engineering depth and delivery quality.</p>
+          </div>
           <div className="flex flex-wrap gap-2">
             {learningSkills.map((item) => (
-              <span
-                key={item}
-                className="rounded-md border border-secondary/25 bg-secondary/10 px-2.5 py-1 font-mono text-xs text-secondary"
-              >
-                {item}
-              </span>
+              <span key={item} className="rounded-lg border border-[#46516B] bg-[#1E2640]/80 px-3 py-1.5 text-xs text-[#D5DAE5]">{item}</span>
             ))}
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
