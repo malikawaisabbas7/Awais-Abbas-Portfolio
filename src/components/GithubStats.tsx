@@ -166,7 +166,7 @@ export default function GithubStats() {
           </div>
 
           {usingFallback && (
-            <div className="mt-4 flex items-center gap-2 rounded-lg border border-[#46516B] bg-[#F3F4F8] px-3.5 py-2 text-xs text-muted">
+            <div className="mt-4 flex items-center gap-2 rounded-lg border border-[#46516B] bg-[#1A2239] px-3.5 py-2 text-xs text-muted">
               <AlertCircle size={14} className="shrink-0 text-secondary" />
               <span>
                 Showing verified repository snapshot (GitHub public API rate limit
@@ -181,7 +181,7 @@ export default function GithubStats() {
               {Array.from({ length: 6 }).map((_, idx) => (
                 <div
                   key={idx}
-                  className="h-36 animate-pulse rounded-xl border border-[#46516B] bg-[#F3F4F8]/70 p-4"
+                  className="h-36 animate-pulse rounded-xl border border-[#46516B] bg-[#1A2239]/70 p-4"
                 />
               ))}
             </div>
@@ -201,7 +201,7 @@ export default function GithubStats() {
                   href={repo.html_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex flex-col justify-between rounded-xl border border-[#46516B] bg-[#F3F4F8] p-4 transition-colors hover:border-primary/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  className="group flex flex-col justify-between rounded-xl border border-[#46516B] bg-[#1A2239] p-4 transition-colors hover:border-primary/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">
