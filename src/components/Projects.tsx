@@ -52,7 +52,7 @@ function ProjectGridCard({
           {/* Top Visual Preview: Masked Grid + Glow + Optical Magnifier */}
           {currentShot ? (
             project.id === "meeting-alert" ? (
-              <div className="relative overflow-hidden border-b border-[#46516B] bg-[#F3F4F8]/90 px-3 pb-4 pt-5">
+              <div className="relative overflow-hidden border-b border-[#46516B] bg-[#1A2239] px-3 pb-4 pt-5">
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-8 inset-y-6 rounded-full bg-primary/20 opacity-40 blur-[55px]"
@@ -104,7 +104,7 @@ function ProjectGridCard({
                 </div>
               </div>
             ) : (
-            <div className="relative flex flex-col items-center justify-center overflow-hidden border-b border-[#46516B] bg-[#F3F4F8]/90 px-4 pt-5 pb-4">
+            <div className="relative flex flex-col items-center justify-center overflow-hidden border-b border-[#46516B] bg-[#1A2239] px-4 pt-5 pb-4">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-8 inset-y-6 rounded-full bg-primary/20 opacity-40 blur-[55px]"
@@ -163,7 +163,7 @@ function ProjectGridCard({
             </div>
             )
           ) : (
-            <div className="relative flex h-[220px] flex-col justify-between overflow-hidden border-b border-[#46516B] bg-[#F3F4F8]/90 p-5">
+            <div className="relative flex h-[220px] flex-col justify-between overflow-hidden border-b border-[#46516B] bg-[#1A2239] p-5">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 subtle-grid opacity-70"
@@ -218,13 +218,13 @@ function ProjectGridCard({
               {project.tech.slice(0, 4).map((tech) => (
                 <span
                   key={tech}
-                  className="rounded border border-[#46516B] bg-[#F3F4F8] px-2 py-0.5 font-mono text-[11px] text-muted"
+                  className="rounded border border-[#46516B] bg-[#1A2239] px-2 py-0.5 font-mono text-[11px] text-muted"
                 >
                   {tech}
                 </span>
               ))}
               {project.tech.length > 4 && (
-                <span className="rounded border border-[#46516B] bg-[#F3F4F8] px-2 py-0.5 font-mono text-[11px] text-secondary">
+                <span className="rounded border border-[#46516B] bg-[#1A2239] px-2 py-0.5 font-mono text-[11px] text-secondary">
                   +{project.tech.length - 4}
                 </span>
               )}
