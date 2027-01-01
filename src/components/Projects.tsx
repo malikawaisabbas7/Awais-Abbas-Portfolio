@@ -51,6 +51,59 @@ function ProjectGridCard({
         <div className="surface-card surface-card-hover group flex h-full flex-col overflow-hidden rounded-2xl">
           {/* Top Visual Preview: Masked Grid + Glow + Optical Magnifier */}
           {currentShot ? (
+            project.id === "meeting-alert" ? (
+              <div className="relative overflow-hidden border-b border-white/10 bg-[#0B1020]/90 px-3 pb-4 pt-5">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-8 inset-y-6 rounded-full bg-primary/20 opacity-40 blur-[55px]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 subtle-grid [mask-image:radial-gradient(75%_65%_at_50%_50%,black,transparent)]"
+                />
+                <div className="relative z-10 flex items-end justify-center gap-2.5 sm:gap-3">
+                  {[project.screenshots[1], project.screenshots[0], project.screenshots[2]].map(
+                    (shot, shotIndex) =>
+                      shot && (
+                        <div
+                          key={shot.src}
+                          className={shotIndex === 1 ? "w-[112px] shrink-0" : "w-[72px] shrink-0"}
+                        >
+                          <div
+                            className={
+                              shotIndex === 1
+                                ? "relative aspect-[9/19.5] overflow-hidden rounded-[1.15rem] border-[4px] border-[#1F293D] bg-black shadow-xl"
+                                : "relative aspect-[9/19.5] overflow-hidden rounded-[0.9rem] border-[3px] border-[#1F293D] bg-black/90 opacity-90 shadow-lg"
+                            }
+                          >
+                            <Image
+                              src={shot.src}
+                              alt={shot.alt}
+                              fill
+                              unoptimized
+                              sizes={shotIndex === 1 ? "112px" : "72px"}
+                              className="object-contain"
+                            />
+                          </div>
+                          <p className="mt-2 line-clamp-2 text-center font-mono text-[9px] leading-tight text-muted">
+                            {shotIndex === 1
+                              ? "DASHBOARD"
+                              : shotIndex === 0
+                                ? "ALERTS"
+                                : "SETTINGS"}
+                          </p>
+                        </div>
+                      )
+                  )}
+                </div>
+                <div className="relative z-10 mt-3 flex items-center justify-center gap-1.5">
+                  <span className="h-1.5 w-1.5 rounded-full bg-secondary" />
+                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-secondary">
+                    Android app · In development
+                  </span>
+                </div>
+              </div>
+            ) : (
             <div className="relative flex flex-col items-center justify-center overflow-hidden border-b border-white/10 bg-[#0B1020]/90 px-4 pt-5 pb-4">
               <div
                 aria-hidden="true"
@@ -82,6 +135,7 @@ function ProjectGridCard({
                         alt={currentShot.alt}
                         fill
                         sizes="140px"
+                        unoptimized
                         className="object-contain"
                       />
                     </ImageMagnifier>
@@ -107,6 +161,7 @@ function ProjectGridCard({
                 </div>
               )}
             </div>
+            )
           ) : (
             <div className="relative flex h-[220px] flex-col justify-between overflow-hidden border-b border-white/10 bg-[#0B1020]/90 p-5">
               <div
