@@ -11,7 +11,7 @@ function MarqueeSkillChip({ skill }: { skill: SkillDetail }) {
       target="_blank"
       rel="noopener noreferrer"
       title={`${skill.name} (${skill.category}) — Click to open skill breakdown`}
-      className="group/chip relative flex shrink-0 items-center gap-2.5 rounded-full border border-[#D8C9AE] bg-[#E5D3AF] px-4 py-2 text-muted transition-all duration-200 hover:-translate-y-1.5 hover:scale-105 hover:border-secondary/60 hover:bg-[#D8C9AE] hover:text-foreground hover:shadow-[0_12px_28px_-10px_rgba(174,196,212,0.4)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+      className="group/chip relative flex shrink-0 items-center gap-2.5 rounded-full border border-[#26364D] bg-[#111C2E] px-4 py-2 text-muted transition-all duration-200 hover:-translate-y-1.5 hover:scale-105 hover:border-secondary/60 hover:bg-[#26364D] hover:text-foreground hover:shadow-[0_12px_28px_-10px_rgba(174,196,212,0.4)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
     >
       {/* Floating Category Pill revealed on hover */}
       <span
@@ -22,7 +22,7 @@ function MarqueeSkillChip({ skill }: { skill: SkillDetail }) {
         {skill.category}
       </span>
 
-      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#D8C9AE]/45 text-secondary transition-transform duration-200 group-hover/chip:scale-110">
+      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#26364D]/45 text-secondary transition-transform duration-200 group-hover/chip:scale-110">
         <SkillIcon iconKey={skill.iconKey} size={14} />
       </span>
 
@@ -46,10 +46,10 @@ export default function TechMarquee() {
   return (
     <section
       aria-label="Interactive Android Technology Rotation"
-      className="relative overflow-hidden border-y border-[#D8C9AE] bg-[#E5D3AF]/85 py-8"
+      className="relative overflow-hidden border-y border-[#26364D] bg-[#111C2E]/85 py-8"
     >
-      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-14 bg-gradient-to-r from-[#F5EFE1] to-transparent sm:w-28" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-14 bg-gradient-to-l from-[#F5EFE1] to-transparent sm:w-28" />
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-14 bg-gradient-to-r from-[#F3F6FC] to-transparent sm:w-28" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-14 bg-gradient-to-l from-[#F3F6FC] to-transparent sm:w-28" />
 
       <div className="mx-auto mb-4 flex max-w-6xl items-center justify-between px-5 sm:px-6">
         <div className="flex items-center gap-2">
