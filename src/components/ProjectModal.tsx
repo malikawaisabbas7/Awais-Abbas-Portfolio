@@ -81,10 +81,10 @@ function ProjectModalDialog({
         exit={{ opacity: 0, y: 14, scale: 0.98 }}
         transition={{ duration: 0.22 }}
         onClick={(e) => e.stopPropagation()}
-        className="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-[#D8C9AE] bg-[#E5D3AF] shadow-2xl"
+        className="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-[#26364D] bg-[#111C2E] shadow-2xl"
       >
         {/* Sticky Header */}
-        <div className="flex items-start justify-between gap-4 border-b border-[#D8C9AE] bg-[#E5D3AF]/90 px-5 py-4 sm:px-7">
+        <div className="flex items-start justify-between gap-4 border-b border-[#26364D] bg-[#111C2E]/90 px-5 py-4 sm:px-7">
           <div className="min-w-0">
             <span className="inline-flex items-center rounded-full border border-primary/30 bg-primary/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-primary">
               {project.badge}
@@ -101,7 +101,7 @@ function ProjectModalDialog({
             type="button"
             onClick={onClose}
             aria-label="Close project details"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#D8C9AE] bg-white/5 text-muted transition-colors hover:border-[#790D16]/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#26364D] bg-white/5 text-muted transition-colors hover:border-[#4F8CFF]/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <X size={18} />
           </button>
@@ -114,16 +114,16 @@ function ProjectModalDialog({
             <div className="space-y-4">
               {currentScreenshot ? (
                 <>
-                  <div className="relative flex flex-col items-center justify-center rounded-2xl border border-[#D8C9AE] bg-[#E5D3AF] p-4">
+                  <div className="relative flex flex-col items-center justify-center rounded-2xl border border-[#26364D] bg-[#111C2E] p-4">
                     {/* Media Mode Switcher if demo GIF is available */}
                     {project.demoGif && (
-                      <div className="mb-3 flex items-center gap-2 rounded-lg border border-[#D8C9AE] bg-[#E5D3AF] p-1">
+                      <div className="mb-3 flex items-center gap-2 rounded-lg border border-[#26364D] bg-[#111C2E] p-1">
                         <button
                           type="button"
                           onClick={() => setShowDemoGif(false)}
                           className={`flex items-center gap-1.5 rounded-md px-3 py-1 text-xs font-medium transition-colors ${
                             !showDemoGif
-                              ? "bg-primary text-[#F5EFE1]"
+                              ? "bg-primary text-[#F3F6FC]"
                               : "text-muted hover:text-foreground"
                           }`}
                         >
@@ -134,7 +134,7 @@ function ProjectModalDialog({
                           onClick={() => setShowDemoGif(true)}
                           className={`flex items-center gap-1.5 rounded-md px-3 py-1 text-xs font-medium transition-colors ${
                             showDemoGif
-                              ? "bg-primary text-[#F5EFE1]"
+                              ? "bg-primary text-[#F3F6FC]"
                               : "text-muted hover:text-foreground"
                           }`}
                         >
@@ -143,7 +143,7 @@ function ProjectModalDialog({
                       </div>
                     )}
 
-                    <div className="relative aspect-[9/19.5] w-full max-w-[235px] overflow-hidden rounded-[1.75rem] border-[6px] border-[#D8C9AE] bg-black shadow-2xl">
+                    <div className="relative aspect-[9/19.5] w-full max-w-[235px] overflow-hidden rounded-[1.75rem] border-[6px] border-[#26364D] bg-black shadow-2xl">
                       {showDemoGif && project.demoGif ? (
                         <Image
                           src={project.demoGif}
@@ -190,7 +190,7 @@ function ProjectModalDialog({
                           className={`relative h-16 w-9 overflow-hidden rounded-lg border transition-all ${
                             activeIndex === idx
                               ? "border-secondary ring-2 ring-secondary/40"
-                              : "border-[#D8C9AE] opacity-60 hover:opacity-100"
+                              : "border-[#26364D] opacity-60 hover:opacity-100"
                           }`}
                         >
                           <Image
@@ -207,7 +207,7 @@ function ProjectModalDialog({
                   )}
                 </>
               ) : (
-                <div className="rounded-2xl border border-[#D8C9AE] bg-[#E5D3AF] p-6">
+                <div className="rounded-2xl border border-[#26364D] bg-[#111C2E] p-6">
                   <div className="mb-3 flex items-center gap-2 text-secondary">
                     <FolderGit2 size={18} />
                     <span className="font-mono text-xs uppercase tracking-wider">
@@ -219,7 +219,7 @@ function ProjectModalDialog({
                   </p>
                   {project.moduleSummary && (
                     <>
-                      <p className="mt-2 break-all rounded-lg border border-[#D8C9AE] bg-[#E5D3AF] px-3 py-2 font-mono text-xs text-muted">
+                      <p className="mt-2 break-all rounded-lg border border-[#26364D] bg-[#111C2E] px-3 py-2 font-mono text-xs text-muted">
                         {project.moduleSummary.packagePath}
                       </p>
                       <ul className="mt-4 space-y-2">
@@ -242,7 +242,7 @@ function ProjectModalDialog({
               )}
 
               {/* Quick Technical Metadata */}
-              <div className="space-y-2.5 rounded-xl border border-[#D8C9AE] bg-[#E5D3AF] p-4 text-xs">
+              <div className="space-y-2.5 rounded-xl border border-[#26364D] bg-[#111C2E] p-4 text-xs">
                 <div className="flex items-start gap-2.5">
                   <Smartphone size={15} className="mt-0.5 shrink-0 text-primary" />
                   <div>
@@ -291,7 +291,7 @@ function ProjectModalDialog({
               </div>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="rounded-xl border border-[#D8C9AE] bg-[#E5D3AF] p-4">
+                <div className="rounded-xl border border-[#26364D] bg-[#111C2E] p-4">
                   <h4 className="font-mono text-xs uppercase tracking-wider text-primary">
                     Problem Statement
                   </h4>
@@ -299,7 +299,7 @@ function ProjectModalDialog({
                     {project.problemStatement}
                   </p>
                 </div>
-                <div className="rounded-xl border border-[#D8C9AE] bg-[#E5D3AF] p-4">
+                <div className="rounded-xl border border-[#26364D] bg-[#111C2E] p-4">
                   <h4 className="font-mono text-xs uppercase tracking-wider text-secondary">
                     Solution
                   </h4>
@@ -317,7 +317,7 @@ function ProjectModalDialog({
                   {project.features.map((feat) => (
                     <li
                       key={feat}
-                      className="flex items-start gap-2 rounded-lg border border-[#D8C9AE] bg-white/[0.02] p-2.5 text-xs text-muted"
+                      className="flex items-start gap-2 rounded-lg border border-[#26364D] bg-white/[0.02] p-2.5 text-xs text-muted"
                     >
                       <CheckCircle2
                         size={14}
@@ -364,7 +364,7 @@ function ProjectModalDialog({
                   {project.tech.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-md border border-[#D8C9AE] bg-[#E5D3AF] px-2.5 py-1 font-mono text-xs text-foreground/90"
+                      className="rounded-md border border-[#26364D] bg-[#111C2E] px-2.5 py-1 font-mono text-xs text-foreground/90"
                     >
                       {tech}
                     </span>
@@ -372,12 +372,12 @@ function ProjectModalDialog({
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 border-t border-[#D8C9AE] pt-5">
+              <div className="flex flex-wrap items-center gap-3 border-t border-[#26364D] pt-5">
                 <a
                   href={project.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-[#F5EFE1] transition-colors hover:bg-primary/90"
+                  className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-[#F3F6FC] transition-colors hover:bg-primary/90"
                 >
                   <FaGithub size={16} />
                   View Repository on GitHub
@@ -386,7 +386,7 @@ function ProjectModalDialog({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="rounded-lg border border-[#D8C9AE] bg-white/5 px-4 py-2.5 text-sm font-medium text-muted transition-colors hover:text-foreground"
+                  className="rounded-lg border border-[#26364D] bg-white/5 px-4 py-2.5 text-sm font-medium text-muted transition-colors hover:text-foreground"
                 >
                   Close
                 </button>
