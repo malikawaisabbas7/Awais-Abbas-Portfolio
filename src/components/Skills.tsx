@@ -99,7 +99,7 @@ export default function Skills() {
                         y1="7"
                         x2="34"
                         y2="7"
-                        stroke="rgba(139, 92, 246, 0.25)"
+                        stroke="rgba(220, 151, 80, 0.28)"
                         strokeWidth="2"
                       />
                       <line
