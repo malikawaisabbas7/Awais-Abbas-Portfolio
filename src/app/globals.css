@@ -103,7 +103,7 @@ h6 {
 .surface-card {
   background-color: var(--bg-card);
   border: 1px solid var(--border-subtle);
-  box-shadow: 0 10px 30px -15px rgba(243, 246, 252, 0.22);
+  box-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.28);
 }
 
 .surface-card-hover {
@@ -290,10 +290,10 @@ h6 {
 .services-stroke-text {
   position: relative;
   display: inline-block;
-  color: rgba(17, 28, 46, 0.6);
+  color: rgba(243, 246, 252, 0.72);
   text-transform: uppercase;
   -webkit-text-stroke: 1.5px rgba(79, 140, 255, 0.48);
-  text-shadow: 0 6px 22px rgba(243, 246, 252, 0.24);
+  text-shadow: 0 6px 22px rgba(0, 0, 0, 0.30);
 }
 
 .services-stroke-text::before {
@@ -435,7 +435,7 @@ h6 {
     -7px -7px 10px -5px transparent,
     7px 7px 10px -5px transparent,
     0 0 5px 0px rgba(11, 18, 32, 0),
-    0 35px 28px -16px rgba(243, 246, 252, 0.28);
+    0 35px 28px -16px rgba(0, 0, 0, 0.32);
   transition: transform 0.5s ease, box-shadow 0.2s ease;
   will-change: transform, filter;
   transform-origin: center;
@@ -530,7 +530,7 @@ h6 {
     -7px -7px 10px -5px var(--color1),
     7px 7px 10px -5px var(--color2),
     0 0 13px 4px rgba(79, 140, 255, 0.18),
-    0 35px 30px -16px rgba(243, 246, 252, 0.24);
+    0 35px 30px -16px rgba(0, 0, 0, 0.30);
 }
 
 .holo-card.holo-eevee:hover,
@@ -538,7 +538,7 @@ h6 {
   box-shadow:
     0 0 30px -5px white,
     0 0 10px -2px white,
-    0 35px 30px -16px rgba(243, 246, 252, 0.24);
+    0 35px 30px -16px rgba(0, 0, 0, 0.30);
 }
 
 .holo-card.holo-active::before,
