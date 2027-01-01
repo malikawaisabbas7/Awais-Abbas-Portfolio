@@ -112,7 +112,7 @@ export function PortraitTileReveal({
             initial={{ opacity: 1 }}
             animate={{ opacity: 0 }}
             transition={{ duration: 0.35, delay, ease: easeOutExpo }}
-            className="bg-[#121A2B]"
+            className="bg-[#E5D3AF]"
           />
         );
       })}
