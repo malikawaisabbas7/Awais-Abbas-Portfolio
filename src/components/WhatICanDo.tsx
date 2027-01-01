@@ -59,7 +59,7 @@ export default function WhatICanDo() {
   return (
     <section
       id="services"
-      className="section-pad border-t border-[#D8C9AE] bg-[#E5D3AF]/70"
+      className="section-pad border-t border-[#26364D] bg-[#111C2E]/70"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         {/* Reference-inspired Services Typewriter Stroke-Fill Heading */}
@@ -159,7 +159,7 @@ export default function WhatICanDo() {
                     <div className="ref-item-corner ref-item-corner-tl" />
                     <div className="ref-item-corner ref-item-corner-br" />
 
-                    <div className="ref-item-picture bg-gradient-to-br from-[#E5D3AF] via-[#E5D3AF] to-[#E5D3AF] p-6">
+                    <div className="ref-item-picture bg-gradient-to-br from-[#111C2E] via-[#111C2E] to-[#111C2E] p-6">
                       <div className="relative z-10 flex w-full items-center justify-between">
                         <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-primary/45 bg-primary/15 text-secondary">
                           <Icon size={24} />
@@ -178,7 +178,7 @@ export default function WhatICanDo() {
                         </p>
                       </div>
 
-                      <div className="relative z-10 flex w-full items-center justify-between border-t border-[#D8C9AE] pt-3 font-mono text-[11px] text-muted">
+                      <div className="relative z-10 flex w-full items-center justify-between border-t border-[#26364D] pt-3 font-mono text-[11px] text-muted">
                         <span>Android Native</span>
                         <span className="text-secondary">{cap.tag.split("·")[0].trim()}</span>
                       </div>
