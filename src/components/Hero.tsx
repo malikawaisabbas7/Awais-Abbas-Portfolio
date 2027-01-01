@@ -123,14 +123,14 @@ export default function Hero() {
         className="pointer-events-none absolute top-16 right-0 -z-10 h-[360px] w-[420px] rounded-full bg-[radial-gradient(circle_at_center,rgba(54,86,107,0.10),transparent_70%)] blur-2xl"
       />
 
-      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-5 sm:px-6 lg:grid-cols-[1.18fr_0.82fr] lg:gap-12">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 sm:px-6 lg:grid-cols-[1.12fr_0.88fr] lg:gap-16">
         {/* Left Column: Conic-Border Profile Card, Blur-to-Sharp Headline, Pillars & CTAs */}
         <motion.div style={{ opacity: textFadeOpacity }}>
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: easeOutExpo }}
-            className="relative mb-6 flex w-full max-w-xl flex-col gap-3 overflow-hidden rounded-2xl border border-[#59647D] bg-[linear-gradient(135deg,rgba(48,59,87,0.96),rgba(37,47,75,0.94))] p-3.5 shadow-[0_24px_60px_-32px_rgba(0,0,0,0.8)] ring-1 ring-white/[0.04] backdrop-blur-sm sm:flex-row sm:items-center sm:p-3.5 before:absolute before:inset-x-5 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-[#F0B875]/80 before:to-transparent"
+            className="relative mb-7 flex w-full max-w-none flex-col gap-3 overflow-hidden rounded-2xl border border-[#59647D] bg-[linear-gradient(135deg,rgba(48,59,87,0.96),rgba(37,47,75,0.94))] p-3.5 shadow-[0_24px_60px_-32px_rgba(0,0,0,0.8)] ring-1 ring-white/[0.04] backdrop-blur-sm sm:flex-row sm:items-center sm:p-3.5 before:absolute before:inset-x-5 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-[#F0B875]/80 before:to-transparent"
           >
             {/* Framed portrait with staggered tile reveal */}
             <motion.button
@@ -197,7 +197,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 18, filter: "blur(6px)" }}
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             transition={{ duration: 0.6, delay: 0.08, ease: easeOutExpo }}
-            className="text-3xl font-bold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-[3.25rem]"
+            className="max-w-[15ch] text-4xl font-bold leading-[1.06] tracking-[-0.045em] text-foreground sm:text-5xl lg:text-[3.65rem]"
           >
             Building Android experiences{" "}
             <span className="gradient-text">that matter.</span>
@@ -207,7 +207,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 14, filter: "blur(3px)" }}
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             transition={{ duration: 0.52, delay: 0.14, ease: easeOutExpo }}
-            className="mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-[1.0625rem]"
+            className="mt-5 max-w-2xl text-base leading-8 text-muted sm:text-lg sm:leading-8"
           >
             Software Engineering graduate and Android Developer building
             practical native applications with Kotlin, Jetpack Compose, and
@@ -219,7 +219,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2, ease: easeOutExpo }}
-            className="mt-5 grid max-w-xl grid-cols-1 gap-2.5 sm:grid-cols-3"
+            className="mt-7 grid max-w-none grid-cols-1 gap-3 sm:grid-cols-3"
           >
             {engineeringPillars.map((item, i) => (
               <motion.div
@@ -232,7 +232,7 @@ export default function Hero() {
                   ease: easeOutExpo,
                 }}
                 whileHover={{ y: -3 }}
-                className="rounded-xl border border-[#46516B] bg-[#252F4B]/85 px-3.5 py-2.5 transition-colors hover:border-primary/40"
+                className="rounded-xl border border-[#46516B]/80 bg-[linear-gradient(145deg,rgba(48,59,87,0.78),rgba(37,47,75,0.88))] px-4 py-3 transition-colors hover:border-primary/45"
               >
                 <p className="font-mono text-[10px] uppercase tracking-wider text-secondary">
                   {item.label}
@@ -249,7 +249,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.28, ease: easeOutExpo }}
-            className="mt-5 flex flex-wrap items-center gap-3"
+            className="mt-7 flex flex-wrap items-center gap-3"
           >
             <motion.a
               whileHover={{ y: -2, scale: 1.02 }}
@@ -334,7 +334,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 22, scale: 0.97 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.6, delay: 0.14, ease: easeOutExpo }}
-          className="relative flex flex-col items-center"
+          className="relative flex flex-col items-center lg:translate-y-3"
         >
           <div className="pointer-events-none absolute -inset-8 -z-10 rounded-[3rem] bg-[radial-gradient(ellipse_at_48%_42%,rgba(220,151,80,0.17),rgba(66,83,119,0.16)_42%,transparent_74%)] blur-2xl" />
 
@@ -345,7 +345,7 @@ export default function Hero() {
                 <span className="h-1.5 w-1.5 rounded-full bg-[#46516B]/70" />
               </div>
 
-              <div className="relative aspect-[9/19.5] w-[215px] overflow-hidden rounded-[1.65rem] border border-[#59647D] bg-[#11182B] shadow-inner sm:w-[232px]">
+              <div className="relative aspect-[9/19.5] w-[226px] overflow-hidden rounded-[1.65rem] border border-[#59647D] bg-[#11182B] shadow-inner sm:w-[248px]">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={currentApp.screenshot}
