@@ -150,7 +150,7 @@ export default function Hero() {
                 className="object-cover object-top transition-transform duration-300 group-hover:scale-105"
               />
               <PortraitTileReveal rows={4} cols={4} />
-              <span className="absolute right-1.5 bottom-1.5 z-20 flex h-6 w-6 items-center justify-center rounded-md bg-black/65 text-[#29231C]/90 opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
+              <span className="absolute right-1.5 bottom-1.5 z-20 flex h-6 w-6 items-center justify-center rounded-md bg-black/65 text-[#F5EFE1]/90 opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
                 <Maximize2 size={11} />
               </span>
             </motion.button>
@@ -255,7 +255,7 @@ export default function Hero() {
               whileHover={{ y: -2, scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               href="#projects"
-              className="animate-shiny-badge inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-[#29231C] shadow-lg shadow-primary/25 transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+              className="animate-shiny-badge inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-[#F5EFE1] shadow-lg shadow-primary/25 transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
             >
               View My Projects
               <ArrowRight size={16} />
@@ -399,7 +399,7 @@ export default function Hero() {
                   aria-selected={active}
                   onClick={() => setSelectedApp(index)}
                   className={`relative rounded-lg px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
-                    active ? "text-[#29231C]" : "text-muted hover:text-foreground"
+                    active ? "text-[#F5EFE1]" : "text-muted hover:text-foreground"
                   }`}
                 >
                   {active && (
