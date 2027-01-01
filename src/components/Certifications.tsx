@@ -70,7 +70,7 @@ function HoloCertificateCard({
         onMouseLeave={handleLeave}
         className={`holo-card ${themeClass} ${
           isActive ? "holo-active" : ""
-        } flex aspect-[5/7] w-full max-w-[270px] flex-col justify-between p-5`}
+        } flex aspect-[5/7] w-full max-w-[286px] flex-col justify-between p-5`}
       >
         {/* Top Holo Card Header */}
         <div className="relative z-10 flex items-center justify-between gap-2">
@@ -145,9 +145,9 @@ export default function Certifications() {
   return (
     <section
       id="certifications"
-      className="section-pad border-t border-[#46516B] bg-[#252F4B]/30"
+      className="section-pad border-t border-[#46516B]/75 bg-[#252F4B]/22"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-6">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6">
         <SectionHeading
           eyebrow="Certificates"
           title="Verified Holographic Credentials"
@@ -155,7 +155,7 @@ export default function Certifications() {
           align="center"
         />
 
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
           {certifications.map((cert, idx) => (
             <HoloCertificateCard
               key={`${cert.title}-${cert.issuer}`}
