@@ -105,7 +105,7 @@ export default function GithubStats() {
 
   return (
     <section id="github" className="section-pad border-t border-[#46516B]">
-      <div className="mx-auto max-w-6xl px-5 sm:px-6">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6">
         <SectionHeading
           eyebrow="GitHub"
           title="Public Repositories & Code"
