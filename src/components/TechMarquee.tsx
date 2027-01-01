@@ -22,7 +22,7 @@ function MarqueeSkillChip({ skill }: { skill: SkillDetail }) {
         {skill.category}
       </span>
 
-      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/5 text-secondary transition-transform duration-200 group-hover/chip:scale-110">
+      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#D8C9AE]/45 text-secondary transition-transform duration-200 group-hover/chip:scale-110">
         <SkillIcon iconKey={skill.iconKey} size={14} />
       </span>
 
