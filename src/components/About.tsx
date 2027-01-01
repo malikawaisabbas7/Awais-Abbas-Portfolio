@@ -93,7 +93,7 @@ export default function About() {
                 href={siteConfig.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-[#D8C9AE] bg-[#080B12] px-4 py-2 text-xs font-medium text-foreground transition-colors hover:border-primary/50 hover:text-secondary sm:text-sm"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#D8C9AE] bg-[#E5D3AF] px-4 py-2 text-xs font-medium text-foreground transition-colors hover:border-primary/50 hover:text-secondary sm:text-sm"
               >
                 <FaGithub size={15} />
                 GitHub
@@ -102,7 +102,7 @@ export default function About() {
                 href={siteConfig.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-[#D8C9AE] bg-[#080B12] px-4 py-2 text-xs font-medium text-foreground transition-colors hover:border-primary/50 hover:text-secondary sm:text-sm"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#D8C9AE] bg-[#E5D3AF] px-4 py-2 text-xs font-medium text-foreground transition-colors hover:border-primary/50 hover:text-secondary sm:text-sm"
               >
                 <FaLinkedin size={15} />
                 LinkedIn
