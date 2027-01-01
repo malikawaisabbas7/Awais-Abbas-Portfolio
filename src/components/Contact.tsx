@@ -248,7 +248,7 @@ export default function Contact() {
                   whileTap={{ scale: 0.97 }}
                   href={siteConfig.cvPath}
                   download={siteConfig.cvDownloadName}
-                  className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-[#29231C] shadow-md shadow-primary/20 transition-colors hover:bg-primary/90"
+                  className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-[#F5EFE1] shadow-md shadow-primary/20 transition-colors hover:bg-primary/90"
                 >
                   <Download size={15} />
                   Download CV
@@ -397,7 +397,7 @@ export default function Contact() {
                 whileHover={{ scale: 1.01 }}
                 whileTap={{ scale: 0.985 }}
                 disabled={status === "sending"}
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3.5 text-sm font-semibold text-[#29231C] shadow-lg shadow-primary/20 transition-colors hover:bg-primary/90 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3.5 text-sm font-semibold text-[#F5EFE1] shadow-lg shadow-primary/20 transition-colors hover:bg-primary/90 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
               >
                 {status === "sending" ? (
                   <>
