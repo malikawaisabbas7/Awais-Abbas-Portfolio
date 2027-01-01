@@ -123,7 +123,7 @@ function ProjectModalDialog({
                           onClick={() => setShowDemoGif(false)}
                           className={`flex items-center gap-1.5 rounded-md px-3 py-1 text-xs font-medium transition-colors ${
                             !showDemoGif
-                              ? "bg-primary text-[#29231C]"
+                              ? "bg-primary text-[#F5EFE1]"
                               : "text-muted hover:text-foreground"
                           }`}
                         >
@@ -134,7 +134,7 @@ function ProjectModalDialog({
                           onClick={() => setShowDemoGif(true)}
                           className={`flex items-center gap-1.5 rounded-md px-3 py-1 text-xs font-medium transition-colors ${
                             showDemoGif
-                              ? "bg-primary text-[#29231C]"
+                              ? "bg-primary text-[#F5EFE1]"
                               : "text-muted hover:text-foreground"
                           }`}
                         >
@@ -377,7 +377,7 @@ function ProjectModalDialog({
                   href={project.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-[#29231C] transition-colors hover:bg-primary/90"
+                  className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-[#F5EFE1] transition-colors hover:bg-primary/90"
                 >
                   <FaGithub size={16} />
                   View Repository on GitHub
