@@ -41,7 +41,7 @@ export default function About() {
   return (
     <section
       id="about"
-      className="section-pad border-t border-[#46516B] bg-[#252F4B]/40"
+      className="section-pad relative border-t border-[#46516B]/80 bg-[linear-gradient(180deg,rgba(37,47,75,0.42),rgba(30,38,64,0.12))]"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <SectionHeading
