@@ -109,7 +109,7 @@ export function getCategoryAccent(category: SkillDetail["category"]): string {
     case "Networking & Cloud":
       return "border-sky-400/40 bg-sky-400/15 text-sky-300";
     default:
-      return "border-primary/40 bg-primary/15 text-[#AEC4D4]";
+      return "border-primary/40 bg-primary/15 text-[#7CB8FF]";
   }
 }
 
