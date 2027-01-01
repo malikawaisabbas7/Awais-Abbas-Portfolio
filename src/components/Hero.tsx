@@ -341,8 +341,8 @@ export default function Hero() {
           <TiltCard maxTilt={6} className="rounded-[2.25rem]">
             <div className="relative rounded-[2.25rem] border border-[#D8C9AE] bg-[#E5D3AF] p-2.5 shadow-2xl shadow-black/60">
               <div className="mx-auto mb-2 flex w-20 items-center justify-center gap-1.5">
-                <span className="h-1 w-10 rounded-full bg-white/15" />
-                <span className="h-1.5 w-1.5 rounded-full bg-white/20" />
+                <span className="h-1 w-10 rounded-full bg-[#D8C9AE]/60" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#D8C9AE]/70" />
               </div>
 
               <div className="relative aspect-[9/19.5] w-[215px] overflow-hidden rounded-[1.65rem] border border-[#D8C9AE] bg-[#F5EFE1] sm:w-[232px]">
@@ -376,7 +376,7 @@ export default function Hero() {
                     {currentApp.stack}
                   </p>
                 </div>
-                <span className="rounded bg-white/5 px-2 py-0.5 font-mono text-[10px] text-muted">
+                <span className="rounded bg-[#D8C9AE]/45 px-2 py-0.5 font-mono text-[10px] text-muted">
                   Android
                 </span>
               </div>
@@ -442,7 +442,7 @@ export default function Hero() {
                 type="button"
                 onClick={() => setPortraitOpen(false)}
                 aria-label="Close portrait preview"
-                className="absolute top-4 right-4 z-10 flex h-8 w-8 items-center justify-center rounded-lg border border-[#D8C9AE] bg-[#F5EFE1]/80 text-foreground hover:border-white/30"
+                className="absolute top-4 right-4 z-10 flex h-8 w-8 items-center justify-center rounded-lg border border-[#D8C9AE] bg-[#F5EFE1]/80 text-foreground hover:border-[#790D16]/40"
               >
                 <X size={16} />
               </button>
