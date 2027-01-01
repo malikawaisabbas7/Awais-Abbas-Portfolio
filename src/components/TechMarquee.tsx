@@ -11,7 +11,7 @@ function MarqueeSkillChip({ skill }: { skill: SkillDetail }) {
       target="_blank"
       rel="noopener noreferrer"
       title={`${skill.name} (${skill.category}) — Click to open skill breakdown`}
-      className="group/chip relative flex shrink-0 items-center gap-2.5 rounded-full border border-[#46516B] bg-[#252F4B] px-4 py-2 text-muted transition-all duration-200 hover:-translate-y-1.5 hover:scale-105 hover:border-secondary/60 hover:bg-[#46516B] hover:text-foreground hover:shadow-[0_12px_28px_-10px_rgba(174,196,212,0.4)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+      className="group/chip relative flex shrink-0 items-center gap-2.5 rounded-full border border-[#46516B] bg-[#252F4B] px-4 py-2 text-muted transition-all duration-200 hover:-translate-y-1.5 hover:scale-105 hover:border-secondary/60 hover:bg-[#46516B] hover:text-foreground hover:shadow-[0_12px_28px_-10px_rgba(220,151,80,0.24)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
     >
       {/* Floating Category Pill revealed on hover */}
       <span
@@ -48,8 +48,8 @@ export default function TechMarquee() {
       aria-label="Interactive Android Technology Rotation"
       className="relative overflow-hidden border-y border-[#46516B] bg-[#252F4B]/85 py-8"
     >
-      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-14 bg-gradient-to-r from-[#F3F4F8] to-transparent sm:w-28" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-14 bg-gradient-to-l from-[#F3F4F8] to-transparent sm:w-28" />
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-14 bg-gradient-to-r from-[#252F4B] to-transparent sm:w-28" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-14 bg-gradient-to-l from-[#252F4B] to-transparent sm:w-28" />
 
       <div className="mx-auto mb-4 flex max-w-6xl items-center justify-between px-5 sm:px-6">
         <div className="flex items-center gap-2">
