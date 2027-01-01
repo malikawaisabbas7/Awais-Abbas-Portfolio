@@ -5,7 +5,8 @@
   --bg-secondary: #E5D3AF;
   --bg-card: #E5D3AF;
   --accent-primary: #790D16;
-  --accent-secondary: #AEC4D4;
+  --accent-secondary: #36566B;
+  --accent-soft: #AEC4D4;
   --text-primary: #29231C;
   --text-secondary: #62584B;
   --border-subtle: #D8C9AE;
@@ -157,7 +158,7 @@ h6 {
       from var(--border-angle),
       rgba(121, 13, 22, 0.12) 0deg,
       rgba(121, 13, 22, 0.55) 70deg,
-      rgba(174, 196, 212, 0.85) 140deg,
+      rgba(54, 86, 107, 0.85) 140deg,
       rgba(121, 13, 22, 0.10) 220deg,
       rgba(121, 13, 22, 0.12) 360deg
     ) border-box;
@@ -660,7 +661,7 @@ h6 {
   inset: 0;
   background: radial-gradient(
     circle at 80% 20%,
-    rgba(174, 196, 212, 0.18) 0%,
+    rgba(54, 86, 107, 0.18) 0%,
     rgba(121, 13, 22, 0.10) 45%,
     transparent 75%
   );
@@ -674,8 +675,8 @@ h6 {
   transform: rotateX(8deg) rotateY(-6deg) translateY(-4px);
   box-shadow:
     rgba(121, 13, 22, 0.32) 0px 8px 24px,
-    rgba(174, 196, 212, 0.28) 0px 14px 32px -6px;
-  outline: 1px dashed rgba(174, 196, 212, 0.45);
+    rgba(54, 86, 107, 0.28) 0px 14px 32px -6px;
+  outline: 1px dashed rgba(54, 86, 107, 0.45);
   outline-offset: 16px;
 }
 
