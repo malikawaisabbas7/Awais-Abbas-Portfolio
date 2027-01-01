@@ -134,7 +134,7 @@ export default function Navbar() {
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
             href="#contact"
-            className="hidden items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-[#29231C] shadow-md shadow-primary/20 transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary sm:inline-flex"
+            className="hidden items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-[#F5EFE1] shadow-md shadow-primary/20 transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary sm:inline-flex"
           >
             Let&apos;s Work Together
           </motion.a>
@@ -193,7 +193,7 @@ export default function Navbar() {
                   setActiveId("contact");
                   setMobileOpen(false);
                 }}
-                className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-[#29231C]"
+                className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-[#F5EFE1]"
               >
                 Let&apos;s Work Together
               </a>
