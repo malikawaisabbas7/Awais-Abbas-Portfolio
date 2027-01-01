@@ -151,7 +151,7 @@ export default function Certifications() {
         <SectionHeading
           eyebrow="Certificates"
           title="Verified Holographic Credentials"
-          subtitle="Hover over any certificate card to activate interactive 3D holographic tilt, specular foil, and sparkle shimmer."
+          subtitle="Professional learning and verified credentials across Android development, AI and cybersecurity."
           align="center"
         />
 
