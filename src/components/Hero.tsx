@@ -114,13 +114,13 @@ export default function Hero() {
         initial={{ opacity: 0, scale: 0.92 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.9, ease: easeOutExpo }}
-        className="pointer-events-none absolute -top-24 -left-24 -z-10 h-[420px] w-[520px] rounded-full bg-[radial-gradient(circle_at_center,rgba(121,13,22,0.12),rgba(54,86,107,0.08)_52%,transparent_75%)] blur-2xl"
+        className="pointer-events-none absolute -top-24 -left-24 -z-10 h-[420px] w-[520px] rounded-full bg-[radial-gradient(circle_at_center,rgba(220,151,80,0.14),rgba(48,59,87,0.12)_52%,transparent_75%)] blur-2xl"
       />
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1.1, delay: 0.2 }}
-        className="pointer-events-none absolute top-16 right-0 -z-10 h-[360px] w-[420px] rounded-full bg-[radial-gradient(circle_at_center,rgba(54,86,107,0.10),transparent_70%)] blur-2xl"
+        className="pointer-events-none absolute top-16 right-0 -z-10 h-[360px] w-[420px] rounded-full bg-[radial-gradient(circle_at_center,rgba(220,151,80,0.08),transparent_70%)] blur-2xl"
       />
 
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 sm:px-6 lg:grid-cols-[1.12fr_0.88fr] lg:gap-16">
@@ -442,7 +442,7 @@ export default function Hero() {
                 type="button"
                 onClick={() => setPortraitOpen(false)}
                 aria-label="Close portrait preview"
-                className="absolute top-4 right-4 z-10 flex h-8 w-8 items-center justify-center rounded-lg border border-[#46516B] bg-[#F3F4F8]/80 text-foreground hover:border-[#DC9750]/40"
+                className="absolute top-4 right-4 z-10 flex h-8 w-8 items-center justify-center rounded-lg border border-[#46516B] bg-[#252F4B]/95 text-foreground hover:border-[#DC9750]/40"
               >
                 <X size={16} />
               </button>
