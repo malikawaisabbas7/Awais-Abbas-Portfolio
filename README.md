@@ -12,7 +12,24 @@ A personal portfolio website for **Awais Abbas**, a Software Engineering graduat
 
 A Kotlin and Jetpack Compose Android application with configurable meeting profiles, keyword rules, caption-text evaluation, alert workflows, and local history.
 
-**Development status is intentionally explicit:** live Google Meet caption capture is not implemented. The caption simulator is a debug-only development tool. Firebase integration source in the repository does not imply that cloud services are deployed or production-verified. Meeting Alert is not presented as a released product.
+<table>
+  <tr>
+    <td width="33%" align="center">
+      <img src="https://raw.githubusercontent.com/malikawaisabbas7/MeetingAlertApp/main/docs/ui-ux/audit_screenshots/g_reg_home.png" alt="Meeting Alert dashboard" width="100%" />
+      <sub><b>Dashboard</b></sub>
+    </td>
+    <td width="33%" align="center">
+      <img src="https://raw.githubusercontent.com/malikawaisabbas7/MeetingAlertApp/main/docs/ui-ux/audit_screenshots/d3_alerts_active.png" alt="Meeting Alert active alerts" width="100%" />
+      <sub><b>Alert Center</b></sub>
+    </td>
+    <td width="33%" align="center">
+      <img src="https://raw.githubusercontent.com/malikawaisabbas7/MeetingAlertApp/main/docs/ui-ux/audit_screenshots/e_notification_settings.png" alt="Meeting Alert notification settings" width="100%" />
+      <sub><b>Notification Settings</b></sub>
+    </td>
+  </tr>
+</table>
+
+**Development status is intentionally explicit:** these are screenshots of the current development UI, not a final release. Live Google Meet caption capture is not implemented. The caption simulator is a debug-only development tool. Firebase integration source in the repository does not imply that cloud services are deployed or production-verified. Meeting Alert is not presented as a released product.
 
 Other portfolio projects include Spin Decision Wheel, Bluetooth Tracker, Local Music Player, Grocery List & Budget Manager, FitTrack Pro, LinguaFlow, Flashcard Quiz, Random Quote Generator, Weather & News, Contacts & Call Log, and Firebase Push Notifications.
 
