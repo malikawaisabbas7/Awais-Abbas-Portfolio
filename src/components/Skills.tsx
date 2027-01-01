@@ -41,11 +41,11 @@ const archFlowNodes = [
 
 export default function Skills() {
   return (
-    <section id="skills" className="section-pad border-t border-[#26364D]">
+    <section id="skills" className="section-pad border-t border-[#46516B]">
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <div className="mb-10 flex flex-col items-start">
           <div className="mb-2">
-            <span className="skills-bounce-text font-display text-3xl font-extrabold uppercase tracking-wider text-transparent bg-gradient-to-r from-[#22D3EE] to-[#22D3EE] bg-clip-text sm:text-4xl">
+            <span className="skills-bounce-text font-display text-3xl font-extrabold uppercase tracking-wider text-transparent bg-gradient-to-r from-[#F0B875] to-[#F0B875] bg-clip-text sm:text-4xl">
               Skills
             </span>
           </div>
@@ -62,7 +62,7 @@ export default function Skills() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={viewportOnce}
           transition={{ duration: 0.45, ease: easeOutExpo }}
-          className="mb-8 rounded-2xl border border-[#26364D] bg-[#111C2E]/80 p-5"
+          className="mb-8 rounded-2xl border border-[#46516B] bg-[#252F4B]/80 p-5"
         >
           <div className="mb-3 flex items-center justify-between">
             <span className="font-mono text-[11px] uppercase tracking-wider text-secondary">
@@ -78,7 +78,7 @@ export default function Skills() {
               <div key={node.layer} className="contents">
                 <motion.div
                   whileHover={{ y: -2 }}
-                  className="rounded-xl border border-[#26364D] bg-[#111C2E] px-4 py-3 transition-colors hover:border-primary/45"
+                  className="rounded-xl border border-[#46516B] bg-[#252F4B] px-4 py-3 transition-colors hover:border-primary/45"
                 >
                   <p className="font-display text-xs font-bold text-foreground sm:text-sm">
                     {node.layer}
@@ -107,14 +107,14 @@ export default function Skills() {
                         y1="7"
                         x2="34"
                         y2="7"
-                        stroke="#22D3EE"
+                        stroke="#F0B875"
                         strokeWidth="2"
                         strokeLinecap="round"
                         className="animate-flow-loop"
                       />
                       <path
                         d="M32 3L38 7L32 11"
-                        stroke="#22D3EE"
+                        stroke="#F0B875"
                         strokeWidth="1.75"
                         strokeLinecap="round"
                         strokeLinejoin="round"
@@ -162,7 +162,7 @@ export default function Skills() {
                             ease: easeOutExpo,
                           }}
                           whileHover={{ y: -2 }}
-                          className="rounded-md border border-[#26364D] bg-[#111C2E] px-2.5 py-1 font-mono text-xs text-muted transition-colors hover:border-secondary/45 hover:text-foreground"
+                          className="rounded-md border border-[#46516B] bg-[#252F4B] px-2.5 py-1 font-mono text-xs text-muted transition-colors hover:border-secondary/45 hover:text-foreground"
                         >
                           {skill}
                         </motion.li>
@@ -181,7 +181,7 @@ export default function Skills() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={viewportOnce}
           transition={{ duration: 0.4, ease: easeOutExpo }}
-          className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#26364D] bg-[#111C2E]/65 px-5 py-4"
+          className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#46516B] bg-[#252F4B]/65 px-5 py-4"
         >
           <span className="font-mono text-xs uppercase tracking-wider text-secondary">
             Currently Strengthening
