@@ -130,7 +130,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: easeOutExpo }}
-            className="animate-conic-border mb-4 flex w-full max-w-xl flex-col gap-4 rounded-2xl p-4 shadow-xl shadow-black/30 backdrop-blur-sm sm:flex-row sm:items-center sm:p-4"
+            className="relative mb-6 flex w-full max-w-xl flex-col gap-3 overflow-hidden rounded-2xl border border-[#59647D] bg-[linear-gradient(135deg,rgba(48,59,87,0.96),rgba(37,47,75,0.94))] p-3.5 shadow-[0_24px_60px_-32px_rgba(0,0,0,0.8)] ring-1 ring-white/[0.04] backdrop-blur-sm sm:flex-row sm:items-center sm:p-3.5 before:absolute before:inset-x-5 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-[#F0B875]/80 before:to-transparent"
           >
             {/* Framed portrait with staggered tile reveal */}
             <motion.button
@@ -139,7 +139,7 @@ export default function Hero() {
               whileTap={{ scale: 0.98 }}
               onClick={() => setPortraitOpen(true)}
               aria-label="Enlarge profile portrait of Awais Abbas"
-              className="group relative h-28 w-24 shrink-0 overflow-hidden rounded-2xl border border-primary/40 bg-[#252F4B] shadow-md ring-2 ring-primary/15 transition-colors hover:border-secondary/60 hover:ring-secondary/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary sm:h-32 sm:w-28"
+              className="group relative h-24 w-20 shrink-0 overflow-hidden rounded-xl border border-[#68738A] bg-[#1E2640] shadow-lg ring-1 ring-black/20 transition-colors hover:border-secondary/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary sm:h-28 sm:w-24"
             >
               <Image
                 src="/profile.png"
@@ -336,16 +336,16 @@ export default function Hero() {
           transition={{ duration: 0.6, delay: 0.14, ease: easeOutExpo }}
           className="relative flex flex-col items-center"
         >
-          <div className="pointer-events-none absolute -inset-4 -z-10 rounded-[3rem] bg-[radial-gradient(circle_at_center,rgba(139,92,246,0.2),rgba(34,211,238,0.08)_55%,transparent_75%)] blur-xl" />
+          <div className="pointer-events-none absolute -inset-8 -z-10 rounded-[3rem] bg-[radial-gradient(ellipse_at_48%_42%,rgba(220,151,80,0.17),rgba(66,83,119,0.16)_42%,transparent_74%)] blur-2xl" />
 
           <TiltCard maxTilt={6} className="rounded-[2.25rem]">
-            <div className="relative rounded-[2.25rem] border border-[#46516B] bg-[#252F4B] p-2.5 shadow-2xl shadow-black/60">
+            <div className="relative rounded-[2.25rem] border border-[#64708A] bg-[linear-gradient(145deg,#35415F,#202A45_58%,#171F35)] p-2.5 shadow-[0_32px_80px_-34px_rgba(0,0,0,0.9)] ring-1 ring-white/[0.05]">
               <div className="mx-auto mb-2 flex w-20 items-center justify-center gap-1.5">
                 <span className="h-1 w-10 rounded-full bg-[#46516B]/60" />
                 <span className="h-1.5 w-1.5 rounded-full bg-[#46516B]/70" />
               </div>
 
-              <div className="relative aspect-[9/19.5] w-[215px] overflow-hidden rounded-[1.65rem] border border-[#46516B] bg-[#F3F4F8] sm:w-[232px]">
+              <div className="relative aspect-[9/19.5] w-[215px] overflow-hidden rounded-[1.65rem] border border-[#59647D] bg-[#11182B] shadow-inner sm:w-[232px]">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={currentApp.screenshot}
@@ -399,7 +399,7 @@ export default function Hero() {
                   aria-selected={active}
                   onClick={() => setSelectedApp(index)}
                   className={`relative rounded-lg px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
-                    active ? "text-[#F3F4F8]" : "text-muted hover:text-foreground"
+                    active ? "text-[#1E2640]" : "text-muted hover:text-foreground"
                   }`}
                 >
                   {active && (
